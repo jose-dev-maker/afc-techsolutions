@@ -1,0 +1,180 @@
+(function () {
+'use strict';
+const AFC = (window.AFC = window.AFC || {});
+
+const gsap = window.gsap;
+const ScrollTrigger = window.ScrollTrigger;
+
+/*
+ * Close your eyes → imagine → the spark → open your eyes on the slogan.
+ * One pinned, scrubbed timeline (0 → 1). The WebGL stage reads `state`;
+ * the DOM layers get the same eyelid shape as a CSS mask.
+ */
+
+const unit = (value, size) => (parseFloat(value) || 0) * size * 0.01;
+
+function setEyeMask(el, eye) {
+  if (eye >= 0.999) {
+    el.style.maskImage = '';
+    el.style.webkitMaskImage = '';
+    return;
+  }
+  const ry = Math.max(eye * 75, 0.01).toFixed(3);
+  const feather = 0.2 + (0.03 - 0.2) * eye; // matches the shader
+  const solid = ((1 - feather) * 100).toFixed(2);
+  const v = `radial-gradient(ellipse 75% ${ry}% at 50% 50%, #000 ${solid}%, transparent 100%)`; // taste-skill-ignore: the eyelid mask (an alpha mask, not a fill)
+  el.style.maskImage = v;
+  el.style.webkitMaskImage = v;
+}
+
+function splitWords(el) {
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(' ');
+  return [...el.querySelectorAll('.w')];
+}
+
+function initHero({ state, reduce }) {
+  const hero = document.querySelector('.hero');
+  const pin = hero.querySelector('.hero__pin');
+  const open = hero.querySelector('.hero__open');
+  const poster = hero.querySelector('.hero__poster');
+  const foot = hero.querySelector('.hero__foot');
+  const lead = hero.querySelector('.mind__lead');
+  const ideas = [...hero.querySelectorAll('.mind__idea')];
+  const sloganWrap = hero.querySelector('.hero__slogan');
+  const lines = [...sloganWrap.querySelectorAll('.slogan__line')];
+  const actions = sloganWrap.querySelector('.slogan__actions');
+  const nav = document.querySelector('[data-nav]');
+  state.winEl = hero.querySelector('[data-slogan-win]');
+
+  if (reduce) {
+    // Still pages: the velvet fills the first screen, then only the slogan's window.
+    Object.assign(state, { eye: 1, intensity: 1, symForm: 1, dock: 1, winAmt: 1, winOpen: 1, winScale: 1 });
+    const apply = () => {
+      const end = open.offsetTop + open.offsetHeight * 0.7;
+      state.intensity = window.scrollY < end ? 1 : 0;
+    };
+    window.addEventListener('scroll', apply, { passive: true });
+    window.addEventListener('resize', apply);
+    apply();
+    return { entrance: () => {} };
+  }
+
+  gsap.set(lead, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
+  ideas.forEach((el) => {
+    gsap.set(el, {
+      xPercent: -50,
+      yPercent: -50,
+      x: () => unit(el.style.getPropertyValue('--x'), window.innerWidth),
+      y: () => unit(el.style.getPropertyValue('--y'), window.innerHeight),
+      z: -2600,
+      autoAlpha: 0,
+    });
+  });
+
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    onUpdate: () => {
+      setEyeMask(open, state.eye);
+      setEyeMask(sloganWrap, state.eye);
+    },
+  });
+
+  // 1: The eyes close
+  tl.fromTo(foot, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 26, duration: 0.07, ease: 'power1.in' }, 0.02);
+  tl.fromTo(
+    poster,
+    { filter: 'blur(0px)', opacity: 1, scale: 1 },
+    { filter: 'blur(14px)', opacity: 0.3, scale: 0.965, duration: 0.18, ease: 'power1.in' },
+    0.04,
+  );
+  tl.fromTo(state, { eye: 1 }, { eye: 0, duration: 0.18, ease: 'power2.inOut' }, 0.04);
+  tl.fromTo(nav, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.07 }, 0.1);
+  tl.fromTo(state, { phos: 0 }, { phos: 1, duration: 0.09 }, 0.15);
+  tl.set(open, { autoAlpha: 0 }, 0.23);
+  tl.set(state, { intensity: 0 }, 0.27);
+
+  // 2: Imagine: words drift out of the dark, and are gone before the spark
+  tl.fromTo(
+    lead,
+    { autoAlpha: 0, y: 18, filter: 'blur(8px)' },
+    { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.06, ease: 'power2.out', immediateRender: false },
+    0.22,
+  );
+  tl.to(lead, { autoAlpha: 0, y: -16, filter: 'blur(8px)', duration: 0.05, ease: 'power1.in' }, 0.31);
+  ideas.forEach((el, i) => {
+    tl.to(
+      el,
+      {
+        keyframes: {
+          '0%': { z: -2600, autoAlpha: 0, filter: 'blur(6px)' },
+          '28%': { autoAlpha: 1, filter: 'blur(0px)' },
+          '76%': { autoAlpha: 1, filter: 'blur(0px)' },
+          '100%': { z: 700, autoAlpha: 0, filter: 'blur(6px)' },
+        },
+        duration: 0.19,
+        ease: 'none',
+      },
+      0.26 + i * 0.034,
+    );
+  });
+
+  // 3: The spark: the orange node, then the symbol assembles
+  tl.fromTo(state, { symForm: 0 }, { symForm: 1, duration: 0.2 }, 0.58);
+  tl.to(state, { phos: 0.3, duration: 0.1 }, 0.58);
+
+  // 4: The symbol heads for its place in the sentence as the eyes open on it
+  tl.set(state, { winAmt: 1 }, 0.72);
+  tl.set(sloganWrap, { autoAlpha: 1 }, 0.735);
+  tl.fromTo(state, { dock: 0 }, { dock: 1, duration: 0.14, ease: 'power2.inOut' }, 0.74);
+  tl.fromTo(state, { eye: 0 }, { eye: 1, duration: 0.14, ease: 'power2.inOut', immediateRender: false }, 0.76);
+  tl.fromTo(
+    state,
+    { winOpen: 0, winScale: 1.14 },
+    { winOpen: 1, winScale: 1, duration: 0.13, ease: 'power3.out' },
+    0.82,
+  );
+  lines.forEach((line, i) => {
+    tl.fromTo(
+      line,
+      { yPercent: 45, autoAlpha: 0, filter: 'blur(10px)' },
+      { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.1, ease: 'power3.out' },
+      0.8 + i * 0.035,
+    );
+  });
+  tl.fromTo(actions, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.07, ease: 'power2.out' }, 0.9);
+  tl.to(nav, { autoAlpha: 1, duration: 0.06 }, 0.86);
+  tl.to({}, { duration: 0.05 }, 0.95);
+
+  ScrollTrigger.create({
+    trigger: hero,
+    start: 'top top',
+    end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
+    pin,
+    scrub: 0.8,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+    animation: tl,
+  });
+
+  // First appearance, as the loader's panels lift
+  function entrance() {
+    const words = splitWords(poster);
+    gsap.fromTo(
+      words,
+      { yPercent: 55, autoAlpha: 0, filter: 'blur(10px)' },
+      { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.15 },
+    );
+    gsap.fromTo(
+      foot.children,
+      { y: 24, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 1.2, ease: 'expo.out', stagger: 0.09, delay: 0.5 },
+    );
+    gsap.fromTo(state, { zoom: 1.35 }, { zoom: 1, duration: 2.8, ease: 'expo.out' });
+  }
+
+  return { entrance };
+}
+
+AFC.hero = { initHero };
+})();

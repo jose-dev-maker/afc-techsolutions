@@ -1,0 +1,189 @@
+/* =========================================================
+   Mock website (the visitor's imagined site). Sized in cqw so the same
+   component works at 1200px in the builder and 40px inside a sentence.
+   Marked data-ui: it is an interface fragment, not page typography.
+   ========================================================= */
+.mock-host {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+.mock {
+  --m-accent: #a83b89;
+  --m-on: #fff;
+  --m-bg: #f4f2f7;
+  --m-ink: #1d1a24;
+  --m-soft: color-mix(in srgb, var(--m-accent) 16%, var(--m-bg));
+  --m-card: color-mix(in srgb, var(--m-ink) 6%, var(--m-bg));
+  --m-font: var(--font);
+  --m-title-font: var(--font);
+  --m-title-weight: 400;
+  --m-case: none;
+  --m-track: -0.03em;
+  --m-r: 999px;
+  --m-r-lg: 2.2cqw;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--m-bg);
+  color: var(--m-ink);
+  font-family: var(--m-font);
+  overflow: hidden;
+  text-align: left;
+  line-height: 1.2;
+  letter-spacing: 0;
+  transition:
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+.mock.is-out {
+  opacity: 0;
+  filter: blur(6px);
+}
+.mock[data-mood='bold'] {
+  --m-bg: #0e0d12;
+  --m-ink: #ffffff;
+  --m-card: #1b1922;
+  --m-soft: color-mix(in srgb, var(--m-accent) 30%, #0e0d12);
+  --m-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --m-title-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --m-title-weight: 800;
+  --m-case: uppercase;
+  --m-track: -0.04em;
+  --m-r: 0px;
+  --m-r-lg: 0px;
+}
+.mock[data-mood='playful'] {
+  --m-bg: color-mix(in srgb, var(--m-accent) 13%, #ffffff);
+  --m-ink: #1b1530;
+  --m-card: color-mix(in srgb, var(--m-accent) 24%, #ffffff);
+  --m-soft: color-mix(in srgb, var(--m-accent) 34%, #ffffff);
+  --m-font: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --m-title-font: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --m-title-weight: 800;
+  --m-track: -0.025em;
+  --m-r: 2.4cqw;
+  --m-r-lg: 4cqw;
+}
+
+.mock__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 2.6cqw 3.4cqw 1.6cqw;
+  font-size: 1.45cqw;
+}
+.mock__logo {
+  font-family: var(--m-title-font);
+  font-size: 2cqw;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 34cqw;
+}
+.mock[data-mood='bold'] .mock__logo {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.mock__links {
+  display: flex;
+  gap: 2.6cqw;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+.mock__pill {
+  padding: 0.9cqw 1.8cqw;
+  border-radius: var(--m-r);
+  background: var(--m-accent);
+  color: var(--m-on);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mock__hero {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 3.4cqw;
+  min-height: 0;
+  padding: 1cqw 3.4cqw 2.4cqw;
+}
+.mock[data-mood='calm'] .mock__hero {
+  grid-template-columns: 1fr 0.92fr;
+}
+.mock__title {
+  margin: 0 0 1.5cqw;
+  font-family: var(--m-title-font);
+  font-size: 5.6cqw;
+  line-height: 1;
+  letter-spacing: var(--m-track);
+  font-weight: var(--m-title-weight);
+  text-transform: var(--m-case);
+  overflow-wrap: anywhere;
+}
+.mock[data-mood='bold'] .mock__title {
+  font-size: 6.2cqw;
+  line-height: 0.92;
+}
+.mock__sub {
+  max-width: 34ch;
+  margin: 0 0 2.4cqw;
+  font-size: 1.65cqw;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+.mock__btn {
+  display: inline-block;
+  padding: 1.25cqw 2.4cqw;
+  border-radius: var(--m-r);
+  background: var(--m-accent);
+  color: var(--m-on);
+  font-size: 1.55cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mock[data-mood='bold'] .mock__btn {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mock__art {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 100%;
+  border-radius: var(--m-r-lg);
+  overflow: hidden;
+  background: var(--m-soft);
+  color: var(--m-accent);
+}
+.mock[data-mood='playful'] .mock__art {
+  transform: rotate(-4deg);
+}
+.mock__art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mock__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6cqw;
+  padding: 0 3.4cqw 3.2cqw;
+}
+.mock__card {
+  display: flex;
+  align-items: flex-end;
+  min-height: 8cqw;
+  padding: 1.6cqw;
+  border-radius: var(--m-r-lg);
+  background: var(--m-card);
+  font-size: 1.45cqw;
+  font-weight: 600;
+}
+.mock[data-mood='bold'] .mock__card {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

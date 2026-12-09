@@ -1,0 +1,84 @@
+(function () {
+'use strict';
+const AFC = (window.AFC = window.AFC || {});
+
+/**
+ * Contenido que no es texto traducido.
+ * Los textos en cada idioma están en src/i18n/en.js y src/i18n/es.js.
+ */
+
+/** Saludos de la intro. La última palabra es siempre la del idioma del visitante. */
+const GREETINGS = [
+  { t: 'Bonjour', lang: 'fr' },
+  { t: 'こんにちは', lang: 'ja' },
+  { t: 'Ciao', lang: 'it' },
+  { t: '안녕하세요', lang: 'ko' },
+  { t: 'Olá', lang: 'pt' },
+  { t: 'नमस्ते', lang: 'hi', joined: true },
+  { t: 'Hallo', lang: 'de' },
+  { t: 'مرحبا', lang: 'ar', dir: 'rtl', joined: true },
+];
+const HELLO = { en: { t: 'Hello', lang: 'en' }, es: { t: 'Hola', lang: 'es' } };
+
+/**
+ * Un visual por cada servicio (mismo orden que services.items en los diccionarios).
+ * `mock` usa el mismo dibujo de web que el creador en vivo; `w`/`ratio` fijan
+ * el tamaño de la tarjeta de cristal.
+ */
+const SERVICE_VISUALS = [
+  { kind: 'mock', mock: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' }, w: 330, ratio: '4 / 5' },
+  { kind: 'mock', mock: { business: 'clinic', mood: 'calm', color: 'ocean', name: 'Lumen' }, w: 460, ratio: '3 / 2' },
+  { kind: 'mock', mock: { business: 'shop', mood: 'playful', color: 'orchid', name: 'Paper & Pine' }, w: 290, ratio: '1 / 1' },
+  { kind: 'mock', mock: { business: 'personal', mood: 'calm', color: 'gold', name: 'Vera Solís' }, w: 400, ratio: '4 / 3' },
+  { kind: 'redesign', mock: { business: 'studio', mood: 'bold', color: 'forest', name: 'Atelier Norte' }, w: 440, ratio: '16 / 10' },
+  { kind: 'soon', w: 250, ratio: '4 / 5' },
+];
+
+/** Imágenes pequeñas de la frase de introducción (dibujadas con el creador). */
+// Fondos oscuros y colores intensos: al tamaño de una palabra tienen que seguir leyéndose como imágenes.
+const INTRO_THUMBS = [
+  { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Casa Brisa' },
+  { business: 'shop', mood: 'playful', color: 'orchid', name: 'Orbit' },
+  { business: 'studio', mood: 'bold', color: 'ocean', name: 'Vela' },
+];
+
+/**
+ * Portafolio.
+ * PENDIENTE: sustituir estos conceptos por los proyectos reales del estudio.
+ *   type: 'client' para trabajos reales (el título cambia a "Proyectos" / "Selected work").
+ *   url: la web publicada (se abre en una pestaña nueva).
+ *   image: ruta relativa, p. ej. 'work/mi-proyecto.webp' (carpeta web/work, unos 600×400 px).
+ * Los conceptos, en cambio, abren el creador en vivo con su configuración.
+ */
+const PROJECTS = [
+  { name: 'Nocturne Bistro', type: 'concept', preset: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' } },
+  { name: 'Lumen Dental', type: 'concept', preset: { business: 'clinic', mood: 'calm', color: 'ocean', name: 'Lumen' } },
+  { name: 'Paper & Pine', type: 'concept', preset: { business: 'shop', mood: 'playful', color: 'orchid', name: 'Paper & Pine' } },
+  { name: 'Atelier Norte', type: 'concept', preset: { business: 'studio', mood: 'bold', color: 'forest', name: 'Atelier Norte' } },
+  { name: 'Vera Solís', type: 'concept', preset: { business: 'personal', mood: 'calm', color: 'gold', name: 'Vera Solís' } },
+  { name: 'Casa Brisa', type: 'concept', preset: { business: 'restaurant', mood: 'calm', color: 'forest', name: 'Casa Brisa' } },
+  { name: 'Orbit Coffee', type: 'concept', preset: { business: 'shop', mood: 'bold', color: 'gold', name: 'Orbit' } },
+  { name: 'Marea Surf School', type: 'concept', preset: { business: 'studio', mood: 'playful', color: 'ocean', name: 'Marea' } },
+  { name: 'Clínica Sol', type: 'concept', preset: { business: 'clinic', mood: 'playful', color: 'ember', name: 'Clínica Sol' } },
+  { name: 'Nube Bakery', type: 'concept', preset: { business: 'shop', mood: 'calm', color: 'ember', name: 'Nube' } },
+];
+
+/** Opciones del creador en vivo (los nombres visibles salen de los diccionarios). */
+const BUILDER = {
+  business: ['restaurant', 'shop', 'studio', 'clinic', 'personal'],
+  mood: ['calm', 'bold', 'playful'],
+  color: ['orchid', 'ember', 'ocean', 'forest', 'gold'],
+  defaults: { business: 'restaurant', mood: 'calm', color: 'orchid', name: '' },
+};
+
+/** Colores de acento disponibles para la web que imagina el visitante. */
+const MOCK_COLORS = {
+  orchid: '#A83B89',
+  ember: '#E9672B',
+  ocean: '#2D6CDF',
+  forest: '#2E7D5B',
+  gold: '#C9971C',
+};
+
+AFC.data = { GREETINGS, HELLO, SERVICE_VISUALS, INTRO_THUMBS, PROJECTS, BUILDER, MOCK_COLORS };
+})();

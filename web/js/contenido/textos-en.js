@@ -1,0 +1,163 @@
+(function () {
+'use strict';
+const AFC = (window.AFC = window.AFC || {});
+
+AFC.dict = AFC.dict || {};
+AFC.dict.en = {
+  meta: {
+    title: 'AFC Tech Solutions · If you can imagine it, we can create it.',
+    description:
+      "AFC Tech Solutions designs and builds websites that load fast, work on every screen and look like no one else's.",
+  },
+  skip: 'Skip to content',
+  nav: {
+    label: 'Main',
+    home: 'AFC Tech Solutions, home',
+    services: 'Services',
+    imagine: 'Imagine yours',
+    process: 'Process',
+    work: 'Work',
+    contact: 'Contact',
+    cta: "Let's talk",
+    menu: 'Menu',
+    close: 'Close',
+    langLabel: 'Language',
+  },
+  loader: { hello: 'Hello' },
+  hero: {
+    poster: 'Close your eyes.',
+    support: "We're AFC Tech Solutions. We design and build websites. Scroll, and picture yours.",
+    cta: 'Start a project',
+    hint: 'Scroll to close them',
+    mindLead: 'Now, imagine.',
+    ideas: [
+      'a menu people crave',
+      'a shop that never closes',
+      'a portfolio that feels like you',
+      'your brand, in motion',
+      'bookings while you sleep',
+      'that idea you keep postponing',
+    ],
+    slogan: ['If you can imagine it,', 'we can create it.'],
+    more: 'See what we make',
+  },
+  // Statement with inline pictures: strings are text, numbers are picture slots.
+  intro: [
+    'We design and build websites',
+    0,
+    'that load fast',
+    1,
+    ', work on every screen',
+    2,
+    ", and look like no one else's.",
+  ],
+  introAlt: ['A restaurant website concept', 'A shop website on a phone', 'A studio website concept'],
+  services: {
+    title: 'Websites, made to measure.',
+    items: [
+      { title: 'Landing pages', text: 'One page, one goal. Built to turn a visit into a message, a booking or a sale.' },
+      { title: 'Business websites', text: 'Who you are, what you do and how to reach you, told with the care your business deserves.' },
+      { title: 'Online stores', text: 'Products that look as good as they are, and a checkout without detours.' },
+      { title: 'Portfolios', text: 'Your work and your personal brand, presented the way you see them in your head.' },
+      { title: 'Redesigns', text: 'Already have a website? We rebuild it to feel modern, fast and unmistakably yours.' },
+      { title: 'More is on the way.', text: 'Web design is where we started. New services are coming; if you need something else, ask us.' },
+    ],
+    before: 'Before',
+    after: 'After',
+    soon: 'Coming soon',
+    old: {
+      title: 'Welcome to our website!',
+      text: 'We are a studio with many years of experience. Please click the links below to learn more.',
+      link: 'Click here',
+    },
+  },
+  builder: {
+    title: ['Imagine it', 'right here.'],
+    lead: 'Pick what you do, a mood and a colour, and give it a name. The preview is a sketch; the real website we design with you.',
+    business: 'Your business',
+    mood: 'Mood',
+    color: 'Colour',
+    name: 'Name',
+    namePlaceholder: 'Your brand',
+    defaultName: 'Your brand',
+    previewLabel: 'Live preview of your website idea',
+    send: 'Send this idea on WhatsApp',
+    mail: 'or send it by email',
+    note: 'Opens WhatsApp with your idea already written.',
+    businesses: { restaurant: 'Restaurant', shop: 'Shop', studio: 'Studio', clinic: 'Clinic', personal: 'Personal brand' },
+    businessesInline: { restaurant: 'restaurant', shop: 'shop', studio: 'studio', clinic: 'clinic', personal: 'personal brand' },
+    moods: { calm: 'Calm', bold: 'Bold', playful: 'Playful' },
+    colors: { orchid: 'Orchid', ember: 'Ember', ocean: 'Ocean', forest: 'Forest', gold: 'Gold' },
+    message: 'Hi AFC! I imagined a {mood} website for my {business}, “{name}”, in {color}. Can we talk?',
+    mailSubject: 'New website idea: {name}',
+  },
+  mock: {
+    restaurant: {
+      nav: ['Menu', 'Book', 'Visit'],
+      cta: 'Book a table',
+      titles: { calm: 'Slow food, kind people.', bold: 'Taste it tonight.', playful: 'Come hungry, leave happy!' },
+      sub: 'Seasonal plates, natural wines and a table waiting for you.',
+      cards: ['Tasting menu', 'Private dining', 'Our story'],
+    },
+    shop: {
+      nav: ['Shop', 'New in', 'Cart'],
+      cta: 'Shop now',
+      titles: { calm: 'Made slowly, made well.', bold: 'New drop. Out now.', playful: 'Things you’ll love!' },
+      sub: 'Small batches, shipped to your door.',
+      cards: ['Best sellers', 'Gift ideas', 'Care guide'],
+    },
+    studio: {
+      nav: ['Work', 'About', 'Contact'],
+      cta: 'See projects',
+      titles: { calm: 'Spaces that breathe.', bold: 'We design spaces.', playful: 'Ideas with a twist.' },
+      sub: 'Architecture and interiors for people who notice details.',
+      cards: ['Homes', 'Workspaces', 'Journal'],
+    },
+    clinic: {
+      nav: ['Treatments', 'Team', 'Book'],
+      cta: 'Book a visit',
+      titles: { calm: 'Care that feels close.', bold: 'Your health, first.', playful: 'Smiles start here!' },
+      sub: 'Modern care, clear answers and appointments that fit your day.',
+      cards: ['Treatments', 'Our team', 'First visit'],
+    },
+    personal: {
+      nav: ['About', 'Work', 'Contact'],
+      cta: 'Work with me',
+      titles: { calm: 'Hi, I’m {name}.', bold: '{name}. Creative.', playful: 'Hey, I’m {name}!' },
+      sub: 'Design, ideas and a portfolio that feels like me.',
+      cards: ['Projects', 'Services', 'Say hello'],
+    },
+  },
+  process: {
+    label: 'How we work',
+    steps: [
+      { verb: 'Listen.', text: 'We start with a conversation: your business, your customers and the website you picture.' },
+      { verb: 'Design.', text: 'We sketch the structure, then the look, and refine it with you until it feels right.' },
+      { verb: 'Build.', text: 'We code it to be fast, responsive and easy to find, on every screen.' },
+      { verb: 'Launch.', text: 'We publish it, and your idea is finally out in the world.' },
+    ],
+  },
+  work: {
+    headConcepts: 'Concepts:',
+    headWork: 'Selected work:',
+    noteConcepts: 'Concept designs made with the builder above. Client projects are coming to this page soon.',
+    noteWork: '{count} projects, {years}.',
+    openConcept: 'Open {name} in the builder',
+  },
+  footer: {
+    title: ['Imagined it?', "Let's create it."],
+    support: "Tell us about your idea on WhatsApp or by email, and we'll answer you personally.",
+    cta: 'Message us on WhatsApp',
+    whatsapp: 'WhatsApp',
+    email: 'Email',
+    rights: '© 2026 AFC Tech Solutions',
+    lang: 'Español',
+    top: 'Back to top',
+  },
+  wa: {
+    contact: 'Hi AFC! I would like to talk about a website.',
+    project: 'Hi AFC! I have an idea for a website and I would like to start a project.',
+  },
+}
+;
+})();

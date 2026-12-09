@@ -1,0 +1,11 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Capturas de las revisiones de diseño (se regeneran)
+.impeccable/review/
+.taste-skill/inspect/
+
+# Por si algún día se usan herramientas con Node
+node_modules/

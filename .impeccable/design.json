@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:29:15.126060+00:00",
+  "title": "Sistema de diseño: AFC Tech Solutions",
+  "extensions": {
+    "colorMeta": {
+      "midnight-plum": {
+        "role": "neutral",
+        "displayName": "Midnight Plum",
+        "canonical": "oklch(13.6% 0.018 296.5)",
+        "tonalRamp": [
+          "#0C0A12",
+          "#26232C",
+          "#43404A",
+          "#626069",
+          "#838189",
+          "#A5A4AC",
+          "#C9C8CF",
+          "#EFEDF4"
+        ]
+      },
+      "indigo-shadow": {
+        "role": "secondary",
+        "displayName": "Indigo Shadow",
+        "canonical": "oklch(30.1% 0.052 272.3)",
+        "tonalRamp": [
+          "#06091F",
+          "#1D233E",
+          "#39405D",
+          "#58607C",
+          "#79819C",
+          "#9CA4BE",
+          "#C1C8E1",
+          "#E7EEFF"
+        ]
+      },
+      "radiant-orchid": {
+        "role": "primary",
+        "displayName": "Radiant Orchid",
+        "canonical": "oklch(53.2% 0.167 340.7)",
+        "tonalRamp": [
+          "#27001A",
+          "#4B0039",
+          "#720E5A",
+          "#9A307D",
+          "#BF569F",
+          "#E27DC1",
+          "#FFA5E4",
+          "#FFCDFF"
+        ]
+      },
+      "orchid-glow": {
+        "role": "primary",
+        "displayName": "Orchid Glow",
+        "canonical": "oklch(57.8% 0.172 339.5)",
+        "tonalRamp": [
+          "#26001B",
+          "#4B003A",
+          "#710F5B",
+          "#99317E",
+          "#C152A2",
+          "#E47AC5",
+          "#FFA2E8",
+          "#FFCBFF"
+        ]
+      },
+      "orchid-ink": {
+        "role": "neutral",
+        "displayName": "Orchid Ink",
+        "canonical": "oklch(77.4% 0.108 335.8)",
+        "tonalRamp": [
+          "#1B0016",
+          "#3A1433",
+          "#5C3053",
+          "#814D75",
+          "#A76B99",
+          "#CE8CBE",
+          "#F4B0E3",
+          "#FFD6FF"
+        ]
+      },
+      "orchid-edge": {
+        "role": "neutral",
+        "displayName": "Orchid Edge",
+        "canonical": "oklch(47.0% 0.151 340.7)",
+        "tonalRamp": [
+          "#26001A",
+          "#4A0038",
+          "#6F1558",
+          "#96377A",
+          "#B85D9B",
+          "#DB83BD",
+          "#FDAAE0",
+          "#FFD2FF"
+        ]
+      },
+      "ember-node": {
+        "role": "tertiary",
+        "displayName": "Ember Node",
+        "canonical": "oklch(66.6% 0.176 42.5)",
+        "tonalRamp": [
+          "#2D0000",
+          "#530000",
+          "#7C1600",
+          "#A63700",
+          "#D25719",
+          "#FA7B44",
+          "#FFA472",
+          "#FFCD9E"
+        ]
+      },
+      "velvet-ink": {
+        "role": "neutral",
+        "displayName": "Velvet Ink",
+        "canonical": "oklch(95.5% 0.012 313.2)",
+        "tonalRamp": [
+          "#0C0A0D",
+          "#262427",
+          "#434145",
+          "#636065",
+          "#848186",
+          "#A7A3AA",
+          "#CCC7CE",
+          "#F1ECF4"
+        ]
+      },
+      "lavender-mist": {
+        "role": "neutral",
+        "displayName": "Lavender Mist",
+        "canonical": "oklch(76.7% 0.035 304.4)",
+        "tonalRamp": [
+          "#0D0913",
+          "#28222F",
+          "#453F4E",
+          "#655D6F",
+          "#867E92",
+          "#AAA0B7",
+          "#CEC4DC",
+          "#F3EAFF"
+        ]
+      },
+      "eyelid-dark": {
+        "role": "neutral",
+        "displayName": "Eyelid Dark",
+        "canonical": "oklch(10.4% 0.017 294.8)",
+        "tonalRamp": [
+          "#0C0A12",
+          "#25242C",
+          "#424149",
+          "#616068",
+          "#838189",
+          "#A5A4AB",
+          "#C9C8CF",
+          "#EFEDF4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Una línea póster por momento: 'Cierra los ojos.' y los verbos del proceso."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Frases de sección."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de fila dentro de una sección."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Frases compuestas como párrafos, tres líneas como máximo."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, de 34 a 62 caracteres por línea."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de formulario, notas y línea legal; en minúscula de frase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-edge",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.07), 0 40px 80px -36px rgb(0 0 0 / 0.75)",
+        "purpose": "Solo para paneles de cristal sobre el terciopelo."
+      },
+      {
+        "name": "floating-browser",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 60px 120px -40px rgb(0 0 0 / 0.8)",
+        "purpose": "El navegador 3D del creador."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Entradas, pulsaciones y respuesta de la interfaz."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Movimiento dentro de la pantalla."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Esconder y mostrar la navegación."
+      },
+      {
+        "name": "loader-lift",
+        "value": "expo.inOut 0.9s, escalonado 0.07s desde la derecha",
+        "purpose": "La subida en escalera de los cinco paneles de la intro."
+      },
+      {
+        "name": "hero-scrub",
+        "value": "anclado 3,2 pantallas, scrub 0.8",
+        "purpose": "Cerrar los ojos, imaginar, la chispa y abrir los ojos ante el eslogan."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "920px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción única: píldora orquídea con una flecha que se desplaza al pasar el ratón.",
+      "html": "<button class=\"ds-btn-primary\">Empezar un proyecto <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:.85em 1.6em;border:0;border-radius:999px;background:#A83B89;color:#fff;font:500 1.0625rem/1.1 Sentient, 'Iowan Old Style', Georgia, serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 220ms ease}.ds-btn-primary svg{transition:transform 220ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary:hover{background:#B8489A}.ds-btn-primary:hover svg{transform:translateX(3px)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #E19BD0;outline-offset:4px}"
+    },
+    {
+      "name": "Botón tinta",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Píldora Plum para acciones sobre el campo orquídea.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn-ink\">Escríbenos por WhatsApp</button></div>",
+      "css": ".ds-field{background:#A83B89;padding:24px}.ds-btn-ink{min-height:52px;padding:.85em 1.6em;border:0;border-radius:999px;background:#09070F;color:#fff;font:500 1.0625rem/1.1 Sentient, 'Iowan Old Style', Georgia, serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 220ms ease}.ds-btn-ink:hover{background:#1B1626}.ds-btn-ink:active{transform:scale(.97)}.ds-btn-ink:focus-visible{outline:2px solid #fff;outline-offset:4px}"
+    },
+    {
+      "name": "Chips de elección",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Chips de opción del creador en vivo; el seleccionado se invierte.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip is-on\">Restaurante</button><button class=\"ds-chip\">Tienda</button><button class=\"ds-chip\">Estudio</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap;background:#09070F;padding:16px}.ds-chip{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgb(37 44 72 / .62);color:#F3EEF6;font:400 1rem Sentient, 'Iowan Old Style', Georgia, serif;cursor:pointer;transition:background-color 200ms ease,color 200ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.ds-chip:hover{background:rgb(37 44 72 / .95)}.ds-chip.is-on{background:#F3EEF6;color:#09070F}.ds-chip:active{transform:scale(.96)}.ds-chip:focus-visible{outline:2px solid #E19BD0;outline-offset:4px}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo Indigo sin borde, con anillo de foco orquídea.",
+      "html": "<div class=\"ds-wrap\"><label class=\"ds-label\" for=\"ds-name\">Nombre</label><input class=\"ds-input\" id=\"ds-name\" placeholder=\"Tu marca\"></div>",
+      "css": ".ds-wrap{background:#09070F;padding:16px}.ds-label{display:block;margin-bottom:10px;color:#B8AEC6;font:400 .9rem Sentient, 'Iowan Old Style', Georgia, serif}.ds-input{width:100%;min-height:52px;padding:0 18px;border:0;border-radius:14px;background:rgb(37 44 72 / .62);color:#F3EEF6;font:400 1.0625rem Sentient, 'Iowan Old Style', Georgia, serif}.ds-input::placeholder{color:#B8AEC6}.ds-input:focus-visible{outline:2px solid #E19BD0;outline-offset:2px}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Una línea limpia: logotipo, cuatro enlaces, idioma y una acción.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-logo\">AFC</strong><span class=\"ds-links\"><a href=\"#\">Servicios</a><a href=\"#\">Imagina la tuya</a><a href=\"#\">Proceso</a><a href=\"#\">Proyectos</a></span><span class=\"ds-lang\">EN <b>ES</b></span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 24px;background:#09070F;color:#F3EEF6;font:400 1rem Sentient, 'Iowan Old Style', Georgia, serif}.ds-logo{font-family:system-ui,sans-serif;font-weight:800}.ds-links{display:flex;gap:28px}.ds-links a{color:#F3EEF6;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.32em;transition:text-decoration-color 240ms ease}.ds-links a:hover{text-decoration-color:currentColor}.ds-lang{color:#B8AEC6}.ds-lang b{color:#F3EEF6;font-weight:400;text-decoration:underline;text-underline-offset:.35em}"
+    },
+    {
+      "name": "Panel de cristal",
+      "kind": "card",
+      "refersTo": "glass-pane",
+      "description": "Panel índigo esmerilado con una vista previa de web; solo sobre el terciopelo.",
+      "html": "<div class=\"ds-velvet\"><div class=\"ds-glass\"><div class=\"ds-screen\">Vista previa</div></div></div>",
+      "css": ".ds-velvet{padding:32px;background:#09070F}.ds-glass{position:relative;width:240px;aspect-ratio:4/3;border-radius:22px;background:rgb(37 44 72 / .3);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgb(255 255 255 / .16),inset 0 0 0 1px rgb(255 255 255 / .07),0 40px 80px -36px rgb(0 0 0 / .75)}.ds-screen{position:absolute;inset:13px;border-radius:11px;background:#F4F2F7;color:#1D1A24;display:grid;place-items:center;font:400 1rem Sentient, 'Iowan Old Style', Georgia, serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Detrás de los ojos cerrados",
+    "overview": "El sitio es la oscuridad que ves al cerrar los ojos y el terciopelo que se mueve en ella. Todo descansa sobre Midnight Plum. El color aparece donde está la imaginación: en los pliegues sedosos de terciopelo hechos en WebGL con la paleta de la marca (\"Velvet Fluidity\"), en paneles de cristal esmerilado que dejan ver esos pliegues, y en una sola chispa naranja, el nodo del logo de AFC. La tipografía es la que habla: una sola serif suave, Sentient, en tamaño grande y en minúscula de frase.",
+    "keyCharacteristics": [
+      "Fondo oscuro y el color como acontecimiento: terciopelo, cristal y una chispa naranja.",
+      "Una sola familia serif con contraste de escala extremo; sin etiquetas, antetítulos ni numeración.",
+      "Cristal solo donde hay terciopelo detrás.",
+      "3D real (WebGL) para las formas propias de la marca: el terciopelo, el símbolo de AFC y las formas de partículas.",
+      "Bilingüe de serie (EN/ES), con el inglés primero."
+    ],
+    "rules": [
+      {
+        "name": "La regla 60 / 30 / 10",
+        "body": "Fondos Plum, campos Indigo, acciones Orchid. Una sección nueva toma su fondo de esta proporción antes que nada.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de la chispa única",
+        "body": "El naranja Ember solo aparece como el nodo del logo: la chispa, el símbolo y las partículas cálidas. Nunca en botones, enlaces ni texto.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de las dos líneas",
+        "body": "Todo titular cabe en dos líneas en cualquier ancho; se recortan palabras antes de reducir el tamaño.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de la minúscula de frase",
+        "body": "Sin etiquetas en mayúsculas ni rótulos con letras espaciadas. La única excepción es el saludo de la intro, que reproduce la referencia de la marca.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del cristal con terciopelo",
+        "body": "Un panel esmerilado solo se permite donde el lienzo de terciopelo se ve detrás. Cristal sobre un fondo plano es decoración y se rechaza.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Sí mantener Plum como fondo de cada sección nueva, y dejar que Indigo u Orchid ocupen un campo entero en vez de acentos sueltos.",
+      "Sí componer las frases como párrafos a tamaño Lead, con tres líneas como máximo.",
+      "Sí dar a cada animación una versión quieta para movimiento reducido, y mantener el contenido visible sin JavaScript.",
+      "Sí mostrar las formas de la marca en 3D real (el terciopelo, el símbolo, las partículas) en vez de imitaciones planas.",
+      "Sí tener cada texto visible en los dos diccionarios (js/contenido/textos-en.js y textos-es.js)."
+    ],
+    "donts": [
+      "No poner cristal donde no haya terciopelo detrás.",
+      "No usar el naranja Ember para nada que no sea el nodo del logo y la chispa.",
+      "No dejar que un objeto o una imagen tape un titular.",
+      "No añadir antetítulos, pasos numerados, etiquetas en mayúsculas espaciadas ni texto con degradado.",
+      "No presentar conceptos o ejemplos como trabajo de clientes: nada de clientes, cifras o citas inventadas."
+    ]
+  }
+}

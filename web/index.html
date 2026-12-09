@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AFC Tech Solutions · If you can imagine it, we can create it.</title>
+    <meta
+      name="description"
+      content="AFC Tech Solutions designs and builds websites that load fast, work on every screen and look like no one else's."
+    />
+    <meta name="theme-color" content="#09070F" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="brand/favicon-180.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AFC Tech Solutions" />
+    <meta property="og:description" content="If you can imagine it, we can create it." />
+    <!-- Al publicar con dominio, cambia esta ruta por la URL completa (https://tudominio.com/brand/og-banner.png) -->
+    <meta property="og:image" content="brand/og-banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/mock.css" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        d.classList.add('js', 'is-loading');
+        try {
+          var q = new URLSearchParams(location.search).get('lang');
+          var s = localStorage.getItem('afc-lang');
+          var l = q === 'es' || q === 'en' ? q : s === 'es' || s === 'en' ? s : 'en';
+          d.lang = l;
+          d.setAttribute('data-lang', l);
+        } catch (e) {}
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduce-motion');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // Red de seguridad: si la app no arranca, nunca dejar la página oculta.
+        setTimeout(function () {
+          if (!window.__afcReady) {
+            d.classList.remove('is-loading');
+            d.classList.add('app-failed');
+          }
+        }, 7000);
+      })();
+    </script>
+  </head>
+  <body>
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="afc-mark" viewBox="1.5 1.5 57 53"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="25.5" y1="18" x2="15.5" y2="36"/><line x1="34.5" y1="18" x2="44.5" y2="36"/><line x1="20" y1="45" x2="40" y2="45"/><circle cx="11" cy="45" r="7" stroke-width="3.5"/><circle cx="49" cy="45" r="7" stroke-width="3.5"/></g><circle cx="30" cy="10" r="8" style="fill: var(--node, #E9672B)"/></symbol><symbol id="afc-horizontal" viewBox="1.5 1.5 208 53"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="25.5" y1="18" x2="15.5" y2="36"/><line x1="34.5" y1="18" x2="44.5" y2="36"/><line x1="20" y1="45" x2="40" y2="45"/><circle cx="11" cy="45" r="7" stroke-width="3.5"/><circle cx="49" cy="45" r="7" stroke-width="3.5"/></g><circle cx="30" cy="10" r="8" style="fill: var(--node, #E9672B)"/><path fill="currentColor" d="M82.40 34L76.80 34L85.60 5.20L93.72 5.20L102.52 34L96.92 34L95.06 28L84.22 28L82.40 34ZM85.76 22.92L93.50 22.92L89.60 10.30L85.76 22.92ZM111.56 34L106.12 34L106.12 5.20L123.72 5.20L123.72 10.64L111.56 10.64L111.56 16.88L121.32 16.88L121.32 22.32L111.56 22.32L111.56 34ZM139.68 34.60L139.68 34.60Q135.36 34.60 132.23 32.72Q129.10 30.84 127.41 27.46Q125.72 24.08 125.72 19.60L125.72 19.60Q125.72 15.12 127.41 11.74Q129.10 8.36 132.23 6.48Q135.36 4.60 139.68 4.60L139.68 4.60Q144.64 4.60 148.01 7.06Q151.38 9.52 152.76 13.72L152.76 13.72L147.28 15.24Q146.48 12.62 144.58 11.17Q142.68 9.72 139.68 9.72L139.68 9.72Q136.94 9.72 135.11 10.94Q133.28 12.16 132.36 14.38Q131.44 16.60 131.44 19.60L131.44 19.60Q131.44 22.60 132.36 24.82Q133.28 27.04 135.11 28.26Q136.94 29.48 139.68 29.48L139.68 29.48Q142.68 29.48 144.58 28.02Q146.48 26.56 147.28 23.96L147.28 23.96L152.76 25.48Q151.38 29.68 148.01 32.14Q144.64 34.60 139.68 34.60Z"/><path fill="currentColor" d="M80.62 51L79.74 51L79.74 43.21L76.72 43.21L76.72 42.36L83.64 42.36L83.64 43.21L80.62 43.21L80.62 51ZM92.64 51L87.24 51L87.24 42.36L92.64 42.36L92.64 43.21L88.12 43.21L88.12 46.19L91.92 46.19L91.92 47.04L88.12 47.04L88.12 50.15L92.64 50.15L92.64 51ZM100.22 51.18L100.22 51.18Q98.93 51.18 98.04 50.61Q97.15 50.03 96.69 49.02Q96.24 48.01 96.24 46.68L96.24 46.68Q96.24 45.35 96.69 44.34Q97.15 43.33 98.04 42.75Q98.93 42.18 100.22 42.18L100.22 42.18Q101.72 42.18 102.68 42.95Q103.63 43.72 103.98 45.02L103.98 45.02L103.08 45.25Q102.81 44.23 102.09 43.63Q101.38 43.03 100.22 43.03L100.22 43.03Q99.20 43.03 98.53 43.49Q97.86 43.95 97.52 44.77Q97.18 45.60 97.17 46.68L97.17 46.68Q97.16 47.76 97.50 48.58Q97.84 49.40 98.52 49.87Q99.20 50.33 100.22 50.33L100.22 50.33Q101.38 50.33 102.09 49.73Q102.81 49.13 103.08 48.11L103.08 48.11L103.98 48.34Q103.63 49.64 102.68 50.41Q101.72 51.18 100.22 51.18ZM108.83 51L107.94 51L107.94 42.36L108.83 42.36L108.83 46.25L113.60 46.25L113.60 42.36L114.48 42.36L114.48 51L113.60 51L113.60 47.10L108.83 47.10L108.83 51ZM126.84 51.18L126.84 51.18Q125.93 51.18 125.21 50.88Q124.49 50.57 124.02 50.02Q123.54 49.46 123.40 48.69L123.40 48.69L124.30 48.54Q124.52 49.38 125.21 49.86Q125.91 50.33 126.87 50.33L126.87 50.33Q127.51 50.33 128.01 50.13Q128.52 49.93 128.81 49.56Q129.09 49.19 129.09 48.68L129.09 48.68Q129.09 48.34 128.97 48.10Q128.85 47.87 128.66 47.71Q128.46 47.56 128.22 47.45Q127.99 47.35 127.77 47.28L127.77 47.28L125.58 46.63Q125.18 46.51 124.85 46.34Q124.51 46.16 124.26 45.91Q124.01 45.66 123.87 45.32Q123.74 44.99 123.74 44.56L123.74 44.56Q123.74 43.82 124.12 43.29Q124.50 42.76 125.17 42.47Q125.84 42.18 126.69 42.19L126.69 42.19Q127.55 42.19 128.23 42.49Q128.91 42.80 129.36 43.37Q129.80 43.93 129.95 44.71L129.95 44.71L129.02 44.87Q128.93 44.31 128.61 43.90Q128.28 43.48 127.78 43.26Q127.28 43.03 126.68 43.03L126.68 43.03Q126.10 43.03 125.65 43.22Q125.19 43.42 124.93 43.75Q124.67 44.09 124.67 44.52L124.67 44.52Q124.67 44.96 124.91 45.22Q125.15 45.49 125.51 45.64Q125.87 45.79 126.20 45.88L126.20 45.88L127.89 46.38Q128.16 46.45 128.52 46.59Q128.87 46.72 129.21 46.97Q129.55 47.22 129.77 47.62Q129.99 48.02 129.99 48.64L129.99 48.64Q129.99 49.24 129.76 49.72Q129.52 50.19 129.09 50.51Q128.66 50.84 128.09 51.01Q127.52 51.18 126.84 51.18ZM137.37 51.18L137.37 51.18Q136.08 51.18 135.20 50.61Q134.31 50.03 133.85 49.02Q133.40 48.01 133.40 46.68L133.40 46.68Q133.40 45.35 133.85 44.34Q134.31 43.33 135.20 42.75Q136.08 42.18 137.37 42.18L137.37 42.18Q138.67 42.18 139.56 42.75Q140.44 43.33 140.90 44.34Q141.36 45.35 141.36 46.68L141.36 46.68Q141.36 48.01 140.90 49.02Q140.44 50.03 139.56 50.61Q138.67 51.18 137.37 51.18ZM137.37 50.33L137.37 50.33Q138.39 50.33 139.07 49.87Q139.74 49.41 140.08 48.59Q140.42 47.76 140.42 46.68L140.42 46.68Q140.42 45.60 140.08 44.78Q139.74 43.96 139.07 43.49Q138.39 43.03 137.37 43.03L137.37 43.03Q136.36 43.03 135.69 43.49Q135.02 43.95 134.68 44.77Q134.34 45.60 134.33 46.68L134.33 46.68Q134.33 47.76 134.66 48.58Q135.00 49.40 135.68 49.86Q136.36 50.33 137.37 50.33ZM150.30 51L145.32 51L145.32 42.36L146.20 42.36L146.20 50.15L150.30 50.15L150.30 51ZM157.34 51.18L157.34 51.18Q156.35 51.18 155.59 50.77Q154.83 50.36 154.40 49.62Q153.96 48.88 153.96 47.88L153.96 47.88L153.96 42.37L154.85 42.36L154.85 47.77Q154.85 48.44 155.08 48.93Q155.31 49.42 155.68 49.73Q156.05 50.05 156.48 50.20Q156.92 50.35 157.34 50.35L157.34 50.35Q157.76 50.35 158.19 50.20Q158.63 50.05 159.00 49.73Q159.36 49.42 159.59 48.93Q159.82 48.44 159.82 47.77L159.82 47.77L159.82 42.36L160.71 42.36L160.71 47.88Q160.71 48.88 160.28 49.62Q159.84 50.36 159.09 50.77Q158.33 51.18 157.34 51.18ZM168.21 51L167.33 51L167.33 43.21L164.31 43.21L164.31 42.36L171.23 42.36L171.23 43.21L168.21 43.21L168.21 51ZM175.83 51L174.95 51L174.95 42.36L175.83 42.36L175.83 51ZM183.77 51.18L183.77 51.18Q182.48 51.18 181.59 50.61Q180.70 50.03 180.24 49.02Q179.79 48.01 179.79 46.68L179.79 46.68Q179.79 45.35 180.24 44.34Q180.70 43.33 181.59 42.75Q182.48 42.18 183.77 42.18L183.77 42.18Q185.06 42.18 185.95 42.75Q186.83 43.33 187.29 44.34Q187.75 45.35 187.75 46.68L187.75 46.68Q187.75 48.01 187.29 49.02Q186.83 50.03 185.95 50.61Q185.06 51.18 183.77 51.18ZM183.77 50.33L183.77 50.33Q184.78 50.33 185.46 49.87Q186.14 49.41 186.47 48.59Q186.81 47.76 186.81 46.68L186.81 46.68Q186.81 45.60 186.47 44.78Q186.14 43.96 185.46 43.49Q184.78 43.03 183.77 43.03L183.77 43.03Q182.75 43.03 182.08 43.49Q181.41 43.95 181.07 44.77Q180.73 45.60 180.72 46.68L180.72 46.68Q180.72 47.76 181.06 48.58Q181.40 49.40 182.07 49.86Q182.75 50.33 183.77 50.33ZM192.48 51L191.59 51L191.59 42.36L192.48 42.36L197.24 49.44L197.24 42.36L198.12 42.36L198.12 51L197.24 51L192.48 43.91L192.48 51ZM205.44 51.18L205.44 51.18Q204.54 51.18 203.82 50.88Q203.09 50.57 202.62 50.02Q202.15 49.46 202.01 48.69L202.01 48.69L202.91 48.54Q203.12 49.38 203.82 49.86Q204.51 50.33 205.48 50.33L205.48 50.33Q206.12 50.33 206.62 50.13Q207.12 49.93 207.41 49.56Q207.70 49.19 207.70 48.68L207.70 48.68Q207.70 48.34 207.58 48.10Q207.46 47.87 207.26 47.71Q207.06 47.56 206.83 47.45Q206.60 47.35 206.37 47.28L206.37 47.28L204.18 46.63Q203.79 46.51 203.45 46.34Q203.12 46.16 202.87 45.91Q202.62 45.66 202.48 45.32Q202.34 44.99 202.34 44.56L202.34 44.56Q202.34 43.82 202.73 43.29Q203.11 42.76 203.78 42.47Q204.44 42.18 205.29 42.19L205.29 42.19Q206.16 42.19 206.84 42.49Q207.52 42.80 207.96 43.37Q208.41 43.93 208.55 44.71L208.55 44.71L207.63 44.87Q207.54 44.31 207.21 43.90Q206.89 43.48 206.39 43.26Q205.89 43.03 205.29 43.03L205.29 43.03Q204.71 43.03 204.25 43.22Q203.80 43.42 203.54 43.75Q203.27 44.09 203.27 44.52L203.27 44.52Q203.27 44.96 203.52 45.22Q203.76 45.49 204.12 45.64Q204.47 45.79 204.81 45.88L204.81 45.88L206.50 46.38Q206.76 46.45 207.12 46.59Q207.48 46.72 207.82 46.97Q208.16 47.22 208.38 47.62Q208.60 48.02 208.60 48.64L208.60 48.64Q208.60 49.24 208.36 49.72Q208.13 50.19 207.70 50.51Q207.27 50.84 206.70 51.01Q206.12 51.18 205.44 51.18Z"/></symbol><symbol id="afc-word" viewBox="76 4 77.5 31"><path fill="currentColor" d="M82.40 34L76.80 34L85.60 5.20L93.72 5.20L102.52 34L96.92 34L95.06 28L84.22 28L82.40 34ZM85.76 22.92L93.50 22.92L89.60 10.30L85.76 22.92ZM111.56 34L106.12 34L106.12 5.20L123.72 5.20L123.72 10.64L111.56 10.64L111.56 16.88L121.32 16.88L121.32 22.32L111.56 22.32L111.56 34ZM139.68 34.60L139.68 34.60Q135.36 34.60 132.23 32.72Q129.10 30.84 127.41 27.46Q125.72 24.08 125.72 19.60L125.72 19.60Q125.72 15.12 127.41 11.74Q129.10 8.36 132.23 6.48Q135.36 4.60 139.68 4.60L139.68 4.60Q144.64 4.60 148.01 7.06Q151.38 9.52 152.76 13.72L152.76 13.72L147.28 15.24Q146.48 12.62 144.58 11.17Q142.68 9.72 139.68 9.72L139.68 9.72Q136.94 9.72 135.11 10.94Q133.28 12.16 132.36 14.38Q131.44 16.60 131.44 19.60L131.44 19.60Q131.44 22.60 132.36 24.82Q133.28 27.04 135.11 28.26Q136.94 29.48 139.68 29.48L139.68 29.48Q142.68 29.48 144.58 28.02Q146.48 26.56 147.28 23.96L147.28 23.96L152.76 25.48Q151.38 29.68 148.01 32.14Q144.64 34.60 139.68 34.60Z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></g></symbol><symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6.5 13.5L12 19l5.5-5.5"/></g></symbol><symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 11.6a8.1 8.1 0 0 1-11.9 7.2L3.8 20l1.3-4.3a8.1 8.1 0 1 1 15.1-4.1z"/><path d="M8.6 11.7h.01M12 11.7h.01M15.4 11.7h.01" stroke-width="2.4"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></g></symbol></defs></svg>
+
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <!-- Saludo en varios idiomas + paneles que suben en escalera -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader__panels">
+        <span class="loader__panel"></span>
+        <span class="loader__panel"></span>
+        <span class="loader__panel"></span>
+        <span class="loader__panel"></span>
+        <span class="loader__panel"></span>
+      </div>
+      <div class="loader__words">
+        <span class="loader__word"></span>
+        <span class="loader__word"></span>
+      </div>
+    </div>
+
+    <canvas class="stage" aria-hidden="true"></canvas>
+
+    <header class="nav" data-nav>
+      <a class="nav__logo" href="#top" data-scroll-to="#top" data-i18n-attr="aria-label:nav.home" aria-label="AFC Tech Solutions, home">
+        <svg viewBox="0 0 208 53" aria-hidden="true"><use href="#afc-horizontal" /></svg>
+      </a>
+      <nav class="nav__main" data-i18n-attr="aria-label:nav.label" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="#services" data-scroll-to="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#imagine" data-scroll-to="#imagine" data-i18n="nav.imagine">Imagine yours</a></li>
+          <li><a href="#process" data-scroll-to="#process" data-i18n="nav.process">Process</a></li>
+          <li><a href="#work" data-scroll-to="#work" data-i18n="nav.work">Work</a></li>
+        </ul>
+      </nav>
+      <div class="nav__end">
+        <div class="lang" role="group" data-i18n-attr="aria-label:nav.langLabel" aria-label="Language">
+          <button type="button" class="lang__btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" data-lang-btn="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="btn btn--accent btn--small nav__cta" href="#contact" data-wa data-wa-msg="contact">
+          <span data-i18n="nav.cta">Let's talk</span>
+        </a>
+        <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls="menu" data-menu-btn>
+          <span data-i18n="nav.menu">Menu</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" hidden data-menu>
+      <ul class="menu__links">
+        <li><a href="#services" data-scroll-to="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#imagine" data-scroll-to="#imagine" data-i18n="nav.imagine">Imagine yours</a></li>
+        <li><a href="#process" data-scroll-to="#process" data-i18n="nav.process">Process</a></li>
+        <li><a href="#work" data-scroll-to="#work" data-i18n="nav.work">Work</a></li>
+        <li><a href="#contact" data-scroll-to="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--accent menu__cta" href="#contact" data-wa data-wa-msg="contact">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+        <span data-i18n="nav.cta">Let's talk</span>
+      </a>
+    </div>
+
+    <main id="main">
+      <!-- ============ HERO: cierra los ojos → imagina → creamos ============ -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__pin">
+          <div class="hero__open">
+            <p class="hero__poster" data-i18n="hero.poster">Close your eyes.</p>
+            <div class="hero__foot">
+              <div class="hero__lead">
+                <p class="hero__support" data-i18n="hero.support">
+                  We're AFC Tech Solutions. We design and build websites. Scroll, and picture yours.
+                </p>
+                <a class="btn btn--accent" href="#contact" data-wa data-wa-msg="project">
+                  <span data-i18n="hero.cta">Start a project</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+              <p class="hero__hint">
+                <svg class="icon icon--hint" aria-hidden="true"><use href="#i-down" /></svg>
+                <span data-i18n="hero.hint">Scroll to close them</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="hero__mind" aria-hidden="true">
+            <p class="mind__lead" data-i18n="hero.mindLead">Now, imagine.</p>
+            <p class="mind__idea" style="--x: -24vw; --y: -17vh" data-i18n="hero.ideas.0">a menu people crave</p>
+            <p class="mind__idea" style="--x: 22vw; --y: -21vh" data-i18n="hero.ideas.1">a shop that never closes</p>
+            <p class="mind__idea" style="--x: -19vw; --y: 19vh" data-i18n="hero.ideas.2">a portfolio that feels like you</p>
+            <p class="mind__idea" style="--x: 25vw; --y: 16vh" data-i18n="hero.ideas.3">your brand, in motion</p>
+            <p class="mind__idea" style="--x: -3vw; --y: -30vh" data-i18n="hero.ideas.4">bookings while you sleep</p>
+            <p class="mind__idea" style="--x: 4vw; --y: 28vh" data-i18n="hero.ideas.5">that idea you keep postponing</p>
+          </div>
+
+          <div class="hero__slogan">
+            <h1 class="slogan" id="hero-title">
+              <span class="slogan__line" data-i18n="hero.slogan.0">If you can imagine it,</span>
+              <span class="slogan__line slogan__line--2"
+                ><span class="slogan__win" data-slogan-win aria-hidden="true"></span
+                ><span data-i18n="hero.slogan.1">we can create it.</span></span
+              >
+            </h1>
+            <div class="slogan__actions">
+              <a class="btn btn--accent" href="#contact" data-wa data-wa-msg="project">
+                <span data-i18n="hero.cta">Start a project</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="link" href="#services" data-scroll-to="#services" data-i18n="hero.more">See what we make</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FRASE DE INTRODUCCIÓN ============ -->
+      <section class="intro" aria-label="AFC Tech Solutions">
+        <p class="intro__text" data-intro data-reveal>
+          We design and build websites that load fast, work on every screen, and look like no one else's.
+        </p>
+      </section>
+
+      <!-- ============ SERVICIOS ============ -->
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="services__head">
+          <h2 class="services__title" id="services-title" data-i18n="services.title" data-reveal>Websites, made to measure.</h2>
+        </div>
+        <ul class="services__list" data-services></ul>
+      </section>
+
+      <!-- ============ CREADOR EN VIVO ============ -->
+      <section class="builder" id="imagine" aria-labelledby="builder-title">
+        <h2 class="builder__title" id="builder-title">
+          <span class="builder__line builder__line--muted" data-i18n="builder.title.0">Imagine it</span>
+          <span class="builder__line" data-i18n="builder.title.1">right here.</span>
+        </h2>
+
+        <div class="builder__object" data-builder-object>
+          <div class="browser" data-browser>
+            <div class="browser__bar">
+              <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser__url" data-builder-url>yourbrand.com</span>
+            </div>
+            <div class="browser__view" role="img" data-i18n-attr="aria-label:builder.previewLabel" aria-label="Live preview of your website idea">
+              <div class="mock-host" data-builder-mock></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="builder__lead" data-i18n="builder.lead" data-reveal>
+          Pick what you do, a mood and a colour, and give it a name. The preview is a sketch; the real website we design with you.
+        </p>
+
+        <form class="builder__panel" data-builder-form novalidate>
+          <fieldset class="field">
+            <legend class="field__label" data-i18n="builder.business">Your business</legend>
+            <div class="chips" data-options="business"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field__label" data-i18n="builder.mood">Mood</legend>
+            <div class="chips" data-options="mood"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field__label" data-i18n="builder.color">Colour</legend>
+            <div class="swatches" data-options="color"></div>
+          </fieldset>
+          <div class="field">
+            <label class="field__label" for="builder-name" data-i18n="builder.name">Name</label>
+            <input
+              class="input"
+              id="builder-name"
+              name="name"
+              type="text"
+              maxlength="28"
+              autocomplete="organization"
+              data-builder-name
+              data-i18n-attr="placeholder:builder.namePlaceholder"
+              placeholder="Your brand"
+            />
+          </div>
+          <div class="builder__send">
+            <a class="btn btn--accent" href="#contact" data-builder-wa>
+              <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+              <span data-i18n="builder.send">Send this idea on WhatsApp</span>
+            </a>
+            <a class="link" href="#contact" data-builder-mail data-i18n="builder.mail">or send it by email</a>
+          </div>
+          <p class="builder__note" data-i18n="builder.note">Opens WhatsApp with your idea already written.</p>
+        </form>
+      </section>
+
+      <!-- ============ PROCESO: un verbo cada vez ============ -->
+      <section class="process" id="process" aria-labelledby="process-title">
+        <h2 class="sr-only" id="process-title" data-i18n="process.label">How we work</h2>
+        <ol class="process__list" data-process></ol>
+      </section>
+
+      <!-- ============ PROYECTOS ============ -->
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="work__para" data-work data-reveal>
+          <h2 class="work__head" id="work-title" data-work-head>Concepts:</h2>
+        </div>
+        <p class="work__note" data-work-note data-reveal></p>
+      </section>
+    </main>
+
+    <!-- ============ CIERRE + PIE (campo orquídea) ============ -->
+    <footer class="footer" id="contact" aria-labelledby="footer-title">
+      <div class="footer__top">
+        <h2 class="footer__title" id="footer-title" data-reveal>
+          <span class="footer__line" data-i18n="footer.title.0">Imagined it?</span>
+          <span class="footer__line" data-i18n="footer.title.1">Let's create it.</span>
+        </h2>
+        <ul class="footer__links" data-footer-links data-reveal></ul>
+      </div>
+      <div class="footer__base">
+        <p class="footer__support" data-i18n="footer.support" data-reveal>
+          Tell us about your idea on WhatsApp or by email, and we'll answer you personally.
+        </p>
+        <a class="btn btn--ink" href="#contact" data-wa data-wa-msg="contact" data-reveal>
+          <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+          <span data-i18n="footer.cta">Message us on WhatsApp</span>
+        </a>
+      </div>
+      <div class="footer__legal">
+        <span data-i18n="footer.rights">© 2026 AFC Tech Solutions</span>
+        <button type="button" class="footer__lang" data-lang-toggle data-i18n="footer.lang">Español</button>
+        <a href="#top" data-scroll-to="#top" data-i18n="footer.top">Back to top</a>
+      </div>
+      <svg class="footer__word" viewBox="76 4 77.5 31" aria-hidden="true" data-reveal><path class="footer__letter" style="--d:0ms" fill="currentColor" d="M82.40 34L76.80 34L85.60 5.20L93.72 5.20L102.52 34L96.92 34L95.06 28L84.22 28L82.40 34ZM85.76 22.92L93.50 22.92L89.60 10.30L85.76 22.92Z"/><path class="footer__letter" style="--d:120ms" fill="currentColor" d="M111.56 34L106.12 34L106.12 5.20L123.72 5.20L123.72 10.64L111.56 10.64L111.56 16.88L121.32 16.88L121.32 22.32L111.56 22.32L111.56 34Z"/><path class="footer__letter" style="--d:240ms" fill="currentColor" d="M139.68 34.60L139.68 34.60Q135.36 34.60 132.23 32.72Q129.10 30.84 127.41 27.46Q125.72 24.08 125.72 19.60L125.72 19.60Q125.72 15.12 127.41 11.74Q129.10 8.36 132.23 6.48Q135.36 4.60 139.68 4.60L139.68 4.60Q144.64 4.60 148.01 7.06Q151.38 9.52 152.76 13.72L152.76 13.72L147.28 15.24Q146.48 12.62 144.58 11.17Q142.68 9.72 139.68 9.72L139.68 9.72Q136.94 9.72 135.11 10.94Q133.28 12.16 132.36 14.38Q131.44 16.60 131.44 19.60L131.44 19.60Q131.44 22.60 132.36 24.82Q133.28 27.04 135.11 28.26Q136.94 29.48 139.68 29.48L139.68 29.48Q142.68 29.48 144.58 28.02Q146.48 26.56 147.28 23.96L147.28 23.96L152.76 25.48Q151.38 29.68 148.01 32.14Q144.64 34.60 139.68 34.60Z"/></svg>
+    </footer>
+
+    <!-- Librerías (incluidas en el proyecto, sin internet ni instalación) -->
+    <script defer src="js/vendor/three.min.js"></script>
+    <script defer src="js/vendor/gsap.min.js"></script>
+    <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="js/vendor/lenis.min.js"></script>
+    <!-- Contenido editable: contacto, proyectos y textos -->
+    <script defer src="js/contenido/config.js"></script>
+    <script defer src="js/contenido/datos.js"></script>
+    <script defer src="js/contenido/textos-en.js"></script>
+    <script defer src="js/contenido/textos-es.js"></script>
+    <!-- Funcionamiento de la web -->
+    <script defer src="js/app/i18n.js"></script>
+    <script defer src="js/app/mock.js"></script>
+    <script defer src="js/app/loader.js"></script>
+    <script defer src="js/app/hero.js"></script>
+    <script defer src="js/app/sections.js"></script>
+    <script defer src="js/app/builder.js"></script>
+    <script defer src="js/app/chrome.js"></script>
+    <script defer src="js/app/3d/velvet.js"></script>
+    <script defer src="js/app/3d/symbol.js"></script>
+    <script defer src="js/app/3d/particles.js"></script>
+    <script defer src="js/app/3d/stage.js"></script>
+    <script defer src="js/app/main.js"></script>
+  </body>
+</html>
