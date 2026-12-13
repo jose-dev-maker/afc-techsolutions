@@ -341,7 +341,7 @@
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-top: -8px;
+    margin-top: 16px;
   }
   .plans__dots i {
     width: 7px;

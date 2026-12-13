@@ -118,8 +118,8 @@ const ticks = (key) => `<ul class="ticks">
           </ul>`;
 
 /** Dos columnas: el título a la izquierda acompaña a lo que se lee a la derecha. */
-const split = ({ id = '', title, cls = '', left = '', right, velvet = '' }) => `
-      <section class="split ${cls}"${id ? ` id="${id}"` : ''}${velvet ? ` data-velvet="${velvet}"` : ''}>
+const split = ({ id = '', title, cls = '', left = '', right, velvet = '', attrs = '' }) => `
+      <section class="split ${cls}"${id ? ` id="${id}"` : ''}${velvet ? ` data-velvet="${velvet}"` : ''}${attrs ? ` ${attrs}` : ''}>
         <div class="split__side">
           ${tx('h2', title, 'class="split__title" data-reveal')}
           ${left}
@@ -128,6 +128,10 @@ const split = ({ id = '', title, cls = '', left = '', right, velvet = '' }) => `
           ${right}
         </div>
       </section>`;
+
+/** Lo que dicen los clientes. Escondido hasta que datos.js tenga reseñas; `max` es cuántas se enseñan. */
+const words = ({ max = '', cls = '', left }) =>
+  split({ id: 'words', title: 'pages.reviews.words', cls, left, right: `<ul class="words" data-reviews="${max}"></ul>`, attrs: 'data-if-reviews hidden' });
 
 /* ------------------------------------------------------------------
    Páginas
@@ -188,6 +192,8 @@ const home = () => `
           ${link('pages.home.work', PAGES.work)}
         </div>
       </section>
+
+      <!-- ============ RESEÑAS (cuando las haya) ============ -->${words({ max: 3, left: link('pages.reviews.all', PAGES.reviews, 'data-reveal') })}
 
       <!-- ============ CON LO QUE PUEDES CONTAR ============ -->${split({
         id: 'trust',
@@ -273,7 +279,7 @@ const pricesPage = () => `${head({ title: 'pages.prices.title', lead: 'pages.pri
 const work = () => `${head({ title: 'pages.work.title', lead: 'pages.work.lead', cls: 'phead--short', cloth: 4 })}
       <section class="gallery-wrap" ${at({ 'aria-label': 'nav.work' })} data-velvet="0.9 0.15 0.55">
         <div data-gallery></div>
-      </section>
+      </section>${words({ max: 3, left: link('pages.reviews.all', PAGES.reviews, 'data-reveal') })}
       <section class="ending" data-velvet="0.8 0.45 0.8">
         ${tx('h2', 'pages.work.end', 'class="sec-title" data-reveal')}
         ${tx('p', 'pages.work.endText', 'class="ending__text" data-reveal')}
@@ -353,6 +359,46 @@ const about = () => `${head({
         ${tx('h2', 'pages.about.team', 'class="sec-title"')}
         <ul class="team__list" data-team-list></ul>
       </section>`;
+
+const reviews = () => `
+      <section class="contact" aria-labelledby="page-title" data-velvet="1 0.2 0.62" data-cloth="2">
+        <div class="contact__text">
+          ${tx('h1', 'pages.reviews.title', 'class="phead__title" id="page-title"')}
+          ${tx('p', 'pages.reviews.lead', 'class="phead__lead"')}
+          <p class="contact__note" data-if-reviews hidden>${link('pages.reviews.all', '#words', 'data-scroll-to="#words"')}</p>
+        </div>
+        <form class="contact__form" data-review-form novalidate>
+          <fieldset class="field" role="radiogroup" data-field="stars" aria-describedby="r-stars-missing">
+            ${tx('legend', 'pages.reviews.form.stars', 'class="field__label"')}
+            <div class="rate">
+              ${t('pages.reviews.form.star')
+                .map((_, i) => `<label class="rate__star"><input type="radio" name="stars" value="${i + 1}" />${icon('i-star')}${tx('span', `pages.reviews.form.star.${i}`, 'class="sr-only"')}</label>`)
+                .join('\n              ')}
+            </div>
+            ${tx('p', 'pages.reviews.form.starsMissing', 'class="field__error" id="r-stars-missing" role="alert" hidden')}
+          </fieldset>
+          <div class="field">
+            ${tx('label', 'pages.reviews.form.text', 'class="field__label" for="r-text"')}
+            <textarea class="input input--area" id="r-text" name="text" data-field="text" rows="6" maxlength="800" required aria-describedby="r-text-missing" ${at({ placeholder: 'pages.reviews.form.textHint' })}></textarea>
+            ${tx('p', 'pages.reviews.form.textMissing', 'class="field__error" id="r-text-missing" role="alert" hidden')}
+          </div>
+          <div class="field contact__pair">
+            <div class="field">
+              ${tx('label', 'pages.contact.form.name', 'class="field__label" for="r-name"')}
+              <input class="input" id="r-name" name="name" data-field="name" type="text" maxlength="60" autocomplete="name" required aria-describedby="r-name-missing" />
+              ${tx('p', 'pages.reviews.form.nameMissing', 'class="field__error" id="r-name-missing" role="alert" hidden')}
+            </div>
+            <div class="field">
+              <label class="field__label" for="r-business">${tx('span', 'pages.contact.form.business')} (${tx('span', 'pages.contact.form.optional')})</label>
+              <input class="input" id="r-business" name="business" type="text" maxlength="80" autocomplete="organization" />
+            </div>
+          </div>
+          <div class="contact__send">
+            <button type="submit" class="btn btn--accent">${icon('i-chat')}${tx('span', 'pages.reviews.form.send')}</button>
+          </div>
+          ${tx('p', 'pages.reviews.form.note', 'class="note"')}
+        </form>
+      </section>${words({ cls: 'split--field', left: tx('p', 'pages.reviews.wordsLead', 'class="split__lead" data-reveal') })}`;
 
 const questions = () => `${head({ title: 'pages.questions.title', lead: 'pages.questions.lead', cls: 'phead--short', cloth: 3 })}
       ${t('pages.questions.groups')
@@ -464,6 +510,7 @@ const nav = (page) => {
       <div class="menu__foot">
         <a class="btn btn--accent menu__cta" href="${PAGES.contact}">${icon('i-chat')}${tx('span', 'nav.cta')}</a>
         ${link('nav.questions', PAGES.questions)}
+        ${link('nav.reviews', PAGES.reviews)}
       </div>
     </div>`;
 };
@@ -495,7 +542,7 @@ const footer = ({ closing = true, word = false }) => `
         <div class="footer__col">
           ${tx('p', 'footer.studio', 'class="footer__head"')}
           <ul>
-            ${['prices', 'work', 'imagine', 'process', 'about', 'questions'].map((id) => `<li>${tx('a', `nav.${id}`, `href="${PAGES[id]}"`)}</li>`).join('\n            ')}
+            ${['prices', 'work', 'imagine', 'process', 'about', 'reviews', 'questions'].map((id) => `<li>${tx('a', `nav.${id}`, `href="${PAGES[id]}"`)}</li>`).join('\n            ')}
           </ul>
         </div>
         <div class="footer__col">
@@ -601,7 +648,7 @@ const scriptTags = (page) => {
 /** Datos para buscadores. Los precios los añade la propia página (app/pages.js), siempre al día. */
 const schema = (page) => {
   const url = config.SITE_URL;
-  const org = { '@type': 'ProfessionalService', '@id': `${url}#afc`, name: 'AFC Tech Solutions', url, logo: `${url}brand/favicon-512.png`, image: `${url}brand/og-banner.png`, slogan: t('hero.slogan.0') + ' ' + t('hero.slogan.1'), description: t('pages.home.meta.description'), knowsLanguage: ['en', 'es'], areaServed: 'Turks and Caicos Islands' };
+  const org = { '@type': 'ProfessionalService', '@id': `${url}#afc`, name: 'AFC Tech Solutions', url, logo: `${url}brand/favicon-512.png`, image: `${url}brand/og-banner.png`, ...(config.CONTACT.whatsapp && { telephone: config.CONTACT.whatsapp }), slogan: t('hero.slogan.0') + ' ' + t('hero.slogan.1'), description: t('pages.home.meta.description'), knowsLanguage: ['en', 'es'], areaServed: 'Turks and Caicos Islands' };
   if (page === 'home') return { '@context': 'https://schema.org', '@graph': [org, { '@type': 'WebSite', name: 'AFC Tech Solutions', url, publisher: { '@id': `${url}#afc` } }] };
   if (SERVICES.includes(page))
     return {
@@ -677,6 +724,7 @@ const OUT = {
   imagine: [imagine()],
   process: [process()],
   about: [about(), { word: true }],
+  reviews: [reviews(), { closing: false }],
   questions: [questions()],
   contact: [contact(), { closing: false }],
   privacy: [legal('privacy'), { closing: false }],

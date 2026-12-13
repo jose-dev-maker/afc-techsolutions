@@ -56,6 +56,15 @@
 .plans[data-count='2'] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* Con cuatro planes, dos filas hasta que la ventana es ancha */
+.plans[data-count='4'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1240px) {
+  .plans[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .plans__dots {
   display: none;
 }
@@ -191,7 +200,12 @@
   background: var(--ink);
   color: var(--plum);
 }
-.pick:active {
+.pick:disabled {
+  background: none;
+  color: #cbc3d8;
+  padding-left: 0;
+}
+.pick:active:enabled {
   transform: scale(0.96);
 }
 @media (hover: hover) and (pointer: fine) {

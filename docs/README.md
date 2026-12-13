@@ -1,6 +1,6 @@
 # AFC Tech Solutions: sitio web
 
-Web de 20 páginas, bilingüe (inglés por defecto, con selector EN/ES) y con animación 3D. La portada cuenta la historia y lleva a las demás:
+Web de 21 páginas, bilingüe (inglés por defecto, con selector EN/ES) y con animación 3D. La portada cuenta la historia y lleva a las demás:
 
 | Página | Qué hay |
 |---|---|
@@ -11,7 +11,8 @@ Web de 20 páginas, bilingüe (inglés por defecto, con selector EN/ES) y con an
 | `work.html` | Los proyectos |
 | `imagine.html` | El creador: el visitante monta un boceto de su web |
 | `how-we-work.html` | Los cuatro pasos, día a día |
-| `about.html` | El estudio y, cuando haya datos, el equipo |
+| `about.html` | El estudio y el equipo |
+| `reviews.html` | Formulario para que un cliente deje su reseña y, cuando las haya, todas las reseñas |
 | `questions.html`, `contact.html` | Preguntas y formulario |
 | `privacy.html`, `terms.html`, `404.html` | Privacidad, condiciones y página no encontrada |
 
@@ -37,7 +38,7 @@ docs/
     ├── contenido/      ← LO QUE VAS A EDITAR
     │   ├── config.js       WhatsApp, correo, redes, dirección e idioma por defecto
     │   ├── precios.js      Los planes de cada servicio y sus precios
-    │   ├── datos.js        Proyectos, equipo, ejemplos de cada servicio, saludos de la intro
+    │   ├── datos.js        Proyectos, reseñas, equipo, ejemplos de cada servicio, saludos de la intro
     │   ├── textos-en.js    Textos en inglés: menú, portada, servicios, planes y pie
     │   ├── textos-es.js    Los mismos en español
     │   ├── paginas-en.js   Textos en inglés de las páginas interiores
@@ -54,17 +55,17 @@ Después de editar un archivo, guarda y recarga la página en el navegador: los 
 
 **Antes de publicar, ejecuta `node tools/build.mjs`** (hace falta Node, nada más). Escribe esos mismos textos y precios dentro de las páginas, que es lo que leen Google y la vista previa de WhatsApp. También avisa si a un idioma le falta un texto. Para cambiar la estructura de una página (qué secciones tiene y en qué orden), se edita `tools/build.mjs` y se vuelve a ejecutar.
 
-## Datos de contacto (pendientes)
+## Datos de contacto
 
 En `js/contenido/config.js`:
 
 ```js
-whatsapp: '34600111222',            // con prefijo de país, solo números
+whatsapp: '+1 649 443 8896',        // con prefijo de país, escrito como debe leerse
 email: 'hola@tudominio.com',
 socials: [{ id: 'instagram', label: 'Instagram', url: 'https://instagram.com/...' }, …],
 ```
 
-Mientras no haya número, los botones de WhatsApp llevan a la página de contacto, y su formulario abre WhatsApp con el mensaje escrito y pregunta a quién mandarlo. En cuanto lo pongas, todos abren vuestro chat con el mensaje ya escrito; el del creador incluye la idea que montó el visitante. El correo y cada red aparecen en el pie y en Contacto al rellenarlos.
+Todos los botones de WhatsApp abren ese chat con el mensaje ya escrito; el del creador incluye la idea que montó el visitante. El correo y cada red están pendientes: aparecen en el pie y en Contacto al rellenarlos.
 
 En ese mismo archivo, `DEFAULT_LANG` decide el idioma con el que se abre la web la primera vez (`'en'` o `'es'`).
 
@@ -100,7 +101,17 @@ Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:
 
 ## El equipo
 
-`TEAM`, en `js/contenido/datos.js`, está vacío y por eso la página Nosotros no enseña a nadie. Al añadir a las personas (nombre, qué hacen en los dos idiomas y una foto si quieren), la sección aparece sola.
+Está en `TEAM`, en `js/contenido/datos.js`: nombre, qué hace cada uno en los dos idiomas y una foto si la tienen todos. Sin fotos, los nombres salen unidos por la línea del logo. Si se vacía, la sección desaparece.
+
+## Reseñas
+
+Mándale al cliente el enlace `reviews.html` (en español, `reviews.html?lang=es`). Pone sus estrellas y su texto, y el botón abre vuestro WhatsApp con la reseña escrita y el permiso para publicarla. **Nada se publica solo:** cuando llegue, cópiala tal cual en `REVIEWS`, en `js/contenido/datos.js`:
+
+```js
+{ name: 'Nombre', business: 'Su negocio', url: 'https://su-web.com', stars: 5, lang: 'en', text: 'Lo que escribió' },
+```
+
+Con la primera, aparecen solas en la portada, en Proyectos y en su página. La primera de la lista sale más grande. No se corrigen, no se traducen y no se inventan.
 
 ## Servicios y precios
 
@@ -109,6 +120,8 @@ Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:
 **Cambiar un nombre, lo que incluye un plan o el plazo:** está en `services.families` de **los dos** archivos de textos (`textos-en.js` y `textos-es.js`), con el mismo nombre que en `precios.js`.
 
 **Añadir un plan:** una línea en `precios.js` y su texto en los dos idiomas. **Añadir un grupo de servicios:** lo mismo, más su dibujo en `SERVICE_VISUALS` (`datos.js`).
+
+**Un plan que ya lleva otro dentro:** `includes: ['email']` en `precios.js`. En la lista no se cobra dos veces y el otro sale como "Ya va incluido".
 
 **Quitar un plan:** borra su línea en `precios.js`. Si forma parte de un paquete (`BUNDLES`, al final del archivo), quítalo también de ahí.
 

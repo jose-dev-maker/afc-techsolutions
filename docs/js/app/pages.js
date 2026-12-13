@@ -4,7 +4,7 @@ const AFC = (window.AFC = window.AFC || {});
 
 const { t, getLang, onLangChange } = AFC.i18n;
 const { FAMILIES } = AFC.prices;
-const { PAGES, PROJECTS, TEAM } = AFC.data;
+const { PAGES, PROJECTS, TEAM, REVIEWS } = AFC.data;
 const { SITE_URL, CONTACT, whatsappHref, mailHref } = AFC.config;
 const { renderMock, esc, ideaHref } = AFC.mock;
 const { title, fromText, paintVisual, lean, lines, itemsMarkup, totalText, toggle, size, onListChange } = AFC.services;
@@ -16,6 +16,9 @@ const { title, fromText, paintVisual, lean, lines, itemsMarkup, totalText, toggl
 
 const IDS = FAMILIES.map((f) => f.id);
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"></use></svg>`;
+/** Opens WhatsApp with the message written. Without a number in config.js, it asks who to send it to. */
+const openChat = (message) =>
+  window.open(CONTACT.whatsapp ? whatsappHref(message) : `https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
 const ready = (root) => root.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
 
 /** Paint now and again on every language change; what was already read doesn't enter twice. */
@@ -154,6 +157,7 @@ function initTeam() {
   section.hidden = false;
   const list = section.querySelector('[data-team-list]');
   live(list, () => {
+    list.classList.toggle('team__list--names', !TEAM.some((p) => p.photo));
     list.innerHTML = TEAM.map(
       (p) => `
       <li class="person" data-reveal>
@@ -161,6 +165,74 @@ function initTeam() {
         <h3>${esc(p.name)}</h3><p>${esc(p.role[getLang()] || p.role.en)}</p>
       </li>`,
     ).join('');
+  });
+}
+
+/* ------------------------------------------------------------------
+   Reviews: what clients wrote, once datos.js has it, and the form to leave one
+   ------------------------------------------------------------------ */
+const starsMarkup = (n) =>
+  `<p class="stars" role="img" aria-label="${esc(t('pages.reviews.rated', { n }))}">${[1, 2, 3, 4, 5].map((i) => `<svg class="icon${i > n ? ' is-off' : ''}" aria-hidden="true"><use href="#i-star"></use></svg>`).join('')}</p>`;
+
+function reviewMarkup(r) {
+  const business = r.url ? `<a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.business)}</a>` : esc(r.business || '');
+  return `
+    <li class="word" data-reveal>
+      ${starsMarkup(r.stars)}
+      <blockquote lang="${esc(r.lang)}">${esc(r.text)}</blockquote>
+      <p class="word__who"><span>${esc(r.name)}</span>${business}</p>
+    </li>`;
+}
+
+function initReviews() {
+  if (!REVIEWS.length) return;
+  document.querySelectorAll('[data-if-reviews]').forEach((el) => {
+    el.hidden = false;
+  });
+  document.querySelectorAll('[data-reviews]').forEach((list) => {
+    const max = Number(list.getAttribute('data-reviews')) || REVIEWS.length;
+    live(list, () => {
+      list.innerHTML = REVIEWS.slice(0, max).map(reviewMarkup).join('');
+    });
+  });
+}
+
+/** The client writes the review; WhatsApp sends it, and we add it to datos.js as it came. */
+function initReviewForm() {
+  const form = document.querySelector('[data-review-form]');
+  if (!form) return;
+  const value = (name) => form.elements[name].value.trim();
+  const needed = [...form.querySelectorAll('[data-field]')].map((el) => ({
+    el,
+    name: el.getAttribute('data-field'),
+    error: form.querySelector(`#${el.getAttribute('aria-describedby')}`),
+  }));
+  const mark = ({ el, error }, missing) => {
+    error.hidden = !missing;
+    el.setAttribute('aria-invalid', String(missing));
+  };
+
+  form.addEventListener('input', () => needed.forEach((f) => !f.error.hidden && value(f.name) && mark(f, false)));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const missing = needed.filter((f) => !value(f.name));
+    needed.forEach((f) => mark(f, missing.includes(f)));
+    if (missing.length) {
+      const [{ el }] = missing;
+      (el.querySelector('input') || el).focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'center' });
+      return;
+    }
+    const name = value('name');
+    const business = value('business');
+    openChat(
+      [
+        t(business ? 'pages.reviews.message.helloBusiness' : 'pages.reviews.message.hello', { name, business }),
+        t('pages.reviews.rated', { n: value('stars') }),
+        value('text'),
+        t('pages.reviews.message.end'),
+      ].join('\n\n'),
+    );
   });
 }
 
@@ -242,10 +314,7 @@ function initContactForm() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!complete()) return;
-    const message = compose();
-    // Until config.js has the number, WhatsApp opens with the message and asks who to send it to.
-    window.open(CONTACT.whatsapp ? whatsappHref(message) : `https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    if (complete()) openChat(compose());
   });
   mail.addEventListener('click', () => {
     if (complete()) window.location.href = mailHref(t('pages.contact.subject', { name: field('business') || field('name') }), compose());
@@ -291,6 +360,8 @@ function initPages({ page, lite = false, reduce = false }) {
   if (related) initTiles(related, related.getAttribute('data-related').split(' '), { lite, reduce, heading: 'h3' });
   initGallery({ lite });
   initTeam();
+  initReviews();
+  initReviewForm();
   initContactForm();
   initOffersData(page);
 }

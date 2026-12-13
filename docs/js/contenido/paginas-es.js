@@ -81,7 +81,7 @@ AFC.dict.es.pages = {
     faqs: [
       { q: '¿Tengo que escribir los textos?', a: 'No. Cuéntanos lo básico como se lo explicarías a un cliente y los escribimos nosotros, en español o en inglés.' },
       { q: '¿Y si mis fotos no son buenas?', a: 'Las del teléfono suelen bastar: las recortamos y corregimos la luz. Si falta alguna, te decimos cuál hacer y cómo.' },
-      { q: '¿Qué pago cuando ya está en línea?', a: 'Solo el dominio, de $12 a $20 al año. El alojamiento es gratis. Si prefieres no tocar nada, el Cuidado de la web cuesta {$webcare} al mes.' },
+      { q: '¿Qué pago cuando ya está en línea?', a: 'Solo el dominio, de $12 a $20 al año, y desde la Web de negocio el primer año ya va incluido. El alojamiento, también, en todos los planes. Si prefieres no tocar nada, el Cuidado de la web cuesta {$webcare} al mes.' },
       { q: 'Ya tengo web. ¿Pierdo mi dominio?', a: 'No. Tu dominio y tu correo se quedan como están, y la web vieja sigue en línea hasta que la nueva esté lista.' },
     ],
     related: ['found', 'design', 'care'],
@@ -293,8 +293,7 @@ AFC.dict.es.pages = {
       title: 'Lo que pagas a otros.',
       lead: 'Esto no es nuestro y no le sumamos nada. Lo pagas directamente, y todo queda a tu nombre.',
       list: [
-        { t: 'Dominio', d: 'De $12 a $20 al año' },
-        { t: 'Alojamiento de la web', d: 'Gratis' },
+        { t: 'Dominio', d: 'De $12 a $20 al año. Desde la Web de negocio, el primer año va incluido' },
         { t: 'Cuenta de Google Play', d: '$25, una sola vez' },
         { t: 'Pagos con tarjeta', d: 'La comisión de PayPal en cada pago' },
         { t: 'Anuncios', d: 'El presupuesto que elijas, pagado a Meta' },
@@ -375,7 +374,7 @@ AFC.dict.es.pages = {
     ],
     ways: 'Cómo nos gusta trabajar.',
     list: [
-      { t: 'Decimos el precio primero.', d: 'Está en la web, a la vista, y es el mismo para todos.' },
+      { t: 'Decimos el precio primero.', d: 'Está aquí, a la vista, antes de que nos escribas.' },
       { t: 'Hablamos claro.', d: 'Sin palabras técnicas para que suene difícil. Si algo no te conviene, te lo decimos.' },
       { t: 'No inventamos nada.', d: 'Tus reseñas son las reales, tus fotos son tuyas, y nuestros ejemplos dicen que son ejemplos.' },
       { t: 'Pensamos primero en el teléfono.', d: 'Es donde te verán tus clientes, muchas veces con mala señal y una sola mano libre.' },
@@ -383,6 +382,35 @@ AFC.dict.es.pages = {
       { t: 'En dos idiomas.', d: 'Puedes hablarnos en español o en inglés, y tu web puede hablar cualquiera de los dos.' },
     ],
     team: 'Con quién vas a hablar.',
+  },
+
+  reviews: {
+    meta: {
+      title: 'Reseñas · AFC Tech Solutions',
+      description: '¿Hemos trabajado juntos? Cuéntanos cómo te fue, con tus propias palabras. La publicamos tal como la escribas.',
+    },
+    title: '¿Cómo te fue?',
+    lead: 'Si hemos trabajado juntos, cuéntanoslo con tus propias palabras. Lo publicamos tal como lo escribas.',
+    form: {
+      stars: 'Tus estrellas',
+      star: ['1 estrella', '2 estrellas', '3 estrellas', '4 estrellas', '5 estrellas'],
+      starsMissing: 'Elige de una a cinco estrellas.',
+      text: 'Tu reseña',
+      textHint: 'Qué necesitabas, cómo fue trabajar juntos y qué ha cambiado desde entonces.',
+      textMissing: 'Escribe al menos una frase.',
+      nameMissing: 'Dinos tu nombre, para que se sepa quién habla.',
+      send: 'Enviar mi reseña',
+      note: 'Abre WhatsApp con tu reseña escrita, y tú le das a enviar allí. Al mandarla, nos dejas publicarla aquí con tu nombre y el de tu negocio.',
+    },
+    message: {
+      hello: '¡Hola AFC! Soy {name}. Esta es mi reseña:',
+      helloBusiness: '¡Hola AFC! Soy {name}, de {business}. Esta es mi reseña:',
+      end: 'Pueden publicarla en su web.',
+    },
+    words: 'Con sus palabras.',
+    wordsLead: 'Lo que dice la gente con la que hemos trabajado, tal como lo escribió.',
+    all: 'Leerlas todas',
+    rated: '{n} de 5 estrellas',
   },
 
   questions: {
@@ -407,7 +435,7 @@ AFC.dict.es.pages = {
         list: [
           { q: '¿Cuánto tarda?', a: 'Una web de una página, unos 3 días. Una web de negocio, más o menos una semana. Cada plan dice su plazo, contado desde el día en que tenemos tus fotos y tu información.' },
           { q: '¿Cómo pago?', a: 'La mitad para empezar y la mitad cuando está listo, en efectivo, por transferencia o con PayPal. Los servicios al mes, por transferencia o en efectivo.' },
-          { q: '¿Hay costes que no veo?', a: 'No. El alojamiento es gratis y el dominio cuesta de $12 a $20 al año, a tu nombre. Lo que se paga a otros está en la página de precios.' },
+          { q: '¿Hay costes que no veo?', a: 'No. Todas las webs incluyen el alojamiento. El dominio cuesta de $12 a $20 al año, a tu nombre, y desde la Web de negocio incluimos el primero. Lo que se paga a otros está en la página de precios.' },
           { q: '¿Y si cambio de idea?', a: 'Si no hemos empezado, te devolvemos lo que pagaste. Si ya empezamos, la primera mitad cubre el trabajo que ya está hecho.' },
         ],
       },
@@ -415,9 +443,9 @@ AFC.dict.es.pages = {
         t: 'Tu web',
         list: [
           { q: '¿De quién es la web?', a: 'Tuya. El dominio está a tu nombre desde el primer día, y cuando está pagada la web también es tuya, con una copia de todo.' },
-          { q: '¿Cuántos cambios puedo pedir?', a: 'Una ronda en el plan Una página y dos en la Web de negocio. Una ronda es una lista completa con todo lo que quieras cambiar, tan larga como quieras.' },
+          { q: '¿Cuántos cambios puedo pedir?', a: 'Una ronda en el plan Una página, dos en la Web de negocio y tres en la Web completa. Una ronda es una lista completa con todo lo que quieras cambiar, tan larga como quieras.' },
           { q: '¿La van a encontrar en Google?', a: 'La dejamos lista para que Google la lea: tu nombre, qué haces y dónde estás. Lo arriba que salga depende también de tus reseñas, de tu ficha y de tu competencia, así que nadie puede prometerte el primer puesto.' },
-          { q: '¿Puede estar en español y en inglés?', a: 'Sí. Dínoslo al principio, porque cambia el trabajo: te decimos el precio antes de empezar.' },
+          { q: '¿Puede estar en español y en inglés?', a: 'Sí. La Web completa ya viene en los dos. En los demás planes, dínoslo al principio y te damos el precio antes de empezar.' },
         ],
       },
       {
@@ -479,7 +507,7 @@ AFC.dict.es.pages = {
     sections: [
       { t: 'Lo que se queda en tu navegador', p: ['Tu idioma, los servicios que añades a tu lista y si ya viste la apertura. Se guardan en tu propio aparato para que no tengas que elegir otra vez, y los borras al limpiar los datos de esta web. Nosotros no podemos verlos.'] },
       { t: 'Lo que no usamos', p: ['Ni cookies de publicidad, ni estadísticas de visitas, ni botones de redes que te rastreen.'] },
-      { t: 'Cuando nos escribes', p: ['El formulario de contacto no manda nada por su cuenta: abre WhatsApp o tu correo con el mensaje escrito, y tú decides si lo envías. Lo que mandas nos llega a través de esos servicios, que tienen sus propias políticas de privacidad.', 'Lo usamos para contestarte y para hacer el trabajo que pides. No lo vendemos ni lo compartimos con nadie que no haga falta para ese trabajo.'] },
+      { t: 'Cuando nos escribes', p: ['Los formularios de contacto y de reseñas no mandan nada por su cuenta: abren WhatsApp o tu correo con el mensaje escrito, y tú decides si lo envías. Lo que mandas nos llega a través de esos servicios, que tienen sus propias políticas de privacidad.', 'Lo usamos para contestarte y para hacer el trabajo que pides. No lo vendemos ni lo compartimos con nadie que no haga falta para ese trabajo.', 'Publicamos una reseña solo cuando nos la mandas para eso, y la quitamos cuando nos lo pidas.'] },
       { t: 'Dónde está esta web', p: ['Está alojada en GitHub Pages. Como cualquier alojamiento, GitHub puede registrar la dirección de quien la visita, por seguridad.'] },
       { t: 'Tu información', p: ['Puedes preguntarnos en cualquier momento qué guardamos sobre ti, o pedirnos que lo borremos. Escríbenos desde la página de contacto.'] },
     ],
@@ -499,7 +527,7 @@ AFC.dict.es.pages = {
       { t: 'Lo que nos das', p: ['Necesitamos tus fotos, tus textos o tu información, y tú confirmas que tienes derecho a usarlos. El plazo de cada plan cuenta desde el día en que lo tenemos todo.'] },
       { t: 'Los cambios', p: ['Cada plan dice cuántas rondas de cambios incluye. Una ronda es una lista con todo lo que quieras cambiar. Después de esas rondas, te decimos antes el precio de cada cambio nuevo.'] },
       { t: 'Lo que es tuyo', p: ['El dominio y las cuentas están a tu nombre desde el principio. La web, la app, el programa o el diseño es tuyo cuando está pagado del todo, y te damos una copia de los archivos.', 'Podemos enseñar el trabajo terminado como ejemplo de lo que hacemos, solo si estás de acuerdo.'] },
-      { t: 'Lo que es de otros', p: ['Los dominios, las tiendas de apps, los servicios de pago, los buzones de correo, los anuncios y la imprenta son de otras empresas, con sus propios precios y condiciones. Se los pagas directamente.'] },
+      { t: 'Lo que es de otros', p: ['Los dominios, las tiendas de apps, los servicios de pago, los buzones de correo, los anuncios y la imprenta son de otras empresas, con sus propios precios y condiciones. Se los pagas directamente, menos el primer año del dominio en los planes que lo incluyen.'] },
       { t: 'Si algo falla', p: ['Si el error es nuestro, lo arreglamos sin coste. No podemos responder por los fallos de los servicios de otras empresas, pero te ayudamos a resolverlos.'] },
       { t: 'Si cambias de idea', p: ['Si no hemos empezado, te devolvemos lo que pagaste. Si ya empezamos, la primera mitad cubre el trabajo hecho y te lo quedas. Los servicios al mes paran cuando nos lo digas, al final del mes o del año que hayas pagado.'] },
     ],

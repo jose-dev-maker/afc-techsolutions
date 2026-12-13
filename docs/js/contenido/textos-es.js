@@ -16,6 +16,7 @@ AFC.dict.es = {
     process: 'Cómo trabajamos',
     work: 'Proyectos',
     about: 'Nosotros',
+    reviews: 'Reseñas',
     questions: 'Preguntas',
     contact: 'Contacto',
     cta: 'Hablemos',
@@ -61,8 +62,9 @@ AFC.dict.es = {
     includes: 'Qué incluye',
     add: 'Añadir a mi lista',
     added: 'En mi lista',
+    included: 'Ya va incluido',
     terms:
-      'Precios en dólares (US$). Pagas la mitad para empezar y la otra mitad cuando está listo. El alojamiento de la web es gratis, y el dominio, de $12 a $20 al año, queda siempre a tu nombre.',
+      'Precios en dólares (US$). Pagas la mitad para empezar y la otra mitad cuando está listo. Todas las webs incluyen el alojamiento, y el dominio, de $12 a $20 al año, queda siempre a tu nombre.',
     bundle: '¿Abres un negocio? Web de negocio, ficha de Google y WhatsApp Business, todo por {price}.',
     bundleAdd: 'Añadir los tres',
     families: {
@@ -73,7 +75,7 @@ AFC.dict.es = {
           onepage: {
             name: 'Una página',
             who: 'Para que te encuentren y te escriban.',
-            list: ['Una página larga con tus fotos, precios y horario', 'Botones de WhatsApp, llamada y cómo llegar', 'Una ronda de cambios'],
+            list: ['Una página larga con tus fotos, precios y horario', 'Botones de WhatsApp, llamada y cómo llegar', 'Alojamiento incluido', 'Una ronda de cambios'],
             time: 'Lista en unos 3 días',
           },
           business: {
@@ -83,14 +85,27 @@ AFC.dict.es = {
               'Hasta 5 páginas: inicio, servicios, galería, reseñas y contacto',
               'Tus reseñas reales de Google o Tripadvisor',
               'Preparada para que Google la encuentre',
+              'El dominio del primer año y el alojamiento, incluidos',
               'Dos rondas de cambios',
             ],
             time: 'Lista en una semana, más o menos',
           },
+          complete: {
+            name: 'Web completa',
+            who: 'Para abrir con todo en su sitio.',
+            list: [
+              'Todo lo de la Web de negocio, con hasta 10 páginas',
+              'En español y en inglés',
+              'Un correo con tu propio nombre, como info@tunegocio.com',
+              'Tres meses de Cuidado de la web',
+              'Tres rondas de cambios',
+            ],
+            time: 'Lista en unas 2 semanas',
+          },
           redesign: {
             name: 'Rediseño',
             who: 'Ya tienes web, pero se ve antigua.',
-            list: ['Todo lo de la Web de negocio', 'Conservas tu dominio y los textos que funcionan', 'La web vieja sigue en línea hasta que la nueva esté lista'],
+            list: ['Todo lo de la Web de negocio, en el dominio que ya tienes', 'Conservamos los textos y las fotos que funcionan', 'La web vieja sigue en línea hasta que la nueva esté lista'],
             time: 'Listo en una semana, más o menos',
           },
         },
@@ -375,7 +390,7 @@ AFC.dict.es = {
   },
   footer: {
     title: ['¿Ya lo imaginas?', 'Vamos a crearlo.'],
-    support: 'Cuéntanos tu idea por WhatsApp o por correo y te responderemos personalmente.',
+    support: 'Cuéntanos tu idea por WhatsApp y te responderemos personalmente.',
     write: 'Escríbenos',
     map: 'Todas las páginas',
     studio: 'El estudio',

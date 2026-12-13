@@ -174,7 +174,7 @@ Una paleta de marca de tres colores en proporciones fijas, más la chispa del lo
 
 ## Layout
 
-Veinte páginas sobre la misma retícula de 12 columnas, con márgenes fluidos (clamp(18px, 2.4vw, 36px)) y medianiles (clamp(16px, 2vw, 28px)). Las secciones se separan clamp(120px, 18vh, 220px). Todas comparten menú, pie y lista; su estructura sale de `tools/build.mjs`.
+Veintiuna páginas sobre la misma retícula de 12 columnas, con márgenes fluidos (clamp(18px, 2.4vw, 36px)) y medianiles (clamp(16px, 2vw, 28px)). Las secciones se separan clamp(120px, 18vh, 220px). Todas comparten menú, pie y lista; su estructura sale de `tools/build.mjs`.
 
 - **Portada:** la historia, la frase, los ocho servicios con su precio, el creador en pequeño, los conceptos y con lo que se puede contar. Cada sección termina en un enlace a la página que lo cuenta entero.
 - **Hero de la portada:** anclado durante 3,2 pantallas mientras se cuenta la historia. En el teléfono, algo más de una pantalla: la historia corre sola (ver "El teléfono").
@@ -236,6 +236,14 @@ La profundidad viene del escenario WebGL que hay detrás de la página, no de ta
 
 ### Steps (pasos)
 Una línea fina con un punto por paso; el último punto va relleno de Orchid Ink, porque es la llegada. Los pasos se llaman por su momento ("Día 1", "Primera semana"), nunca por un número suelto.
+
+### People (equipo)
+Sin fotos, las personas son los nodos del logo: un punto Orchid Ink por persona y la misma línea que los une. En horizontal en un ordenador, en vertical en el teléfono.
+
+### Reviews (reseñas)
+- **Frases, no tarjetas:** estrellas, texto y quién lo dice, una debajo de otra en el eje del 35 %. La primera va a tamaño Lead; las demás, más tranquilas.
+- **Estrellas en Orchid Ink**, nunca en Ember. Las apagadas, #8480A0.
+- **Sin reseñas no hay apartado:** solo se ve el formulario. Cada una se publica en el idioma en que se escribió.
 
 ### Drawn screens (pantallas dibujadas)
 Cada servicio enseña lo que entrega con una interfaz pequeña dibujada en HTML (css/services.css, `.mini`), medida en cqw. Usan la letra del sistema porque son pantallas, no texto de la página. Los nombres son los mismos conceptos del creador (Marea, Nube, Casa Brisa).

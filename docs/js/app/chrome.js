@@ -15,7 +15,7 @@ const { esc } = AFC.mock;
 function channels() {
   const items = [];
   const message = AFC.services.message() || t('wa.contact');
-  if (CONTACT.whatsapp) items.push({ label: t('footer.whatsapp'), href: whatsappHref(message), icon: 'i-chat', external: true });
+  if (CONTACT.whatsapp) items.push({ label: `${t('footer.whatsapp')} ${CONTACT.whatsapp.replace(/ /g, '\u00a0')}`, href: whatsappHref(message), icon: 'i-chat', external: true });
   if (CONTACT.email) items.push({ label: CONTACT.email, href: mailHref(), icon: 'i-mail' });
   CONTACT.socials.forEach((s) => {
     if (s.url) items.push({ label: s.label, href: s.url, external: true });

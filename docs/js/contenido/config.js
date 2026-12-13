@@ -17,9 +17,8 @@ const AFC = (window.AFC = window.AFC || {});
 const SITE_URL = 'https://jose-dev-maker.github.io/afc-techsolutions/';
 
 const CONTACT = {
-  // PENDIENTE: número de WhatsApp en formato internacional, solo dígitos.
-  // Ejemplo España: '34600111222'  ·  México: '5215512345678'
-  whatsapp: '',
+  // Número de WhatsApp del negocio, con el prefijo del país y escrito como debe leerse.
+  whatsapp: '+1 649 443 8896',
 
   // PENDIENTE: correo de contacto, p. ej. 'hola@afctechsolutions.com'
   email: '',
@@ -51,7 +50,7 @@ const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5, movil: 
 function whatsappHref(message = '') {
   if (!CONTACT.whatsapp) return 'contact.html';
   const text = message ? `?text=${encodeURIComponent(message)}` : '';
-  return `https://wa.me/${CONTACT.whatsapp}${text}`;
+  return `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}${text}`;
 }
 
 /** Crea un enlace de correo (mailto) con asunto y cuerpo. */

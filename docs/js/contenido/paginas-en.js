@@ -81,7 +81,7 @@ AFC.dict.en.pages = {
     faqs: [
       { q: 'Do I have to write the texts?', a: 'No. Tell us the basics the way you would explain them to a customer and we write them, in English or in Spanish.' },
       { q: 'What if my photos are not good?', a: 'Photos from a phone are usually enough: we crop them and correct the light. If one is missing, we tell you which one to take and how.' },
-      { q: 'What do I pay once it is live?', a: 'Only the domain, $12 to $20 a year. Hosting is free. If you would rather not touch anything, Website care is {$webcare} a month.' },
+      { q: 'What do I pay once it is live?', a: 'Only the domain, $12 to $20 a year, and from the Business website up the first year is already included. So is the hosting, in every plan. If you would rather not touch anything, Website care is {$webcare} a month.' },
       { q: 'I already have a website. Do I lose my domain?', a: 'No. Your domain and your email stay as they are, and your old site stays up until the new one is ready.' },
     ],
     related: ['found', 'design', 'care'],
@@ -293,8 +293,7 @@ AFC.dict.en.pages = {
       title: 'What you pay to others.',
       lead: 'These are not ours and we add nothing on top. You pay them directly, and everything is in your name.',
       list: [
-        { t: 'Domain', d: '$12 to $20 a year' },
-        { t: 'Website hosting', d: 'Free' },
+        { t: 'Domain', d: '$12 to $20 a year. From the Business website up, the first year is included' },
         { t: 'Google Play account', d: '$25, once' },
         { t: 'Card payments', d: 'PayPal’s fee from each payment' },
         { t: 'Ads', d: 'The budget you choose, paid to Meta' },
@@ -375,7 +374,7 @@ AFC.dict.en.pages = {
     ],
     ways: 'How we like to work.',
     list: [
-      { t: 'We say the price first.', d: 'It is on the website, for everyone, and it is the same for everyone.' },
+      { t: 'We say the price first.', d: 'It is here, in the open, before you even write to us.' },
       { t: 'We speak plainly.', d: 'No technical words to make it sound difficult. If something is not worth it for you, we tell you.' },
       { t: 'We do not invent anything.', d: 'Your reviews are the real ones, your photos are yours, and our examples say that they are examples.' },
       { t: 'We think of the phone first.', d: 'It is where your customers will see you, often with a bad signal and one free hand.' },
@@ -383,6 +382,35 @@ AFC.dict.en.pages = {
       { t: 'In two languages.', d: 'You can talk to us in English or in Spanish, and your website can speak either of them.' },
     ],
     team: 'Who you will talk to.',
+  },
+
+  reviews: {
+    meta: {
+      title: 'Reviews · AFC Tech Solutions',
+      description: 'Have we worked together? Tell us how it went, in your own words. We publish it exactly as you write it.',
+    },
+    title: 'How did it go?',
+    lead: 'If we have worked together, tell us in your own words. We publish it exactly as you write it.',
+    form: {
+      stars: 'Your stars',
+      star: ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'],
+      starsMissing: 'Choose from one to five stars.',
+      text: 'Your review',
+      textHint: 'What you needed, how it was to work together and what has changed since then.',
+      textMissing: 'Write at least one sentence.',
+      nameMissing: 'Tell us your name, so people know who is speaking.',
+      send: 'Send my review',
+      note: 'It opens WhatsApp with your review written, and you press send there. By sending it, you let us publish it here with your name and your business.',
+    },
+    message: {
+      hello: 'Hi AFC! I am {name}. This is my review:',
+      helloBusiness: 'Hi AFC! I am {name}, from {business}. This is my review:',
+      end: 'You can publish it on your website.',
+    },
+    words: 'In their own words.',
+    wordsLead: 'What the people we have worked with say, exactly as they wrote it.',
+    all: 'Read them all',
+    rated: '{n} of 5 stars',
   },
 
   questions: {
@@ -407,7 +435,7 @@ AFC.dict.en.pages = {
         list: [
           { q: 'How long does it take?', a: 'A one-page website, about 3 days. A business website, about a week. Every plan says its time, counted from the day we have your photos and your information.' },
           { q: 'How do I pay?', a: 'Half to start and half when it is ready, in cash, by bank transfer or with PayPal. Monthly services, by transfer or in cash.' },
-          { q: 'Are there costs I do not see?', a: 'No. Hosting is free and the domain is $12 to $20 a year, in your name. Anything you pay to others is listed on the prices page.' },
+          { q: 'Are there costs I do not see?', a: 'No. Every website includes its hosting. The domain is $12 to $20 a year, in your name, and from the Business website up we include the first one. Anything you pay to others is listed on the prices page.' },
           { q: 'What if I change my mind?', a: 'If we have not started, we give you back what you paid. If we have, the first half covers the work that is already done.' },
         ],
       },
@@ -415,9 +443,9 @@ AFC.dict.en.pages = {
         t: 'Your website',
         list: [
           { q: 'Who owns the website?', a: 'You. The domain is in your name from the first day, and when it is paid the website is yours too, with a copy of everything.' },
-          { q: 'How many changes can I ask for?', a: 'One round with the One page plan and two with the Business website. A round is a full list of everything you want to change, as long as you like.' },
+          { q: 'How many changes can I ask for?', a: 'One round with the One page plan, two with the Business website and three with the Complete one. A round is a full list of everything you want to change, as long as you like.' },
           { q: 'Will people find it on Google?', a: 'We leave it ready for Google to read: your name, what you do and where you are. How high it appears also depends on your reviews, your listing and your competitors, so nobody can promise you the first place.' },
-          { q: 'Can it be in English and Spanish?', a: 'Yes. Tell us at the start, because it changes the work: we will tell you the price before we begin.' },
+          { q: 'Can it be in English and Spanish?', a: 'Yes. The Complete website already comes in both. For the other plans, tell us at the start and we give you the price before we begin.' },
         ],
       },
       {
@@ -479,7 +507,7 @@ AFC.dict.en.pages = {
     sections: [
       { t: 'What stays in your browser', p: ['Your language, the services you add to your list and whether you have already seen the opening. They are saved on your own device so you do not have to choose again, and you can delete them by clearing the data of this website. We cannot see them.'] },
       { t: 'What we do not use', p: ['No advertising cookies, no visitor statistics and no social media buttons that track you.'] },
-      { t: 'When you write to us', p: ['The contact form does not send anything by itself: it opens WhatsApp or your email with the message written, and you decide whether to send it. What you send reaches us through those services, which have their own privacy policies.', 'We use it to answer you and to do the work you ask for. We do not sell it or share it with anyone who is not needed for that work.'] },
+      { t: 'When you write to us', p: ['The contact and review forms do not send anything by themselves: they open WhatsApp or your email with the message written, and you decide whether to send it. What you send reaches us through those services, which have their own privacy policies.', 'We use it to answer you and to do the work you ask for. We do not sell it or share it with anyone who is not needed for that work.', 'We publish a review only when you send it to us for that, and we take it down whenever you ask.'] },
       { t: 'Where this website lives', p: ['It is hosted on GitHub Pages. Like any hosting service, GitHub may record the address of whoever visits, for security.'] },
       { t: 'Your information', p: ['You can ask us at any time what we keep about you, or ask us to delete it. Write to us from the contact page.'] },
     ],
@@ -499,7 +527,7 @@ AFC.dict.en.pages = {
       { t: 'What you give us', p: ['We need your photos, your texts or your information, and you confirm that you have the right to use them. The time of each plan counts from the day we have everything.'] },
       { t: 'Changes', p: ['Each plan says how many rounds of changes it includes. A round is one list with everything you want to change. After those rounds, we tell you the price of each new change first.'] },
       { t: 'What is yours', p: ['The domain and the accounts are in your name from the beginning. The website, the app, the program or the design is yours when it is fully paid, and we give you a copy of the files.', 'We may show the finished work as an example of what we do, only if you agree.'] },
-      { t: 'What belongs to others', p: ['Domains, app stores, payment services, mailboxes, ads and printing belong to other companies, with their own prices and conditions. You pay them directly.'] },
+      { t: 'What belongs to others', p: ['Domains, app stores, payment services, mailboxes, ads and printing belong to other companies, with their own prices and conditions. You pay them directly, except the first year of the domain in the plans that include it.'] },
       { t: 'If something fails', p: ['If it is our mistake, we fix it at no cost. We cannot answer for failures of the services of other companies, but we help you solve them.'] },
       { t: 'If you change your mind', p: ['If we have not started, we give you back what you paid. If we have, the first half covers the work already done and you keep it. Monthly services stop when you tell us, at the end of the month or the year you have paid.'] },
     ],

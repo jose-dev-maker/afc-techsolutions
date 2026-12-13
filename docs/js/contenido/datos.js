@@ -24,6 +24,7 @@ const PAGES = {
   imagine: 'imagine.html',
   process: 'how-we-work.html',
   about: 'about.html',
+  reviews: 'reviews.html',
   questions: 'questions.html',
   contact: 'contact.html',
   privacy: 'privacy.html',
@@ -32,11 +33,34 @@ const PAGES = {
 };
 
 /**
- * Las personas del estudio, para la página "Nosotros".
- * PENDIENTE: mientras esté vacío, ese apartado no aparece.
+ * Las personas del estudio, para la página "Nosotros". Si está vacío, ese apartado no aparece.
  *   { name: 'Nombre', role: { en: 'What they do', es: 'Lo que hace' }, photo: 'img/nombre.webp' }
+ * La foto es opcional: o la tienen todos, o ninguno.
+ * PENDIENTE: confirmar lo que hace cada uno.
  */
-const TEAM = [];
+const TEAM = [
+  {
+    name: 'Alex Fernández Camejo',
+    role: { en: 'Your first contact. Listens to your idea, agrees on the plan with you and follows it to the end.', es: 'Tu primer contacto. Escucha tu idea, acuerda el plan contigo y la sigue hasta el final.' },
+  },
+  {
+    name: 'José Carlos Ledesma',
+    role: { en: 'Design and programming. Made the website you are looking at.', es: 'Diseño y programación. Hizo la web que estás viendo.' },
+  },
+  {
+    name: 'Pedro Luis Escobar',
+    role: { en: 'Builds websites and helps new businesses get started.', es: 'Hace páginas web y ayuda a los negocios que empiezan.' },
+  },
+];
+
+/**
+ * Las reseñas de clientes. Mientras esté vacío, solo se ve el formulario para dejar una.
+ * En cuanto haya una, salen solas en la portada, en Proyectos y en su página.
+ * Se copian tal como las mandó el cliente, en su idioma, sin corregir ni traducir.
+ *   { name: 'Nombre', business: 'Su negocio', url: 'https://su-web.com', stars: 5, lang: 'en', text: 'Lo que escribió' }
+ * La primera de la lista es la más grande: pon ahí la mejor.
+ */
+const REVIEWS = [];
 
 /** Saludos de la intro. La última palabra es siempre la del idioma del visitante. */
 const GREETINGS = [
@@ -115,5 +139,5 @@ const MOCK_COLORS = {
   gold: '#C9971C',
 };
 
-AFC.data = { PAGES, TEAM, GREETINGS, HELLO, SERVICE_VISUALS, INTRO_THUMBS, PROJECTS, BUILDER, MOCK_COLORS };
+AFC.data = { PAGES, TEAM, REVIEWS, GREETINGS, HELLO, SERVICE_VISUALS, INTRO_THUMBS, PROJECTS, BUILDER, MOCK_COLORS };
 })();

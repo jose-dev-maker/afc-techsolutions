@@ -128,7 +128,11 @@ function add(id) {
     });
   }
   chosen.add(id);
+  PLANS.get(id).includes?.forEach((other) => chosen.delete(other));
 }
+
+/** Already inside another chosen plan: it isn't charged twice. */
+const covered = (id) => [...chosen].some((other) => PLANS.get(other).includes?.includes(id));
 
 function toggle(id) {
   if (chosen.has(id)) chosen.delete(id);
@@ -343,10 +347,13 @@ function initServices({ lite = false, reduce = false } = {}) {
 
   const paintPicks = () => {
     document.querySelectorAll('[data-plan]').forEach((btn) => {
-      const on = chosen.has(btn.getAttribute('data-plan'));
+      const id = btn.getAttribute('data-plan');
+      const on = chosen.has(id);
+      const inside = covered(id);
+      btn.disabled = inside;
       btn.setAttribute('aria-pressed', String(on));
-      btn.querySelector('span').textContent = t(on ? 'services.added' : 'services.add');
-      btn.querySelector('use').setAttribute('href', on ? '#i-check' : '#i-plus');
+      btn.querySelector('span').textContent = t(inside ? 'services.included' : on ? 'services.added' : 'services.add');
+      btn.querySelector('use').setAttribute('href', on || inside ? '#i-check' : '#i-plus');
     });
     const offer = bundleBox?.querySelector('[data-bundle-add]');
     if (offer) {

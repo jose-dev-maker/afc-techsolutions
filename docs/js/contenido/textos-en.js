@@ -16,6 +16,7 @@ AFC.dict.en = {
     process: 'How we work',
     work: 'Work',
     about: 'About us',
+    reviews: 'Reviews',
     questions: 'Questions',
     contact: 'Contact',
     cta: "Let's talk",
@@ -62,8 +63,9 @@ AFC.dict.en = {
     includes: 'What it includes',
     add: 'Add to my list',
     added: 'In my list',
+    included: 'Already included',
     terms:
-      'Prices in US dollars. You pay half to start and half when it is ready. Website hosting is free, and the domain, $12 to $20 a year, is always in your name.',
+      'Prices in US dollars. You pay half to start and half when it is ready. Every website includes its hosting, and the domain, $12 to $20 a year, is always in your name.',
     bundle: 'Opening a business? A Business website, your Google listing and WhatsApp Business, all for {price}.',
     bundleAdd: 'Add all three',
     families: {
@@ -74,7 +76,7 @@ AFC.dict.en = {
           onepage: {
             name: 'One page',
             who: 'To be found and get messages.',
-            list: ['One long page with your photos, prices and hours', 'Buttons for WhatsApp, calls and directions', 'One round of changes'],
+            list: ['One long page with your photos, prices and hours', 'Buttons for WhatsApp, calls and directions', 'Hosting included', 'One round of changes'],
             time: 'Ready in about 3 days',
           },
           business: {
@@ -84,14 +86,27 @@ AFC.dict.en = {
               'Up to 5 pages: home, services, gallery, reviews and contact',
               'Your real Google or Tripadvisor reviews',
               'Set up so Google can find it',
+              'Your domain for the first year, and the hosting, included',
               'Two rounds of changes',
             ],
             time: 'Ready in about a week',
           },
+          complete: {
+            name: 'Complete website',
+            who: 'To open with everything in place.',
+            list: [
+              'Everything in the Business website, with up to 10 pages',
+              'In English and Spanish',
+              'An email with your own name, like info@yourbusiness.com',
+              'Three months of Website care',
+              'Three rounds of changes',
+            ],
+            time: 'Ready in about 2 weeks',
+          },
           redesign: {
             name: 'Redesign',
             who: 'You have a website, but it feels old.',
-            list: ['Everything in the Business website', 'You keep your domain and the texts that work', 'Your old site stays up until the new one is ready'],
+            list: ['Everything in the Business website, on the domain you already have', 'We keep the texts and the photos that work', 'Your old site stays up until the new one is ready'],
             time: 'Ready in about a week',
           },
         },
@@ -376,7 +391,7 @@ AFC.dict.en = {
   },
   footer: {
     title: ['Imagined it?', "Let's create it."],
-    support: "Tell us about your idea on WhatsApp or by email, and we'll answer you personally.",
+    support: "Tell us about your idea on WhatsApp, and we'll answer you personally.",
     write: 'Write to us',
     map: 'All pages',
     studio: 'The studio',

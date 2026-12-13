@@ -12,6 +12,7 @@ const AFC = (window.AFC = window.AFC || {});
  *   year:   precio si se paga el año entero (solo en planes al mes)
  *   each:   true si el precio es por unidad ("cada uno")
  *   main:   true en el plan que se destaca en su grupo
+ *   includes: otros planes que ya van dentro de este; en la lista no se cobran aparte
  *
  * Los nombres y lo que incluye cada plan están en textos-en.js y textos-es.js,
  * en services.families, con el mismo id.
@@ -27,9 +28,10 @@ const FAMILIES = [
     pick: 'one',
     group: 'web',
     plans: [
-      { id: 'onepage', price: 250 },
-      { id: 'business', price: 450, main: true },
-      { id: 'redesign', price: 450 },
+      { id: 'onepage', price: 450 },
+      { id: 'business', price: 850, main: true },
+      { id: 'complete', price: 1400, includes: ['email'] },
+      { id: 'redesign', price: 750 },
     ],
   },
   {
@@ -37,9 +39,9 @@ const FAMILIES = [
     pick: 'one',
     group: 'web',
     plans: [
-      { id: 'catalogue', price: 750, main: true },
-      { id: 'bookings', price: 750 },
-      { id: 'checkout', price: 950 },
+      { id: 'catalogue', price: 1100, main: true },
+      { id: 'bookings', price: 1100 },
+      { id: 'checkout', price: 1400 },
     ],
   },
   {
@@ -102,7 +104,7 @@ const FAMILIES = [
  * El primero es la oferta que se anuncia al final de la sección de servicios.
  */
 const BUNDLES = [
-  { id: 'start', plans: [['business', 'redesign', 'catalogue', 'bookings', 'checkout'], 'google', 'whatsapp'], save: 50 },
+  { id: 'start', plans: [['business', 'complete', 'redesign', 'catalogue', 'bookings', 'checkout'], 'google', 'whatsapp'], save: 50 },
   { id: 'found', plans: ['google', 'whatsapp', 'email'], save: 25 },
 ];
 

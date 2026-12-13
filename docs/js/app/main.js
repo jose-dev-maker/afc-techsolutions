@@ -255,7 +255,7 @@ const PLACE = 'afc-home-place';
 const sections = home ? [...document.querySelectorAll('main > section, .footer')] : [];
 if (home) {
   window.addEventListener('pagehide', () => {
-    const at = sections.findLastIndex((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4);
+    const at = sections.findLastIndex((el) => !el.hidden && el.getBoundingClientRect().top <= window.innerHeight * 0.4);
     try {
       if (at < 1) sessionStorage.removeItem(PLACE);
       else sessionStorage.setItem(PLACE, JSON.stringify([at, Math.round(-sections[at].getBoundingClientRect().top)]));
