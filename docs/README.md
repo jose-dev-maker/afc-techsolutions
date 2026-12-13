@@ -11,7 +11,7 @@ Web de 21 páginas, bilingüe (inglés por defecto, con selector EN/ES) y con an
 | `work.html` | Los proyectos |
 | `imagine.html` | El creador: el visitante monta un boceto de su web |
 | `how-we-work.html` | Los cuatro pasos, día a día |
-| `about.html` | El estudio y el equipo |
+| `about.html` | El estudio y, cuando se quiera, el equipo |
 | `reviews.html` | Formulario para que un cliente deje su reseña y, cuando las haya, todas las reseñas |
 | `questions.html`, `contact.html` | Preguntas y formulario |
 | `privacy.html`, `terms.html`, `404.html` | Privacidad, condiciones y página no encontrada |
@@ -101,7 +101,7 @@ Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:
 
 ## El equipo
 
-Está en `TEAM`, en `js/contenido/datos.js`: nombre, qué hace cada uno en los dos idiomas y una foto si la tienen todos. Sin fotos, los nombres salen unidos por la línea del logo. Si se vacía, la sección desaparece.
+Está en `TEAM`, en `js/contenido/datos.js`, vacío por ahora: la página Nosotros no enseña a nadie. Al añadir a las personas (nombre, qué hace cada una en los dos idiomas y una foto si la tienen todas), la sección aparece sola. Sin fotos, los nombres salen unidos por la línea del logo.
 
 ## Reseñas
 

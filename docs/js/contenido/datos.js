@@ -33,25 +33,11 @@ const PAGES = {
 };
 
 /**
- * Las personas del estudio, para la página "Nosotros". Si está vacío, ese apartado no aparece.
+ * Las personas del estudio, para la página "Nosotros". Mientras esté vacío, ese apartado no aparece.
  *   { name: 'Nombre', role: { en: 'What they do', es: 'Lo que hace' }, photo: 'img/nombre.webp' }
  * La foto es opcional: o la tienen todos, o ninguno.
- * PENDIENTE: confirmar lo que hace cada uno.
  */
-const TEAM = [
-  {
-    name: 'Alex Fernández Camejo',
-    role: { en: 'Your first contact. Listens to your idea, agrees on the plan with you and follows it to the end.', es: 'Tu primer contacto. Escucha tu idea, acuerda el plan contigo y la sigue hasta el final.' },
-  },
-  {
-    name: 'José Carlos Ledesma',
-    role: { en: 'Design and programming. Made the website you are looking at.', es: 'Diseño y programación. Hizo la web que estás viendo.' },
-  },
-  {
-    name: 'Pedro Luis Escobar',
-    role: { en: 'Builds websites and helps new businesses get started.', es: 'Hace páginas web y ayuda a los negocios que empiezan.' },
-  },
-];
+const TEAM = [];
 
 /**
  * Las reseñas de clientes. Mientras esté vacío, solo se ve el formulario para dejar una.
