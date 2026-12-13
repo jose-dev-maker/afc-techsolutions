@@ -264,6 +264,7 @@ function createStage(canvas, state, { reduce = false, lite = false } = {}) {
         : { winAmt: 0, symForm: 0, intensity: 1 },
     );
     lastLook = '';
+    winRadiusRatio = 0; // the page rounds the corners of its own picture
     frame(0);
     const p = renderer.getPixelRatio();
     const at = kind === 'window' ? box : new DOMRect(0, 0, w, Math.min(h, cssH));
