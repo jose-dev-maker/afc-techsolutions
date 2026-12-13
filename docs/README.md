@@ -1,37 +1,58 @@
 # AFC Tech Solutions: sitio web
 
-Web de una sola página, bilingüe (inglés por defecto, con selector EN/ES) y con animación 3D.
+Web de 20 páginas, bilingüe (inglés por defecto, con selector EN/ES) y con animación 3D. La portada cuenta la historia y lleva a las demás:
 
-**No necesita instalar nada ni compilar.** Haz doble clic en `index.html` y se abre en el navegador. Para publicarla, súbela tal cual a GitHub Pages o a cualquier hosting.
+| Página | Qué hay |
+|---|---|
+| `index.html` | La historia, los ocho servicios con su precio, los conceptos y con lo que se puede contar |
+| `services.html` | Los ocho servicios |
+| `websites`, `stores`, `apps`, `software`, `get-found`, `design`, `social-media`, `care` | Un servicio cada una: qué hace, planes, qué necesitamos, plazos y preguntas |
+| `prices.html` | Todos los precios, cómo se paga y lo que se paga a otros |
+| `work.html` | Los proyectos |
+| `imagine.html` | El creador: el visitante monta un boceto de su web |
+| `how-we-work.html` | Los cuatro pasos, día a día |
+| `about.html` | El estudio y, cuando haya datos, el equipo |
+| `questions.html`, `contact.html` | Preguntas y formulario |
+| `privacy.html`, `terms.html`, `404.html` | Privacidad, condiciones y página no encontrada |
+
+**No necesita instalar nada.** Haz doble clic en `index.html` y se abre en el navegador. Para publicarla, súbela tal cual a GitHub Pages o a cualquier hosting.
 
 ## Abrirla
 
 - **Ver la web:** doble clic en `index.html`.
 - **Verla en español directamente:** añade `?lang=es` al final de la dirección en el navegador.
 - **Revisar las animaciones a cámara lenta:** añade `?slowmo=0.2`.
-- **Abrirla directamente en un servicio:** añade `#` y su nombre, por ejemplo `#apps`, `#design` o `#stores`. Se salta la intro y sirve para mandarle a un cliente justo lo que preguntó. Los nombres están en `precios.js`. Se puede combinar: `?lang=es#apps`.
+- **Mandarle a un cliente justo lo que preguntó:** la página de ese servicio (`apps.html`) o sus precios (`prices.html#apps`). Con `?lang=es` se abre en español: `prices.html?lang=es#apps`.
 
 ## Qué hay en cada carpeta
 
 ```
-web/
-├── index.html          La página
+docs/
+├── *.html              Las páginas. No se editan a mano: salen de tools/build.mjs
 ├── css/                Estilos (fonts.css lleva la tipografía incrustada;
-│                       services.css, los servicios; movil.css, el teléfono)
+│                       paginas.css, las páginas; services.css, los planes; movil.css, el teléfono)
+├── img/                Fotos del terciopelo y del símbolo para el teléfono
 ├── brand/              Favicons e imagen para redes
 └── js/
     ├── contenido/      ← LO QUE VAS A EDITAR
-    │   ├── config.js       WhatsApp, correo, redes e idioma por defecto
+    │   ├── config.js       WhatsApp, correo, redes, dirección e idioma por defecto
     │   ├── precios.js      Los planes de cada servicio y sus precios
-    │   ├── datos.js        Proyectos, ejemplos de cada servicio, saludos de la intro
-    │   ├── textos-en.js    Todos los textos en inglés
-    │   └── textos-es.js    Todos los textos en español
+    │   ├── datos.js        Proyectos, equipo, ejemplos de cada servicio, saludos de la intro
+    │   ├── textos-en.js    Textos en inglés: menú, portada, servicios, planes y pie
+    │   ├── textos-es.js    Los mismos en español
+    │   ├── paginas-en.js   Textos en inglés de las páginas interiores
+    │   └── paginas-es.js   Los mismos en español
     ├── app/            Funcionamiento de la web (no hace falta tocarlo)
     │   └── 3d/             Terciopelo, símbolo 3D y partículas
     └── vendor/         Librerías: Three.js, GSAP y Lenis
+tools/
+├── build.mjs           Genera las páginas, el mapa del sitio y robots.txt
+└── partes/             La historia de la portada, los iconos y las letras del pie
 ```
 
-Después de editar un archivo, guarda y recarga la página en el navegador. No hay que compilar nada.
+Después de editar un archivo, guarda y recarga la página en el navegador: los textos y los precios se leen al abrirla.
+
+**Antes de publicar, ejecuta `node tools/build.mjs`** (hace falta Node, nada más). Escribe esos mismos textos y precios dentro de las páginas, que es lo que leen Google y la vista previa de WhatsApp. También avisa si a un idioma le falta un texto. Para cambiar la estructura de una página (qué secciones tiene y en qué orden), se edita `tools/build.mjs` y se vuelve a ejecutar.
 
 ## Datos de contacto (pendientes)
 
@@ -41,10 +62,9 @@ En `js/contenido/config.js`:
 whatsapp: '34600111222',            // con prefijo de país, solo números
 email: 'hola@tudominio.com',
 socials: [{ id: 'instagram', label: 'Instagram', url: 'https://instagram.com/...' }, …],
-showPendingSocials: false,          // ponlo en false cuando estén las URL reales
 ```
 
-Mientras no haya número, los botones de WhatsApp llevan a la sección de contacto. En cuanto lo pongas, todos abren WhatsApp con un mensaje ya escrito. El del creador incluye la idea que montó el visitante.
+Mientras no haya número, los botones de WhatsApp llevan a la página de contacto, y su formulario abre WhatsApp con el mensaje escrito y pregunta a quién mandarlo. En cuanto lo pongas, todos abren vuestro chat con el mensaje ya escrito; el del creador incluye la idea que montó el visitante. El correo y cada red aparecen en el pie y en Contacto al rellenarlos.
 
 En ese mismo archivo, `DEFAULT_LANG` decide el idioma con el que se abre la web la primera vez (`'en'` o `'es'`).
 
@@ -63,24 +83,28 @@ const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5, movil: 
 
 ## Proyectos reales
 
-Ahora la sección muestra **conceptos** (marcados como tales en la página).
+Ahora la portada y `work.html` muestran **conceptos** (marcados como tales).
 
 Para añadir un trabajo real:
 
-1. Crea la carpeta `web/work/` y guarda ahí una captura (por ejemplo `work/cliente.webp`, de unos 600×400 px).
+1. Crea la carpeta `docs/work/` y guarda ahí una captura (por ejemplo `work/cliente.webp`, de unos 600×400 px).
 2. Añádelo a `PROJECTS` en `js/contenido/datos.js`:
 
 ```js
-{ name: 'Nombre del cliente', type: 'client', url: 'https://web-del-cliente.com', image: 'work/cliente.webp' },
+{ name: 'Nombre del cliente', type: 'client', kind: { en: 'Restaurant', es: 'Restaurante' }, url: 'https://web-del-cliente.com', image: 'work/cliente.webp' },
 ```
 
 Las rutas van **sin barra inicial** (`work/…`, no `/work/…`), para que funcionen igual al abrir el archivo y en GitHub.
 
-Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:" a "Proyectos:" (en inglés, de "Concepts:" a "Selected work:"). Borra los conceptos cuando ya no los quieras.
+Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:" a "Proyectos:" (en inglés, de "Concepts:" a "Selected work:"), y la página Proyectos los enseña primero, aparte de los ejemplos. Borra los conceptos cuando ya no los quieras. Pide siempre permiso al cliente antes de enseñar su web.
+
+## El equipo
+
+`TEAM`, en `js/contenido/datos.js`, está vacío y por eso la página Nosotros no enseña a nadie. Al añadir a las personas (nombre, qué hacen en los dos idiomas y una foto si quieren), la sección aparece sola.
 
 ## Servicios y precios
 
-**Cambiar un precio:** abre `js/contenido/precios.js` y cambia el número. Se actualiza solo en todas partes: el plan, el "desde" del índice, el total de la lista y el mensaje de WhatsApp.
+**Cambiar un precio:** abre `js/contenido/precios.js` y cambia el número. Se actualiza solo en todas partes: los planes, los "desde", el menú, el total de la lista y el mensaje de WhatsApp. Al publicar, pasa `node tools/build.mjs`.
 
 **Cambiar un nombre, lo que incluye un plan o el plazo:** está en `services.families` de **los dos** archivos de textos (`textos-en.js` y `textos-es.js`), con el mismo nombre que en `precios.js`.
 
@@ -88,15 +112,13 @@ Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:
 
 **Quitar un plan:** borra su línea en `precios.js`. Si forma parte de un paquete (`BUNDLES`, al final del archivo), quítalo también de ahí.
 
-**La lista del visitante:** al tocar "Añadir a mi lista" aparece una barra abajo con el total. El botón de enviar abre WhatsApp con todo escrito (cuando haya número en `config.js`). De las webs y tiendas solo se puede elegir una, porque la tienda ya incluye la web. Los descuentos de `BUNDLES` se aplican solos.
+**La lista del visitante:** al tocar "Añadir a mi lista" aparece una barra abajo con el total. La lista le acompaña de página en página y sale ya puesta en el formulario de contacto. De las webs y tiendas solo se puede elegir una, porque la tienda ya incluye la web. Los descuentos de `BUNDLES` se aplican solos.
 
 ## Subirla a GitHub
 
 - **Solo guardar el código:** sube la carpeta tal cual.
-- **Publicarla con GitHub Pages** (gratis, con dirección `usuario.github.io/...`). GitHub Pages solo publica desde la raíz del repositorio o desde una carpeta llamada `docs`. Elige una de estas dos formas:
-  1. Haz que el repositorio sea el **contenido de esta carpeta `web/`** (que `index.html` quede en la raíz). Después ve a *Settings → Pages → Deploy from a branch → main / (root)*.
-  2. Si subes todo el proyecto, **renombra `web` a `docs`** y elige *main / docs*.
-- **Cuando tengáis dominio:** cambia `og:image` en `index.html` por la URL completa (`https://tudominio.com/brand/og-banner.png`), para que la vista previa al compartir la web salga bien.
+- **Publicarla con GitHub Pages** (gratis, con dirección `usuario.github.io/...`). En *Settings → Pages → Deploy from a branch*, elige *main / docs*.
+- **Cuando tengáis dominio:** cambia `SITE_URL` en `js/contenido/config.js` y ejecuta `node tools/build.mjs`. El mapa del sitio y la vista previa al compartir usan esa dirección.
 
 ## Cómo está construida
 
@@ -109,7 +131,8 @@ Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:
   - El terciopelo se pinta pequeño y se amplía (es suave, no se nota), y el resto del 3D va al doble de nitidez. Si el teléfono no llega, baja la nitidez solo.
   - Sin desenfoques: el cristal es un tinte casi opaco del mismo color.
   - Los planes se pasan de lado. Todo esto está en `css/movil.css`.
-- **3D:** un único lienzo detrás de toda la página (`js/app/3d/`):
+- **Las páginas:** `js/app/pages.js` (lo propio de cada una), `js/app/services.js` (planes, precios y lista) y `js/app/chrome.js` (menú y pie).
+- **3D:** un único lienzo detrás de toda la página (`js/app/3d/`). En el teléfono solo lo cargan la portada y Cómo trabajamos; las demás llevan una foto del terciopelo:
   - el terciopelo (shader);
   - el logo en 3D, reconstruido con la geometría exacta del Logo Kit;
   - las partículas del proceso (esfera, wireframe, capas y logo).

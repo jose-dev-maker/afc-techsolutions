@@ -367,11 +367,11 @@ AFC.dict.es = {
     headWork: 'Proyectos:',
     noteConcepts: 'Son ejemplos nuestros, no clientes. Abre uno y te espera para ponerle tu nombre, tu color y tu estilo.',
     noteWork: '{count} proyectos, {years}.',
+    noteMixed: 'Webs entregadas: {names}. Las demás son ejemplos nuestros.',
     openConcept: 'Haz tuya {name}',
-    // En el teléfono (mismo orden que PROJECTS en datos.js)
+    // En el teléfono
     headSamples: 'Webs de muestra. Toca una y hazla tuya.',
     noteSamples: 'Son ejemplos nuestros, no clientes. Toca uno y se abre listo para ponerle tu nombre.',
-    kinds: ['Restaurante', 'Dentista', 'Papelería', 'Estudio de arquitectura', 'Marca personal', 'Restaurante', 'Cafetería', 'Escuela de surf', 'Clínica', 'Panadería'],
   },
   footer: {
     title: ['¿Ya lo imaginas?', 'Vamos a crearlo.'],
@@ -390,6 +390,7 @@ AFC.dict.es = {
   },
   wa: {
     contact: '¡Hola AFC! Me gustaría hablar sobre mi proyecto.',
+    project: '¡Hola AFC! Tengo una idea y me gustaría empezar un proyecto.',
   },
 }
 ;

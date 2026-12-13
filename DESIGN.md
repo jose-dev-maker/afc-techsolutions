@@ -25,9 +25,15 @@ typography:
     fontWeight: 500
     lineHeight: 0.98
     letterSpacing: "-0.038em"
+  page-title:
+    fontFamily: "Sentient, Iowan Old Style, Palatino Linotype, Georgia, serif"
+    fontSize: "clamp(3.4rem, -0.1rem + 7.6vw, 8.6rem)"
+    fontWeight: 500
+    lineHeight: 0.93
+    letterSpacing: "-0.046em"
   title:
     fontFamily: "Sentient, Iowan Old Style, Palatino Linotype, Georgia, serif"
-    fontSize: "clamp(1.75rem, 1.05rem + 2.1vw, 3rem)"
+    fontSize: "clamp(1.75rem, 0.3rem + 2.95vw, 3rem)"
     fontWeight: 500
     lineHeight: 1.04
     letterSpacing: "-0.028em"
@@ -109,7 +115,7 @@ El sitio es la oscuridad que ves al cerrar los ojos y el terciopelo que se mueve
 
 La tipografía es la que habla. Una sola serif suave, Sentient, en tamaño grande y en minúscula de frase, se usa para titulares, frases y texto corrido. El contraste de escala sustituye al adorno: palabras a tamaño póster frente a un texto tranquilo de 20 px, y nada intermedio que no tenga una función.
 
-La página está hecha para ser vivida, no solo leída. El scroll mueve los momentos principales (párpados, el símbolo que se forma, las partículas de cada paso) y cada efecto tiene una versión quieta para quien reduce el movimiento.
+La portada está hecha para ser vivida, no solo leída: cuenta la historia y lleva a las demás páginas, donde cada cosa tiene su lugar (cada servicio, los precios, los proyectos, cómo trabajamos, el estudio, las preguntas y el contacto). El scroll mueve los momentos principales (párpados, el símbolo que se forma, las partículas de cada paso) y cada efecto tiene una versión quieta para quien reduce el movimiento.
 
 **Rasgos clave:**
 - Fondo oscuro y el color como acontecimiento: terciopelo, cristal y una chispa naranja.
@@ -154,7 +160,8 @@ Una paleta de marca de tres colores en proporciones fijas, más la chispa del lo
 
 ### Hierarchy (jerarquía)
 - **Display** (500, clamp(3.5rem → 11.5rem), 0.92): una línea póster por momento, como "Cierra los ojos." y los verbos del proceso.
-- **Headline** (500, clamp(2.6rem → 5.25rem), 0.98): las frases de sección, como "Lo que hacemos y lo que cuesta."
+- **Page title** (500, clamp(3.4rem → 8.6rem), 0.93): el nombre de cada página interior. Es su momento póster: uno por página, sobre el terciopelo.
+- **Headline** (500, clamp(2.6rem → 5.25rem), 0.98): las frases de sección, como "Empieza por aquí."
 - **Title** (500, clamp(1.75rem → 3rem), 1.04): títulos de fila dentro de una sección (nombres de servicios).
 - **Lead** (500, clamp(1.5rem → 2.25rem), 1.3): frases compuestas como párrafos, de tres líneas como máximo.
 - **Body** (400, clamp(1.0625rem → 1.25rem), 1.55): texto corrido, de 34 a 62 caracteres por línea.
@@ -167,13 +174,18 @@ Una paleta de marca de tres colores en proporciones fijas, más la chispa del lo
 
 ## Layout
 
-Una sola página sobre una retícula de 12 columnas, con márgenes fluidos (clamp(18px, 2.4vw, 36px)) y medianiles (clamp(16px, 2vw, 28px)). Las secciones se separan clamp(120px, 18vh, 220px).
+Veinte páginas sobre la misma retícula de 12 columnas, con márgenes fluidos (clamp(18px, 2.4vw, 36px)) y medianiles (clamp(16px, 2vw, 28px)). Las secciones se separan clamp(120px, 18vh, 220px). Todas comparten menú, pie y lista; su estructura sale de `tools/build.mjs`.
 
-- **Hero:** anclado durante 3,2 pantallas mientras se cuenta la historia. En el teléfono, algo más de una pantalla: la historia corre sola (ver "El teléfono").
-- **Servicios:** las filas cuelgan de un eje al 35 % del ancho. A la izquierda, un índice que acompaña y marca el grupo que se lee; a la derecha, cada grupo con su vista de cristal (tamaños deliberadamente distintos) y, debajo, sus planes. Por debajo de 1020 px el índice sube encima de la lista.
-- **Creador:** el texto ocupa las columnas 1–6 y el navegador flotante las 7–12. Nada tapa nunca un titular.
-- **Proceso:** cuatro paneles de pantalla completa, cada uno con un verbo fijo.
-- **Móvil (menos de 760 px):** todo se apila sobre el margen izquierdo. El índice de servicios es la lista de precios completa, los planes se pasan de lado con el siguiente asomando, y cada verbo del proceso lleva su frase justo debajo de la figura.
+- **Portada:** la historia, la frase, los ocho servicios con su precio, el creador en pequeño, los conceptos y con lo que se puede contar. Cada sección termina en un enlace a la página que lo cuenta entero.
+- **Hero de la portada:** anclado durante 3,2 pantallas mientras se cuenta la historia. En el teléfono, algo más de una pantalla: la historia corre sola (ver "El teléfono").
+- **Cabecera de página:** el título a la izquierda y el terciopelo a la derecha, con la vista del servicio o el símbolo delante. En el teléfono el terciopelo es un cielo arriba y el texto va donde ya es fondo.
+- **Páginas de servicio (las ocho iguales):** cabecera con su precio de salida, lo que hace por ti, los planes, lo que necesitamos junto a cómo va semana a semana, las preguntas de ese servicio y con qué combina.
+- **Servicios:** un mosaico de piezas de tamaños distintos, nunca ocho tarjetas iguales. En el teléfono, una debajo de otra.
+- **Precios:** las filas cuelgan del eje al 35 % del ancho. A la izquierda, un índice que acompaña y marca el grupo que se lee; a la derecha, una hoja por servicio con sus planes en filas. Por debajo de 1020 px el índice sube encima de la lista.
+- **Texto con apartados (`split`):** el titular en el eje del 35 % y el contenido a su derecha.
+- **Creador (Imagina la tuya):** el texto ocupa las columnas 1–6 y el navegador flotante las 7–12. Nada tapa nunca un titular.
+- **Proceso (Cómo trabajamos):** cuatro paneles de pantalla completa, cada uno con un verbo fijo.
+- **Móvil (menos de 760 px):** todo se apila sobre el margen izquierdo. Los planes se pasan de lado con el siguiente asomando, y cada verbo del proceso lleva su frase justo debajo de la figura.
 - **Navegación (menos de 920 px):** se reduce a logo, idioma y un enlace "Menú" que abre una lista a pantalla completa.
 
 ## Elevation & Depth
@@ -220,6 +232,11 @@ La profundidad viene del escenario WebGL que hay detrás de la página, no de ta
 - **Barra de la lista:** #343D63, flota abajo y solo existe cuando hay algo elegido. Lleva el total y una acción orquídea.
 - **Precios:** solo en js/contenido/precios.js; nunca escritos dentro de un texto.
 
+- **Fila de precio:** nombre, para quién, precio, "Añadir a mi lista" y "Qué incluye", que se abre ahí mismo. En el teléfono los dos botones comparten línea.
+
+### Steps (pasos)
+Una línea fina con un punto por paso; el último punto va relleno de Orchid Ink, porque es la llegada. Los pasos se llaman por su momento ("Día 1", "Primera semana"), nunca por un número suelto.
+
 ### Drawn screens (pantallas dibujadas)
 Cada servicio enseña lo que entrega con una interfaz pequeña dibujada en HTML (css/services.css, `.mini`), medida en cqw. Usan la letra del sistema porque son pantallas, no texto de la página. Los nombres son los mismos conceptos del creador (Marea, Nube, Casa Brisa).
 
@@ -228,8 +245,10 @@ Cada servicio enseña lo que entrega con una interfaz pequeña dibujada en HTML 
 - **Foco:** anillo Orchid Ink de 2 px.
 
 ### Navigation (navegación)
-- **Composición:** una línea limpia, no una barra. Logo, cuatro enlaces de texto, EN/ES y una acción orquídea.
+- **Composición:** una línea limpia, no una barra. Logo, cinco enlaces de texto, EN/ES y una acción orquídea. La página en la que estás queda subrayada.
+- **Servicios** abre una hoja Indigo con los ocho y su precio de salida, al pasar el ratón o con su botón. Se maneja con el teclado y se cierra con Escape.
 - **Enlaces:** el subrayado aparece con un fundido al pasar el ratón.
+- **El pie es el mapa:** todas las páginas en tres columnas (Servicios, El estudio, Contacto) sobre el campo orquídea.
 - **Al hacer scroll:** después del hero se convierte en una barra Plum sólida, se esconde al bajar y vuelve al subir. Se desvanece mientras los ojos están cerrados.
 
 ### El escenario de terciopelo (componente propio)
@@ -238,10 +257,11 @@ Un único lienzo WebGL fijo detrás de la página. Hace tres cosas:
 - **Párpados:** una elipse del 75 % del ancho que se cierra en vertical. Las capas de texto reciben la misma forma como máscara CSS.
 - **La ventana:** una ventana redondeada dentro del eslogan donde el terciopelo sigue vivo mientras el resto del fondo queda plano.
 
-El mismo lienzo dibuja el símbolo 3D de AFC y las partículas del proceso. Cada sección decide cuánto terciopelo muestra ("capítulos").
+El mismo lienzo dibuja el símbolo 3D de AFC y las partículas del proceso. Cada sección decide cuánto terciopelo muestra y en qué parte del ancho (`data-velvet`, "capítulos"). En las páginas interiores el 3D llega cuando lo demás ya está listo.
 
 ### El teléfono (clase `lite`)
 En pantallas táctiles el diseño es el mismo y cambia la maquinaria:
+- **El 3D solo donde cuenta la historia:** la portada y Cómo trabajamos. Las demás páginas llevan una foto del propio terciopelo (`img/velvet-*.webp`, unos 7 KB cada una) que se va con la página.
 - **Nada de miniaturas dentro de las frases.** En PC van entre las palabras; en el teléfono no se entienden. La frase de introducción va sola y los conceptos son webs de muestra grandes, que se pasan de lado y se abren en el creador.
 - **Con «Reducir movimiento»** (muchos iPhone lo tienen activado) no hay historia: el terciopelo del inicio y el símbolo son imágenes de la página y se van con el texto.
 - **Nada va atado al dedo.** El teléfono mueve la página aparte de los scripts, así que lo atado al scroll llega tarde y tiembla. La historia del inicio corre por tiempo, con el primer deslizón; lo fijo se hace con `position: sticky`.
@@ -249,6 +269,8 @@ En pantallas táctiles el diseño es el mismo y cambia la maquinaria:
 - **Terciopelo en dos pasadas:** la tela se pinta pequeña y se amplía; la nitidez se guarda para el símbolo, las partículas y los bordes.
 
 ### El creador en vivo (componente propio)
+Tiene su página, y la portada enseña uno pequeño que cambia solo. Los conceptos de Proyectos se abren en él ya montados.
+
 Un navegador de cristal muestra la web que imagina el visitante (negocio × estilo × color × nombre) y se redibuja con un fundido desenfocado en cada cambio. Su mensaje va ya escrito para WhatsApp o correo.
 
 ## Do's and Don'ts
@@ -258,7 +280,7 @@ Un navegador de cristal muestra la web que imagina el visitante (negocio × esti
 - **Sí** componer las frases como párrafos a tamaño Lead, con tres líneas como máximo.
 - **Sí** dar a cada animación una versión quieta para movimiento reducido, y mantener el contenido visible sin JavaScript.
 - **Sí** mostrar las formas de la marca en 3D real (el terciopelo, el símbolo, las partículas) en vez de imitaciones planas.
-- **Sí** tener cada texto visible en los dos diccionarios (js/contenido/textos-en.js y textos-es.js).
+- **Sí** tener cada texto visible en los dos diccionarios (js/contenido/textos-en.js y textos-es.js; los de las páginas, en paginas-en.js y paginas-es.js).
 
 ### Don't (no):
 - **No** poner cristal donde no haya terciopelo detrás.

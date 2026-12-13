@@ -318,7 +318,11 @@ AFC.dict.es.pages = {
     title: 'Elige una y hazla tuya.',
     lead: 'Son ejemplos nuestros, no clientes. Elige una y ponle tu nombre, tu color y tu estilo.',
     make: 'Hazla tuya',
+    // Cuando haya proyectos de clientes en datos.js
+    titleClients: 'Lo que hemos creado.',
+    leadClients: 'Webs que ya están en línea, y ejemplos nuestros para ponerles tu nombre.',
     clients: 'Webs que hemos entregado.',
+    samples: 'Ejemplos para hacer tuyos.',
     visit: 'Visitar la web',
     end: '¿Ninguna se parece a ti?',
     endText: 'Mejor. La de verdad parte de tu negocio, no de una plantilla.',

@@ -125,15 +125,22 @@ function initGallery({ lite }) {
       <li class="piece" data-reveal style="--d:${(i % 2) * 90}ms">
         <a class="piece__link sample" href="${esc(href)}"${client ? ' target="_blank" rel="noopener"' : ''}>
           <span class="sample__shot" aria-hidden="true">${shot}</span>
-          <span class="piece__line"><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(t('work.kinds')[PROJECTS.indexOf(p)] || '')}</span></span>
+          <span class="piece__line"><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(p.kind?.[getLang()] || '')}</span></span>
           <span class="piece__do">${esc(t(client ? 'pages.work.visit' : 'pages.work.make'))}${icon('i-arrow')}</span>
         </a>
       </li>`;
   };
+  // With work of clients to show, the page stops introducing itself as examples.
+  if (clients.length) {
+    for (const key of ['title', 'lead']) {
+      const el = document.querySelector(`[data-i18n="pages.work.${key}"]`);
+      el.setAttribute('data-i18n', `pages.work.${key}Clients`);
+      el.textContent = t(`pages.work.${key}Clients`);
+    }
+  }
   live(list, () => {
-    list.innerHTML =
-      (clients.length ? `<li class="gallery__head"><h2 class="sec-title">${esc(t('pages.work.clients'))}</h2></li>${clients.map(item).join('')}` : '') +
-      samples.map(item).join('');
+    const group = (key, items) => (items.length ? `${clients.length ? `<h2 class="sec-title">${esc(t(key))}</h2>` : ''}<ul class="gallery">${items.map(item).join('')}</ul>` : '');
+    list.innerHTML = group('pages.work.clients', clients) + group('pages.work.samples', samples);
     list.querySelectorAll('[data-mock]').forEach((host) => renderMock(host, PROJECTS[Number(host.getAttribute('data-mock'))].preset));
   });
 }

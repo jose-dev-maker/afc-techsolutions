@@ -272,7 +272,7 @@ const pricesPage = () => `${head({ title: 'pages.prices.title', lead: 'pages.pri
 
 const work = () => `${head({ title: 'pages.work.title', lead: 'pages.work.lead', cls: 'phead--short', cloth: 4 })}
       <section class="gallery-wrap" ${at({ 'aria-label': 'nav.work' })} data-velvet="0.9 0.15 0.55">
-        <ul class="gallery" data-gallery></ul>
+        <div data-gallery></div>
       </section>
       <section class="ending" data-velvet="0.8 0.45 0.8">
         ${tx('h2', 'pages.work.end', 'class="sec-title" data-reveal')}

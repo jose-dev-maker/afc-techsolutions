@@ -725,8 +725,11 @@ a.browser .browser__view {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: clamp(44px, 7vh, 76px) var(--gap);
 }
-.gallery__head {
-  grid-column: 1 / -1;
+.gallery-wrap .sec-title {
+  margin-bottom: clamp(28px, 4.5vh, 48px);
+}
+.gallery + .sec-title {
+  margin-top: var(--section-space);
 }
 .piece {
   grid-column: span 5;

@@ -79,22 +79,23 @@ const INTRO_THUMBS = [
  * Portafolio.
  * PENDIENTE: sustituir estos conceptos por los proyectos reales del estudio.
  *   type: 'client' para trabajos reales (el título cambia a "Proyectos" / "Selected work").
+ *   kind: a qué se dedica, en los dos idiomas.
  *   url: la web publicada (se abre en una pestaña nueva).
  *   image: ruta relativa, p. ej. 'work/mi-proyecto.webp' (carpeta docs/work, unos 1200×750 px).
  * Los conceptos, en cambio, abren la página "Imagina la tuya" con su configuración.
  *   phone: false  no sale en el teléfono, donde cada uno se ve en grande (su dibujo no cuenta bien el negocio).
  */
 const PROJECTS = [
-  { name: 'Nocturne Bistro', type: 'concept', preset: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' } },
-  { name: 'Lumen Dental', type: 'concept', preset: { business: 'clinic', mood: 'calm', color: 'ocean', name: 'Lumen' } },
-  { name: 'Paper & Pine', type: 'concept', preset: { business: 'shop', mood: 'playful', color: 'orchid', name: 'Paper & Pine' } },
-  { name: 'Atelier Norte', type: 'concept', preset: { business: 'studio', mood: 'bold', color: 'forest', name: 'Atelier Norte' } },
-  { name: 'Vera Solís', type: 'concept', preset: { business: 'personal', mood: 'calm', color: 'gold', name: 'Vera Solís' } },
-  { name: 'Casa Brisa', type: 'concept', preset: { business: 'restaurant', mood: 'calm', color: 'forest', name: 'Casa Brisa' } },
-  { name: 'Orbit Coffee', type: 'concept', phone: false, preset: { business: 'shop', mood: 'bold', color: 'gold', name: 'Orbit' } },
-  { name: 'Marea Surf School', type: 'concept', phone: false, preset: { business: 'studio', mood: 'playful', color: 'ocean', name: 'Marea' } },
-  { name: 'Clínica Sol', type: 'concept', preset: { business: 'clinic', mood: 'playful', color: 'ember', name: 'Clínica Sol' } },
-  { name: 'Nube Bakery', type: 'concept', preset: { business: 'shop', mood: 'calm', color: 'ember', name: 'Nube' } },
+  { name: 'Nocturne Bistro', type: 'concept', kind: { en: 'Restaurant', es: 'Restaurante' }, preset: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' } },
+  { name: 'Lumen Dental', type: 'concept', kind: { en: 'Dentist', es: 'Dentista' }, preset: { business: 'clinic', mood: 'calm', color: 'ocean', name: 'Lumen' } },
+  { name: 'Paper & Pine', type: 'concept', kind: { en: 'Stationery shop', es: 'Papelería' }, preset: { business: 'shop', mood: 'playful', color: 'orchid', name: 'Paper & Pine' } },
+  { name: 'Atelier Norte', type: 'concept', kind: { en: 'Architecture studio', es: 'Estudio de arquitectura' }, preset: { business: 'studio', mood: 'bold', color: 'forest', name: 'Atelier Norte' } },
+  { name: 'Vera Solís', type: 'concept', kind: { en: 'Personal brand', es: 'Marca personal' }, preset: { business: 'personal', mood: 'calm', color: 'gold', name: 'Vera Solís' } },
+  { name: 'Casa Brisa', type: 'concept', kind: { en: 'Restaurant', es: 'Restaurante' }, preset: { business: 'restaurant', mood: 'calm', color: 'forest', name: 'Casa Brisa' } },
+  { name: 'Orbit Coffee', type: 'concept', phone: false, kind: { en: 'Coffee shop', es: 'Cafetería' }, preset: { business: 'shop', mood: 'bold', color: 'gold', name: 'Orbit' } },
+  { name: 'Marea Surf School', type: 'concept', phone: false, kind: { en: 'Surf school', es: 'Escuela de surf' }, preset: { business: 'studio', mood: 'playful', color: 'ocean', name: 'Marea' } },
+  { name: 'Clínica Sol', type: 'concept', kind: { en: 'Clinic', es: 'Clínica' }, preset: { business: 'clinic', mood: 'playful', color: 'ember', name: 'Clínica Sol' } },
+  { name: 'Nube Bakery', type: 'concept', kind: { en: 'Bakery', es: 'Panadería' }, preset: { business: 'shop', mood: 'calm', color: 'ember', name: 'Nube' } },
 ];
 
 /** Opciones del creador en vivo (los nombres visibles salen de los diccionarios). */

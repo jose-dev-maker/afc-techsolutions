@@ -3,7 +3,7 @@
 const AFC = (window.AFC = window.AFC || {});
 
 const ScrollTrigger = window.ScrollTrigger;
-const { t, onLangChange } = AFC.i18n;
+const { t, getLang, onLangChange } = AFC.i18n;
 const { INTRO_THUMBS, PROJECTS } = AFC.data;
 const { renderMock, esc, ideaHref } = AFC.mock;
 
@@ -122,17 +122,23 @@ function initWork({ lite = false } = {}) {
   const para = document.querySelector('[data-work]');
   const note = document.querySelector('[data-work-note]');
   if (!para) return;
-  const hasClient = PROJECTS.some((p) => p.type === 'client');
+  // The work of clients goes first, and the note says which ones they are.
+  const clients = PROJECTS.filter((p) => p.type === 'client');
+  const list = [...clients, ...PROJECTS.filter((p) => p.type !== 'client')];
+  const hasClient = clients.length > 0;
+  const noteWork = () =>
+    clients.length < list.length
+      ? t('work.noteMixed', { names: clients.map((p) => p.name).join(', ') })
+      : t('work.noteWork', { count: list.length, years: String(new Date().getFullYear()) });
 
   // Phones: each one big enough to be seen, passed sideways with a finger.
   const renderSamples = () => {
-    const kinds = t('work.kinds');
     const item = (p, i) => {
       if (p.phone === false) return '';
       const shot = p.image
         ? `<img src="${esc(p.image)}" alt="" width="600" height="750" loading="lazy" decoding="async">`
         : `<span class="mock-host" data-work-mock="${i}"></span>`;
-      const inner = `<span class="sample__shot" aria-hidden="true">${shot}</span><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(kinds[i] || '')}</span>`;
+      const inner = `<span class="sample__shot" aria-hidden="true">${shot}</span><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(p.kind?.[getLang()] || '')}</span>`;
       return p.url
         ? `<li><a class="sample" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a></li>`
         : `<li><a class="sample" href="${esc(ideaHref(p.preset))}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</a></li>`;
@@ -140,20 +146,20 @@ function initWork({ lite = false } = {}) {
     para.classList.add('work__para--samples');
     para.innerHTML = `
       <h2 class="samples__title" id="work-title">${esc(hasClient ? t('work.headWork') : t('work.headSamples'))}</h2>
-      <ul class="samples">${PROJECTS.map(item).join('')}</ul>`;
-    if (note) note.textContent = hasClient ? t('work.noteWork', { count: PROJECTS.length, years: '2026' }) : t('work.noteSamples');
+      <ul class="samples">${list.map(item).join('')}</ul>`;
+    if (note) note.textContent = hasClient ? noteWork() : t('work.noteSamples');
   };
 
   const renderSentence = () => {
     const head = hasClient ? t('work.headWork') : t('work.headConcepts');
-    const items = PROJECTS.map((p, i) => {
+    const items = list.map((p, i) => {
       const thumb = p.image
         ? `<img src="${esc(p.image)}" alt="" width="120" height="80" loading="lazy" decoding="async">`
         : `<span class="mock-host" data-work-mock="${i}"></span>`;
       // The last word, its picture and the punctuation never part at a line break.
       const words = p.name.split(' ');
       const last = words.pop();
-      const mark = i === PROJECTS.length - 1 ? '.' : ',';
+      const mark = i === list.length - 1 ? '.' : ',';
       const inner = `${words.length ? `${esc(words.join(' '))} ` : ''}<span class="work__tail">${esc(
         last,
       )}<span class="work__thumb" aria-hidden="true">${thumb}</span><span class="work__sep" aria-hidden="true">${mark}</span></span>`;
@@ -163,13 +169,13 @@ function initWork({ lite = false } = {}) {
       return `<a class="work__item" href="${esc(ideaHref(p.preset))}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</a>`;
     });
     para.innerHTML = `<h2 class="work__head" id="work-title">${esc(head)}</h2> ${items.join(' ')}`;
-    if (note) note.textContent = hasClient ? t('work.noteWork', { count: PROJECTS.length, years: '2026' }) : t('work.noteConcepts');
+    if (note) note.textContent = hasClient ? noteWork() : t('work.noteConcepts');
   };
 
   const render = () => {
     (lite ? renderSamples : renderSentence)();
     para.querySelectorAll('[data-work-mock]').forEach((host) => {
-      const p = PROJECTS[Number(host.getAttribute('data-work-mock'))];
+      const p = list[Number(host.getAttribute('data-work-mock'))];
       if (p.preset) renderMock(host, p.preset);
     });
   };
