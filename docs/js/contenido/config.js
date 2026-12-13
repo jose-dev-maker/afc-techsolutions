@@ -32,6 +32,15 @@ const CONTACT = {
   ],
 };
 
+/**
+ * Reseñas en Google. PENDIENTE: crear la ficha del negocio y pegar aquí sus dos enlaces.
+ *   write: el que abre la ventana para dejar una reseña (en la ficha: Leer reseñas → Conseguir más reseñas)
+ *   read:  el de la ficha, donde se leen todas
+ * Con `write` puesto, la página de reseñas lleva a Google y el formulario queda
+ * para quien no tenga cuenta. Vacío, solo se ve el formulario.
+ */
+const GOOGLE_REVIEWS = { write: '', read: '' };
+
 /** Idioma por defecto cuando el visitante aún no ha elegido ('en' o 'es'). */
 const DEFAULT_LANG = 'en';
 
@@ -63,5 +72,5 @@ function mailHref(subject = '', body = '') {
   return `mailto:${CONTACT.email}${q ? `?${q}` : ''}`;
 }
 
-AFC.config = { SITE_URL, CONTACT, DEFAULT_LANG, INTRO, whatsappHref, mailHref };
+AFC.config = { SITE_URL, CONTACT, GOOGLE_REVIEWS, DEFAULT_LANG, INTRO, whatsappHref, mailHref };
 })();

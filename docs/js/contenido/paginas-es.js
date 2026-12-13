@@ -391,6 +391,14 @@ AFC.dict.es.pages = {
     },
     title: '¿Cómo te fue?',
     lead: 'Si hemos trabajado juntos, cuéntanoslo con tus propias palabras. Lo publicamos tal como lo escribas.',
+    google: {
+      lead: 'Si hemos trabajado juntos, cuéntales a otros cómo fue. En Google se tarda un minuto.',
+      write: 'Dejar mi reseña en Google',
+      note: 'Abre Google en otra pestaña. Hace falta una cuenta de Google, vale la de tu teléfono.',
+      none: 'No tengo cuenta de Google',
+      read: 'Leerlas en Google',
+      from: 'en Google',
+    },
     form: {
       stars: 'Tus estrellas',
       star: ['1 estrella', '2 estrellas', '3 estrellas', '4 estrellas', '5 estrellas'],
@@ -507,7 +515,7 @@ AFC.dict.es.pages = {
     sections: [
       { t: 'Lo que se queda en tu navegador', p: ['Tu idioma, los servicios que añades a tu lista y si ya viste la apertura. Se guardan en tu propio aparato para que no tengas que elegir otra vez, y los borras al limpiar los datos de esta web. Nosotros no podemos verlos.'] },
       { t: 'Lo que no usamos', p: ['Ni cookies de publicidad, ni estadísticas de visitas, ni botones de redes que te rastreen.'] },
-      { t: 'Cuando nos escribes', p: ['Los formularios de contacto y de reseñas no mandan nada por su cuenta: abren WhatsApp o tu correo con el mensaje escrito, y tú decides si lo envías. Lo que mandas nos llega a través de esos servicios, que tienen sus propias políticas de privacidad.', 'Lo usamos para contestarte y para hacer el trabajo que pides. No lo vendemos ni lo compartimos con nadie que no haga falta para ese trabajo.', 'Publicamos una reseña solo cuando nos la mandas para eso, y la quitamos cuando nos lo pidas.'] },
+      { t: 'Cuando nos escribes', p: ['Los formularios de contacto y de reseñas no mandan nada por su cuenta: abren WhatsApp o tu correo con el mensaje escrito, y tú decides si lo envías. Lo que mandas nos llega a través de esos servicios, que tienen sus propias políticas de privacidad.', 'Lo usamos para contestarte y para hacer el trabajo que pides. No lo vendemos ni lo compartimos con nadie que no haga falta para ese trabajo.', 'Publicamos una reseña solo cuando nos la mandas para eso o cuando ya la has puesto en Google, y la quitamos cuando nos lo pidas.'] },
       { t: 'Dónde está esta web', p: ['Está alojada en GitHub Pages. Como cualquier alojamiento, GitHub puede registrar la dirección de quien la visita, por seguridad.'] },
       { t: 'Tu información', p: ['Puedes preguntarnos en cualquier momento qué guardamos sobre ti, o pedirnos que lo borremos. Escríbenos desde la página de contacto.'] },
     ],

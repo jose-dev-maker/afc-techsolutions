@@ -133,44 +133,54 @@
           <p class="phead__lead" data-i18n="pages.reviews.lead">If we have worked together, tell us in your own words. We publish it exactly as you write it.</p>
           <p class="contact__note" data-if-reviews hidden><a class="link" href="#words" data-scroll-to="#words" data-i18n="pages.reviews.all">Read them all</a></p>
         </div>
-        <form class="contact__form" data-review-form novalidate>
-          <fieldset class="field" role="radiogroup" data-field="stars" aria-describedby="r-stars-missing">
-            <legend class="field__label" data-i18n="pages.reviews.form.stars">Your stars</legend>
-            <div class="rate">
-              <label class="rate__star"><input type="radio" name="stars" value="1" /><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span class="sr-only" data-i18n="pages.reviews.form.star.0">1 star</span></label>
+        <div class="contact__form">
+          <div class="greview" data-google-write hidden>
+            <a class="btn btn--accent" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span data-i18n="pages.reviews.google.write">Leave a review on Google</span></a>
+            <p class="note" data-i18n="pages.reviews.google.note">It opens Google in another tab. You need a Google account, the one on your phone will do.</p>
+          </div>
+          <!-- Sin enlace de Google en config.js, el formulario va abierto y sin título -->
+          <details class="rform" data-review-more open>
+            <summary hidden><span data-i18n="pages.reviews.google.none">I do not have a Google account</span><svg class="icon" aria-hidden="true"><use href="#i-caret"></use></svg></summary>
+            <form data-review-form novalidate>
+              <fieldset class="field" role="radiogroup" data-field="stars" aria-describedby="r-stars-missing">
+                <legend class="field__label" data-i18n="pages.reviews.form.stars">Your stars</legend>
+                <div class="rate">
+                  <label class="rate__star"><input type="radio" name="stars" value="1" /><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span class="sr-only" data-i18n="pages.reviews.form.star.0">1 star</span></label>
               <label class="rate__star"><input type="radio" name="stars" value="2" /><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span class="sr-only" data-i18n="pages.reviews.form.star.1">2 stars</span></label>
               <label class="rate__star"><input type="radio" name="stars" value="3" /><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span class="sr-only" data-i18n="pages.reviews.form.star.2">3 stars</span></label>
               <label class="rate__star"><input type="radio" name="stars" value="4" /><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span class="sr-only" data-i18n="pages.reviews.form.star.3">4 stars</span></label>
               <label class="rate__star"><input type="radio" name="stars" value="5" /><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span class="sr-only" data-i18n="pages.reviews.form.star.4">5 stars</span></label>
-            </div>
-            <p class="field__error" id="r-stars-missing" role="alert" hidden data-i18n="pages.reviews.form.starsMissing">Choose from one to five stars.</p>
-          </fieldset>
-          <div class="field">
-            <label class="field__label" for="r-text" data-i18n="pages.reviews.form.text">Your review</label>
-            <textarea class="input input--area" id="r-text" name="text" data-field="text" rows="6" maxlength="800" required aria-describedby="r-text-missing" data-i18n-attr="placeholder:pages.reviews.form.textHint" placeholder="What you needed, how it was to work together and what has changed since then."></textarea>
-            <p class="field__error" id="r-text-missing" role="alert" hidden data-i18n="pages.reviews.form.textMissing">Write at least one sentence.</p>
-          </div>
-          <div class="field contact__pair">
-            <div class="field">
-              <label class="field__label" for="r-name" data-i18n="pages.contact.form.name">Your name</label>
-              <input class="input" id="r-name" name="name" data-field="name" type="text" maxlength="60" autocomplete="name" required aria-describedby="r-name-missing" />
-              <p class="field__error" id="r-name-missing" role="alert" hidden data-i18n="pages.reviews.form.nameMissing">Tell us your name, so people know who is speaking.</p>
-            </div>
-            <div class="field">
-              <label class="field__label" for="r-business"><span data-i18n="pages.contact.form.business">Your business</span> (<span data-i18n="pages.contact.form.optional">optional</span>)</label>
-              <input class="input" id="r-business" name="business" type="text" maxlength="80" autocomplete="organization" />
-            </div>
-          </div>
-          <div class="contact__send">
-            <button type="submit" class="btn btn--accent"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span data-i18n="pages.reviews.form.send">Send my review</span></button>
-          </div>
-          <p class="note" data-i18n="pages.reviews.form.note">It opens WhatsApp with your review written, and you press send there. By sending it, you let us publish it here with your name and your business.</p>
-        </form>
+                </div>
+                <p class="field__error" id="r-stars-missing" role="alert" hidden data-i18n="pages.reviews.form.starsMissing">Choose from one to five stars.</p>
+              </fieldset>
+              <div class="field">
+                <label class="field__label" for="r-text" data-i18n="pages.reviews.form.text">Your review</label>
+                <textarea class="input input--area" id="r-text" name="text" data-field="text" rows="6" maxlength="800" required aria-describedby="r-text-missing" data-i18n-attr="placeholder:pages.reviews.form.textHint" placeholder="What you needed, how it was to work together and what has changed since then."></textarea>
+                <p class="field__error" id="r-text-missing" role="alert" hidden data-i18n="pages.reviews.form.textMissing">Write at least one sentence.</p>
+              </div>
+              <div class="field contact__pair">
+                <div class="field">
+                  <label class="field__label" for="r-name" data-i18n="pages.contact.form.name">Your name</label>
+                  <input class="input" id="r-name" name="name" data-field="name" type="text" maxlength="60" autocomplete="name" required aria-describedby="r-name-missing" />
+                  <p class="field__error" id="r-name-missing" role="alert" hidden data-i18n="pages.reviews.form.nameMissing">Tell us your name, so people know who is speaking.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="r-business"><span data-i18n="pages.contact.form.business">Your business</span> (<span data-i18n="pages.contact.form.optional">optional</span>)</label>
+                  <input class="input" id="r-business" name="business" type="text" maxlength="80" autocomplete="organization" />
+                </div>
+              </div>
+              <div class="contact__send">
+                <button type="submit" class="btn btn--accent"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span data-i18n="pages.reviews.form.send">Send my review</span></button>
+              </div>
+              <p class="note" data-i18n="pages.reviews.form.note">It opens WhatsApp with your review written, and you press send there. By sending it, you let us publish it here with your name and your business.</p>
+            </form>
+          </details>
+        </div>
       </section>
       <section class="split split--field" id="words" data-if-reviews hidden>
         <div class="split__side">
           <h2 class="split__title" data-reveal data-i18n="pages.reviews.words">In their own words.</h2>
-          <p class="split__lead" data-reveal data-i18n="pages.reviews.wordsLead">What the people we have worked with say, exactly as they wrote it.</p>
+          <p class="split__lead" data-reveal data-i18n="pages.reviews.wordsLead">What the people we have worked with say, exactly as they wrote it.</p><a class="link" href="#" data-google-read target="_blank" rel="noopener" hidden data-i18n="pages.reviews.google.read">Read them on Google</a>
         </div>
         <div class="split__main">
           <ul class="words" data-reviews=""></ul>

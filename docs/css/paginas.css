@@ -954,7 +954,8 @@ a.browser .browser__view {
 .contact__pair .field + .field {
   margin-top: 0;
 }
-.contact__form > * + .field {
+.contact__form > * + .field,
+.rform form > * + .field {
   margin-top: 26px;
 }
 .field__error {
@@ -1063,6 +1064,36 @@ a.browser .browser__view {
   .rate__star:has(~ .rate__star:hover) {
     color: var(--orchid-ink);
   }
+}
+/* Con la ficha de Google: el botón primero y el formulario plegado */
+.greview {
+  padding-bottom: 18px;
+}
+.rform summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rform summary::-webkit-details-marker {
+  display: none;
+}
+.rform summary .icon {
+  transition: transform 300ms var(--ease-out);
+}
+.rform[open] summary .icon {
+  transform: rotate(180deg);
+}
+.rform summary:not([hidden]) + form {
+  margin-top: 18px;
+}
+.word__who small {
+  font-size: 1rem;
+  color: #cbc3d8;
 }
 .words {
   display: grid;
@@ -1576,7 +1607,8 @@ a.browser .browser__view {
   .team__list--names p {
     margin-top: 6px;
   }
-  .contact__send .btn {
+  .contact__send .btn,
+  .greview .btn {
     width: 100%;
   }
 }

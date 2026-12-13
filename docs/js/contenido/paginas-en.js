@@ -391,6 +391,14 @@ AFC.dict.en.pages = {
     },
     title: 'How did it go?',
     lead: 'If we have worked together, tell us in your own words. We publish it exactly as you write it.',
+    google: {
+      lead: 'If we have worked together, tell others how it was. On Google it takes a minute.',
+      write: 'Leave a review on Google',
+      note: 'It opens Google in another tab. You need a Google account, the one on your phone will do.',
+      none: 'I do not have a Google account',
+      read: 'Read them on Google',
+      from: 'on Google',
+    },
     form: {
       stars: 'Your stars',
       star: ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'],
@@ -507,7 +515,7 @@ AFC.dict.en.pages = {
     sections: [
       { t: 'What stays in your browser', p: ['Your language, the services you add to your list and whether you have already seen the opening. They are saved on your own device so you do not have to choose again, and you can delete them by clearing the data of this website. We cannot see them.'] },
       { t: 'What we do not use', p: ['No advertising cookies, no visitor statistics and no social media buttons that track you.'] },
-      { t: 'When you write to us', p: ['The contact and review forms do not send anything by themselves: they open WhatsApp or your email with the message written, and you decide whether to send it. What you send reaches us through those services, which have their own privacy policies.', 'We use it to answer you and to do the work you ask for. We do not sell it or share it with anyone who is not needed for that work.', 'We publish a review only when you send it to us for that, and we take it down whenever you ask.'] },
+      { t: 'When you write to us', p: ['The contact and review forms do not send anything by themselves: they open WhatsApp or your email with the message written, and you decide whether to send it. What you send reaches us through those services, which have their own privacy policies.', 'We use it to answer you and to do the work you ask for. We do not sell it or share it with anyone who is not needed for that work.', 'We publish a review only when you send it to us for that or when you have already posted it on Google, and we take it down whenever you ask.'] },
       { t: 'Where this website lives', p: ['It is hosted on GitHub Pages. Like any hosting service, GitHub may record the address of whoever visits, for security.'] },
       { t: 'Your information', p: ['You can ask us at any time what we keep about you, or ask us to delete it. Write to us from the contact page.'] },
     ],

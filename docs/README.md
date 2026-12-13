@@ -111,7 +111,9 @@ Mándale al cliente el enlace `reviews.html` (en español, `reviews.html?lang=es
 { name: 'Nombre', business: 'Su negocio', url: 'https://su-web.com', stars: 5, lang: 'en', text: 'Lo que escribió' },
 ```
 
-Con la primera, aparecen solas en la portada, en Proyectos y en su página. La primera de la lista sale más grande. No se corrigen, no se traducen y no se inventan.
+**Con Google:** cuando exista la ficha del negocio, pega sus dos enlaces en `GOOGLE_REVIEWS` (`js/contenido/config.js`). El botón principal pasa a ser el de Google y el formulario queda plegado para quien no tenga cuenta. Las reseñas de Google se copian igual, con `google: true`.
+
+Con la primera reseña, aparecen solas en la portada, en Proyectos y en su página. La primera de la lista sale más grande. No se corrigen, no se traducen y no se inventan.
 
 ## Servicios y precios
 

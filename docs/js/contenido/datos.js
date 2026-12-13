@@ -44,6 +44,7 @@ const TEAM = [];
  * En cuanto haya una, salen solas en la portada, en Proyectos y en su página.
  * Se copian tal como las mandó el cliente, en su idioma, sin corregir ni traducir.
  *   { name: 'Nombre', business: 'Su negocio', url: 'https://su-web.com', stars: 5, lang: 'en', text: 'Lo que escribió' }
+ * Si viene de Google, añade google: true y se dice de dónde es.
  * La primera de la lista es la más grande: pon ahí la mejor.
  */
 const REVIEWS = [];

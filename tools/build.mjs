@@ -367,38 +367,51 @@ const reviews = () => `
           ${tx('p', 'pages.reviews.lead', 'class="phead__lead"')}
           <p class="contact__note" data-if-reviews hidden>${link('pages.reviews.all', '#words', 'data-scroll-to="#words"')}</p>
         </div>
-        <form class="contact__form" data-review-form novalidate>
-          <fieldset class="field" role="radiogroup" data-field="stars" aria-describedby="r-stars-missing">
-            ${tx('legend', 'pages.reviews.form.stars', 'class="field__label"')}
-            <div class="rate">
-              ${t('pages.reviews.form.star')
-                .map((_, i) => `<label class="rate__star"><input type="radio" name="stars" value="${i + 1}" />${icon('i-star')}${tx('span', `pages.reviews.form.star.${i}`, 'class="sr-only"')}</label>`)
-                .join('\n              ')}
-            </div>
-            ${tx('p', 'pages.reviews.form.starsMissing', 'class="field__error" id="r-stars-missing" role="alert" hidden')}
-          </fieldset>
-          <div class="field">
-            ${tx('label', 'pages.reviews.form.text', 'class="field__label" for="r-text"')}
-            <textarea class="input input--area" id="r-text" name="text" data-field="text" rows="6" maxlength="800" required aria-describedby="r-text-missing" ${at({ placeholder: 'pages.reviews.form.textHint' })}></textarea>
-            ${tx('p', 'pages.reviews.form.textMissing', 'class="field__error" id="r-text-missing" role="alert" hidden')}
+        <div class="contact__form">
+          <div class="greview" data-google-write hidden>
+            ${btn('pages.reviews.google.write', '#', { ico: 'i-star', first: true, attrs: 'target="_blank" rel="noopener"' })}
+            ${tx('p', 'pages.reviews.google.note', 'class="note"')}
           </div>
-          <div class="field contact__pair">
-            <div class="field">
-              ${tx('label', 'pages.contact.form.name', 'class="field__label" for="r-name"')}
-              <input class="input" id="r-name" name="name" data-field="name" type="text" maxlength="60" autocomplete="name" required aria-describedby="r-name-missing" />
-              ${tx('p', 'pages.reviews.form.nameMissing', 'class="field__error" id="r-name-missing" role="alert" hidden')}
-            </div>
-            <div class="field">
-              <label class="field__label" for="r-business">${tx('span', 'pages.contact.form.business')} (${tx('span', 'pages.contact.form.optional')})</label>
-              <input class="input" id="r-business" name="business" type="text" maxlength="80" autocomplete="organization" />
-            </div>
-          </div>
-          <div class="contact__send">
-            <button type="submit" class="btn btn--accent">${icon('i-chat')}${tx('span', 'pages.reviews.form.send')}</button>
-          </div>
-          ${tx('p', 'pages.reviews.form.note', 'class="note"')}
-        </form>
-      </section>${words({ cls: 'split--field', left: tx('p', 'pages.reviews.wordsLead', 'class="split__lead" data-reveal') })}`;
+          <!-- Sin enlace de Google en config.js, el formulario va abierto y sin título -->
+          <details class="rform" data-review-more open>
+            <summary hidden>${tx('span', 'pages.reviews.google.none')}${icon('i-caret')}</summary>
+            <form data-review-form novalidate>
+              <fieldset class="field" role="radiogroup" data-field="stars" aria-describedby="r-stars-missing">
+                ${tx('legend', 'pages.reviews.form.stars', 'class="field__label"')}
+                <div class="rate">
+                  ${t('pages.reviews.form.star')
+                    .map((_, i) => `<label class="rate__star"><input type="radio" name="stars" value="${i + 1}" />${icon('i-star')}${tx('span', `pages.reviews.form.star.${i}`, 'class="sr-only"')}</label>`)
+                    .join('\n              ')}
+                </div>
+                ${tx('p', 'pages.reviews.form.starsMissing', 'class="field__error" id="r-stars-missing" role="alert" hidden')}
+              </fieldset>
+              <div class="field">
+                ${tx('label', 'pages.reviews.form.text', 'class="field__label" for="r-text"')}
+                <textarea class="input input--area" id="r-text" name="text" data-field="text" rows="6" maxlength="800" required aria-describedby="r-text-missing" ${at({ placeholder: 'pages.reviews.form.textHint' })}></textarea>
+                ${tx('p', 'pages.reviews.form.textMissing', 'class="field__error" id="r-text-missing" role="alert" hidden')}
+              </div>
+              <div class="field contact__pair">
+                <div class="field">
+                  ${tx('label', 'pages.contact.form.name', 'class="field__label" for="r-name"')}
+                  <input class="input" id="r-name" name="name" data-field="name" type="text" maxlength="60" autocomplete="name" required aria-describedby="r-name-missing" />
+                  ${tx('p', 'pages.reviews.form.nameMissing', 'class="field__error" id="r-name-missing" role="alert" hidden')}
+                </div>
+                <div class="field">
+                  <label class="field__label" for="r-business">${tx('span', 'pages.contact.form.business')} (${tx('span', 'pages.contact.form.optional')})</label>
+                  <input class="input" id="r-business" name="business" type="text" maxlength="80" autocomplete="organization" />
+                </div>
+              </div>
+              <div class="contact__send">
+                <button type="submit" class="btn btn--accent">${icon('i-chat')}${tx('span', 'pages.reviews.form.send')}</button>
+              </div>
+              ${tx('p', 'pages.reviews.form.note', 'class="note"')}
+            </form>
+          </details>
+        </div>
+      </section>${words({
+        cls: 'split--field',
+        left: `${tx('p', 'pages.reviews.wordsLead', 'class="split__lead" data-reveal')}${link('pages.reviews.google.read', '#', 'data-google-read target="_blank" rel="noopener" hidden')}`,
+      })}`;
 
 const questions = () => `${head({ title: 'pages.questions.title', lead: 'pages.questions.lead', cls: 'phead--short', cloth: 3 })}
       ${t('pages.questions.groups')

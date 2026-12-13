@@ -5,7 +5,7 @@ const AFC = (window.AFC = window.AFC || {});
 const { t, getLang, onLangChange } = AFC.i18n;
 const { FAMILIES } = AFC.prices;
 const { PAGES, PROJECTS, TEAM, REVIEWS } = AFC.data;
-const { SITE_URL, CONTACT, whatsappHref, mailHref } = AFC.config;
+const { SITE_URL, CONTACT, GOOGLE_REVIEWS, whatsappHref, mailHref } = AFC.config;
 const { renderMock, esc, ideaHref } = AFC.mock;
 const { title, fromText, paintVisual, lean, lines, itemsMarkup, totalText, toggle, size, onListChange } = AFC.services;
 
@@ -180,7 +180,7 @@ function reviewMarkup(r) {
     <li class="word" data-reveal>
       ${starsMarkup(r.stars)}
       <blockquote lang="${esc(r.lang)}">${esc(r.text)}</blockquote>
-      <p class="word__who"><span>${esc(r.name)}</span>${business}</p>
+      <p class="word__who"><span>${esc(r.name)}</span>${business}${r.google ? `<small>${esc(t('pages.reviews.google.from'))}</small>` : ''}</p>
     </li>`;
 }
 
@@ -195,6 +195,26 @@ function initReviews() {
       list.innerHTML = REVIEWS.slice(0, max).map(reviewMarkup).join('');
     });
   });
+}
+
+/** With the links of the Google listing, Google comes first and the form is for who has no account. */
+function initGoogleReviews() {
+  const { write, read } = GOOGLE_REVIEWS;
+  const seeAll = document.querySelector('[data-google-read]');
+  if (seeAll && read) {
+    seeAll.href = read;
+    seeAll.hidden = false;
+  }
+  const box = document.querySelector('[data-google-write]');
+  if (!box || !write) return;
+  box.querySelector('a').href = write;
+  box.hidden = false;
+  const more = document.querySelector('[data-review-more]');
+  more.open = false;
+  more.querySelector('summary').hidden = false;
+  const lead = document.querySelector('[data-i18n="pages.reviews.lead"]');
+  lead.setAttribute('data-i18n', 'pages.reviews.google.lead');
+  lead.textContent = t('pages.reviews.google.lead');
 }
 
 /** The client writes the review; WhatsApp sends it, and we add it to datos.js as it came. */
@@ -361,6 +381,7 @@ function initPages({ page, lite = false, reduce = false }) {
   initGallery({ lite });
   initTeam();
   initReviews();
+  initGoogleReviews();
   initReviewForm();
   initContactForm();
   initOffersData(page);
