@@ -80,17 +80,15 @@ function initHero({ state, reduce, lite = false }) {
 
   gsap.set(lead, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
   const depth = lite ? -520 : -2600;
+  const spotOf = (el, i) => {
+    const [x, y] = lite
+      ? PHONE_SPOTS[i % PHONE_SPOTS.length]
+      : [el.style.getPropertyValue('--x'), el.style.getPropertyValue('--y')];
+    return { x: within(el, unit(x, window.innerWidth)), y: unit(y, window.innerHeight) };
+  };
+  const placeIdeas = () => ideas.forEach((el, i) => gsap.set(el, spotOf(el, i)));
   ideas.forEach((el, i) => {
-    const spot = lite ? PHONE_SPOTS[i % PHONE_SPOTS.length] : null;
-    const at = (prop, k) => (spot ? spot[k] : el.style.getPropertyValue(prop));
-    gsap.set(el, {
-      xPercent: -50,
-      yPercent: -50,
-      x: () => within(el, unit(at('--x', 0), window.innerWidth)),
-      y: () => unit(at('--y', 1), window.innerHeight),
-      z: depth,
-      autoAlpha: 0,
-    });
+    gsap.set(el, { xPercent: -50, yPercent: -50, ...spotOf(el, i), z: depth, autoAlpha: 0 });
   });
 
   const tl = gsap.timeline({
@@ -135,7 +133,7 @@ function initHero({ state, reduce, lite = false }) {
           [lite ? '22%' : '28%']: { autoAlpha: 1, ...blur(0) },
           // On a narrow screen each idea fades before it grows past the edges.
           [lite ? '66%' : '76%']: { autoAlpha: 1, ...blur(0) },
-          '100%': { z: lite ? 60 : 700, autoAlpha: 0, ...blur(6) },
+          '100%': { z: lite ? 0 : 700, autoAlpha: 0, ...blur(6) },
         },
         duration: lite ? 0.135 : 0.19,
         ease: 'none',
@@ -176,7 +174,10 @@ function initHero({ state, reduce, lite = false }) {
   if (lite) {
     tl.timeScale(1 / STORY);
     begin = () => {
-      if (tl.progress() === 0) tl.play();
+      if (tl.progress() > 0) return;
+      // Measured again here: the typeface, the language or the turn of the phone may have changed their widths.
+      placeIdeas();
+      tl.play();
     };
     // Leaving early, or arriving further down the page, settles on the slogan.
     finish = () => {

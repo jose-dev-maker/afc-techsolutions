@@ -87,7 +87,7 @@ const DRAW = {
     const art = [
       '<rect width="60" height="100" fill="#2D6CDF"/><circle cx="42" cy="26" r="11" fill="#fff" opacity=".9"/><path d="M0 66c10-9 20-9 30 0s20 9 30 0v34H0z" fill="#0d2d6b"/>',
       '<rect width="60" height="100" fill="#E9672B"/><circle cx="30" cy="52" r="17" fill="#ffd9a8"/><path d="M0 60c10-6 20-6 30 0s20 6 30 0v40H0z" fill="#7c2a12"/>',
-      '<rect width="60" height="100" fill="#A83B89"/><path d="M12 80C14 40 26 18 34 18s10 26 6 62z" fill="#fff" opacity=".92"/><path d="M27 78c0-24 4-40 8-52" stroke="#A83B89" stroke-width="2" fill="none"/><path d="M0 82c12-6 22-6 32 0s18 6 28 0v18H0z" fill="#5a1b49"/>',
+      '<rect width="60" height="100" fill="#A83B89"/><path d="M12 80C14 40 26 18 34 18s10 26 6 62z" fill="#fff" opacity=".92"/><path d="M27 78c0-24 4-40 8-52" stroke="#A83B89" stroke-width="2" fill="none"/><path d="M0 70c12-6 22-6 32 0s18 6 28 0v30H0z" fill="#5a1b49"/>',
     ];
     return `
       <div class="mini mini--social">

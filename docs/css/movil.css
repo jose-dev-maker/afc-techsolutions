@@ -81,7 +81,8 @@
   font-size: clamp(1.9rem, 8vw, 3rem);
 }
 .lite .mind__idea {
-  font-size: clamp(1.35rem, min(6vw, 7svh), 2.6rem);
+  /* La frase más larga cabe entera hasta en 320 px */
+  font-size: clamp(1.1rem, min(5.9vw, 7svh), 2.6rem);
 }
 
 /* ---------- 2. Composición para una mano ---------- */
@@ -428,6 +429,11 @@
     .mock[data-mood='bold'] .mock__title {
       margin-bottom: 4cqw;
       font-size: 9.4cqw;
+    }
+    /* En dos columnas, la palabra más larga («PRUÉBALO») tiene que caber entera */
+    .compare .mock[data-mood='bold'] .mock__title {
+      font-size: 7.6cqw;
+      overflow-wrap: normal;
     }
     .mock__btn {
       padding: 2.8cqw 4.6cqw;
