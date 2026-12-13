@@ -242,6 +242,8 @@ El mismo lienzo dibuja el símbolo 3D de AFC y las partículas del proceso. Cada
 
 ### El teléfono (clase `lite`)
 En pantallas táctiles el diseño es el mismo y cambia la maquinaria:
+- **Nada de miniaturas dentro de las frases.** En PC van entre las palabras; en el teléfono no se entienden. La frase de introducción va sola y los conceptos son webs de muestra grandes, que se pasan de lado y se abren en el creador.
+- **Con «Reducir movimiento»** (muchos iPhone lo tienen activado) no hay historia: el terciopelo del inicio y el símbolo son imágenes de la página y se van con el texto.
 - **Nada va atado al dedo.** El teléfono mueve la página aparte de los scripts, así que lo atado al scroll llega tarde y tiembla. La historia del inicio corre por tiempo, con el primer deslizón; lo fijo se hace con `position: sticky`.
 - **Sin desenfoques.** El cristal es un tinte casi opaco (#2C3455) con el mismo borde; los textos entran con fundido.
 - **Terciopelo en dos pasadas:** la tela se pinta pequeña y se amplía; la nitidez se guarda para el símbolo, las partículas y los bordes.

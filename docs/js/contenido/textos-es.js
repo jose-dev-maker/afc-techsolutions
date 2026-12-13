@@ -370,6 +370,10 @@ AFC.dict.es = {
     noteConcepts: 'Diseños conceptuales hechos con el creador de arriba. Muy pronto, proyectos de clientes en esta página.',
     noteWork: '{count} proyectos, {years}.',
     openConcept: 'Abrir {name} en el creador',
+    // En el teléfono (mismo orden que PROJECTS en datos.js)
+    headSamples: 'Webs de muestra. Toca una y hazla tuya.',
+    noteSamples: 'Son ejemplos nuestros, no clientes. Al tocar uno se abre en el creador de arriba, listo para ponerle tu nombre.',
+    kinds: ['Restaurante', 'Dentista', 'Papelería', 'Estudio de arquitectura', 'Marca personal', 'Restaurante', 'Cafetería', 'Escuela de surf', 'Clínica', 'Panadería'],
   },
   footer: {
     title: ['¿Ya lo imaginas?', 'Vamos a crearlo.'],

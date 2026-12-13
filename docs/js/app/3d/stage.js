@@ -68,6 +68,7 @@ function createStage(canvas, state, { reduce = false, lite = false } = {}) {
   let winRadiusRatio = 0.22;
 
   function measure() {
+    docked = null;
     cssW = canvas.clientWidth || window.innerWidth;
     cssH = canvas.clientHeight || window.innerHeight;
     renderer.setSize(cssW, cssH, false);
@@ -101,6 +102,8 @@ function createStage(canvas, state, { reduce = false, lite = false } = {}) {
   let flatDrawn = false;
   let odd = false;
   let clothMode = -1;
+  let docked = null; // the slogan's window once it has settled (phones)
+  let lastLook = '';
 
   // Phones only: if the average frame stays over budget for a second and a half,
   // step the pixel density down (2 → 1.5 → 1.25) until it fits.
@@ -145,15 +148,22 @@ function createStage(canvas, state, { reduce = false, lite = false } = {}) {
 
     // Window inside the slogan
     let winVisible = false;
-    if (state.winEl) {
-      const r = state.winEl.getBoundingClientRect();
-      if (lite) {
-        // While the hero scrolls away the canvas travels with it (see movil.css),
-        // so the window is placed relative to the canvas, not to the screen.
-        const c = canvas.getBoundingClientRect();
-        r.x -= c.left;
-        r.y -= c.top;
+    if (state.winBox || state.winEl) {
+      let r = state.winBox || docked;
+      if (!r) {
+        r = state.winEl.getBoundingClientRect();
+        if (lite) {
+          // While the hero scrolls away the canvas travels with it (see movil.css),
+          // so the window is placed relative to the canvas, not to the screen.
+          const c = canvas.getBoundingClientRect();
+          r.x -= c.left;
+          r.y -= c.top;
+          // Once settled it is never measured again: reading positions while the
+          // finger moves the page is what makes a picture shake.
+          if (state.dock === 1 && state.winScale === 1 && !state.past) docked = r;
+        }
       }
+      if (state.past) r = new DOMRect(r.x, -2 * cssH, r.width, r.height);
       const p = renderer.getPixelRatio();
       winVisible = r.bottom > -40 && r.top < cssH + 40 && r.width > 0;
       u.uWin.value.set(r.left * p, (cssH - r.bottom) * p, r.width * p, r.height * p);
@@ -198,6 +208,14 @@ function createStage(canvas, state, { reduce = false, lite = false } = {}) {
     if (!animated && flatDrawn) return;
     flatDrawn = !animated;
 
+    // Still pages on a phone: paint only when what is shown has changed.
+    if (reduce && lite) {
+      const look = [state.intensity, state.chapter, state.particles, state.morph.toFixed(4), state.winAmt].join();
+      if (look === lastLook) return;
+      lastLook = look;
+      clothMode = -1;
+    }
+
     if (clothTarget) {
       // The folds move slowly: repaint them every other frame, or at once when
       // the view switches between the whole screen and the slogan's window.
@@ -226,10 +244,42 @@ function createStage(canvas, state, { reduce = false, lite = false } = {}) {
     flatDrawn = false;
   }
   resize();
+
+  /**
+   * Phones with Reduce Motion: paints one picture into an element of the page, so
+   * it scrolls with the text instead of being chased by the fixed canvas.
+   * `kind` is 'window' (the symbol in the slogan) or 'velvet' (the first screen).
+   */
+  function still(picture, kind) {
+    const w = picture.clientWidth;
+    const h = picture.clientHeight;
+    if (!w || !h) return;
+    const keep = { ...state };
+    const box = new DOMRect(Math.max(0, (cssW - w) / 2), Math.max(0, (cssH - h) / 2), w, h);
+    Object.assign(
+      state,
+      { glActive: true, eye: 1, phos: 0, zoom: 1, chapter: 0, sideAmt: 0, particles: 0, past: false },
+      kind === 'window'
+        ? { winBox: box, winAmt: 1, winOpen: 1, winScale: 1, symForm: 1, dock: 1, intensity: 0 }
+        : { winAmt: 0, symForm: 0, intensity: 1 },
+    );
+    lastLook = '';
+    frame(0);
+    const p = renderer.getPixelRatio();
+    const at = kind === 'window' ? box : new DOMRect(0, 0, w, Math.min(h, cssH));
+    picture.width = Math.round(w * p);
+    picture.height = Math.round(h * p);
+    picture.getContext('2d').drawImage(canvas, at.x * p, at.y * p, at.width * p, at.height * p, 0, 0, picture.width, picture.height);
+    Object.assign(state, keep);
+    lastLook = '';
+    flatDrawn = false;
+  }
+
   return {
     renderer,
     resize,
     frame,
+    still,
     /** Draws everything once behind the hello, so nothing is built mid-scroll. */
     warm() {
       const keep = { ...state };

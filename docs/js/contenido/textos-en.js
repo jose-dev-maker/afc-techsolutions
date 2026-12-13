@@ -371,6 +371,10 @@ AFC.dict.en = {
     noteConcepts: 'Concept designs made with the builder above. Client projects are coming to this page soon.',
     noteWork: '{count} projects, {years}.',
     openConcept: 'Open {name} in the builder',
+    // En el teléfono (mismo orden que PROJECTS en datos.js)
+    headSamples: 'Sample sites. Tap one to make it yours.',
+    noteSamples: 'These are our own examples, not clients. Tap one and it opens in the builder above, ready for your name.',
+    kinds: ['Restaurant', 'Dentist', 'Stationery shop', 'Architecture studio', 'Personal brand', 'Restaurant', 'Coffee shop', 'Surf school', 'Clinic', 'Bakery'],
   },
   footer: {
     title: ['Imagined it?', "Let's create it."],

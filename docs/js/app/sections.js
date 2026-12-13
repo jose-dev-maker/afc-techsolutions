@@ -10,11 +10,19 @@ const { renderMock, esc } = AFC.mock;
 /* ------------------------------------------------------------------
    Intro statement: text with small live pictures between the words
    ------------------------------------------------------------------ */
-function initIntro() {
+function initIntro({ lite = false } = {}) {
   const el = document.querySelector('[data-intro]');
   if (!el) return;
   const render = () => {
     const parts = [...t('intro')];
+    if (lite) {
+      // On a phone the pictures would be too small to understand: words alone.
+      el.textContent = parts
+        .filter((p) => typeof p === 'string')
+        .join(' ')
+        .replace(/\s+([,.;:!?])/g, '$1');
+      return;
+    }
     const alts = t('introAlt');
     let out = '';
     parts.forEach((p, i) => {
@@ -110,13 +118,33 @@ function initProcess(state) {
 /* ------------------------------------------------------------------
    Work: all names in one paragraph, each with a small picture
    ------------------------------------------------------------------ */
-function initWork({ onPreset }) {
+function initWork({ onPreset, lite = false }) {
   const para = document.querySelector('[data-work]');
   const note = document.querySelector('[data-work-note]');
   if (!para) return;
   const hasClient = PROJECTS.some((p) => p.type === 'client');
 
-  const render = () => {
+  // Phones: each one big enough to be seen, passed sideways with a finger.
+  const renderSamples = () => {
+    const kinds = t('work.kinds');
+    const item = (p, i) => {
+      if (p.phone === false) return '';
+      const shot = p.image
+        ? `<img src="${esc(p.image)}" alt="" width="600" height="750" loading="lazy" decoding="async">`
+        : `<span class="mock-host" data-work-mock="${i}"></span>`;
+      const inner = `<span class="sample__shot" aria-hidden="true">${shot}</span><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(kinds[i] || '')}</span>`;
+      return p.url
+        ? `<li><a class="sample" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a></li>`
+        : `<li><button type="button" class="sample" data-preset="${i}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</button></li>`;
+    };
+    para.classList.add('work__para--samples');
+    para.innerHTML = `
+      <h2 class="samples__title" id="work-title">${esc(hasClient ? t('work.headWork') : t('work.headSamples'))}</h2>
+      <ul class="samples">${PROJECTS.map(item).join('')}</ul>`;
+    if (note) note.textContent = hasClient ? t('work.noteWork', { count: PROJECTS.length, years: '2026' }) : t('work.noteSamples');
+  };
+
+  const renderSentence = () => {
     const head = hasClient ? t('work.headWork') : t('work.headConcepts');
     const items = PROJECTS.map((p, i) => {
       const thumb = p.image
@@ -137,11 +165,15 @@ function initWork({ onPreset }) {
       )}">${inner}</button>`;
     });
     para.innerHTML = `<h2 class="work__head" id="work-title">${esc(head)}</h2> ${items.join(' ')}`;
+    if (note) note.textContent = hasClient ? t('work.noteWork', { count: PROJECTS.length, years: '2026' }) : t('work.noteConcepts');
+  };
+
+  const render = () => {
+    (lite ? renderSamples : renderSentence)();
     para.querySelectorAll('[data-work-mock]').forEach((host) => {
       const p = PROJECTS[Number(host.getAttribute('data-work-mock'))];
       if (p.preset) renderMock(host, p.preset);
     });
-    if (note) note.textContent = hasClient ? t('work.noteWork', { count: PROJECTS.length, years: '2026' }) : t('work.noteConcepts');
   };
   render();
   onLangChange(render);

@@ -45,6 +45,8 @@ const state = {
   winOpen: reduce ? 1 : 0,
   winScale: reduce ? 1 : 1.12,
   winEl: null,
+  winBox: null,
+  past: false,
   symForm: reduce ? 1 : 0,
   dock: reduce ? 1 : 0,
   particles: 0,
@@ -76,11 +78,12 @@ initI18n();
 const canvas = document.querySelector('.stage');
 if (lite && !reduce) document.querySelector('.hero').prepend(canvas);
 const hero = initHero({ state, reduce, lite });
-initIntro();
+initIntro({ lite });
 initServices({ lite, reduce });
 const builder = initBuilder({ reduce, lite });
 initProcess(state);
 initWork({
+  lite,
   onPreset: (preset) => {
     builder.applyPreset(preset);
     const target = document.querySelector('#imagine');
@@ -103,6 +106,7 @@ async function startStage() {
     const { createStage } = AFC.stage;
     stage = createStage(canvas, state, { reduce, lite });
     stage.warm();
+    if (lite && reduce) paintStills();
     gsap.ticker.add((time) => stage.frame(time));
     let resizeTimer;
     let lastW = window.innerWidth;
@@ -115,12 +119,29 @@ async function startStage() {
         lastW = window.innerWidth;
         lastH = window.innerHeight;
         stage.resize();
+        if (lite && reduce) paintStills();
       }, 120);
     });
   } catch (err) {
     console.warn('[AFC] WebGL unavailable, continuing without the 3D stage.', err);
     html.classList.add('no-webgl');
   }
+}
+
+// Phones with Reduce Motion: the first screen and the symbol are pictures of the
+// page itself, so they scroll with it.
+function paintStills() {
+  const picture = (host, name) => {
+    let el = host.querySelector(`:scope > .${name}`);
+    if (!el) {
+      el = document.createElement('canvas');
+      el.className = `still ${name}`;
+      host.prepend(el);
+    }
+    return el;
+  };
+  stage.still(picture(document.querySelector('.hero__open'), 'still--velvet'), 'velvet');
+  stage.still(picture(document.querySelector('[data-slogan-win]'), 'still--window'), 'window');
 }
 
 /* ---------- Pointer (for parallax in the stage) ---------- */
@@ -137,7 +158,7 @@ if (!reduce && window.matchMedia('(pointer: fine)').matches) {
 
 /* ---------- Chapters: how much velvet each section shows ---------- */
 function chapters() {
-  const set = (vars) => gsap.to(state, { ...vars, duration: reduce ? 0 : 1.4, ease: 'power2.inOut', overwrite: 'auto' });
+  const set = (vars) => gsap.to(state, { ...vars, duration: reduce && !lite ? 0 : 1.4, ease: 'power2.inOut', overwrite: 'auto' });
   const define = (selector, desktop, mobile = desktop) => {
     const el = document.querySelector(selector);
     if (!el) return;
@@ -153,7 +174,7 @@ function chapters() {
   // The hero owns its own velvet (state.intensity); chapters stay at zero there,
   // also when the visitor jumps back to the top from far below.
   ScrollTrigger.create({
-    start: 0,
+    start: -1, // at 0 a trigger that starts at 0 doesn't count as active
     endTrigger: '.intro',
     end: 'top 62%',
     onToggle: (self) => {
@@ -183,8 +204,8 @@ function chapters() {
 if (lite && !reduce) {
   const heroEl = document.querySelector('.hero');
   const place = () => {
-    const free = window.scrollY > heroEl.offsetTop + heroEl.offsetHeight;
-    heroEl.classList.toggle('is-past', free);
+    state.past = window.scrollY > heroEl.offsetTop + heroEl.offsetHeight;
+    heroEl.classList.toggle('is-past', state.past);
   };
   window.addEventListener('scroll', place, { passive: true });
   place();

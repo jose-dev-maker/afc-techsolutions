@@ -51,6 +51,7 @@ const INTRO_THUMBS = [
  *   url: la web publicada (se abre en una pestaña nueva).
  *   image: ruta relativa, p. ej. 'work/mi-proyecto.webp' (carpeta web/work, unos 600×400 px).
  * Los conceptos, en cambio, abren el creador en vivo con su configuración.
+ *   phone: false  no sale en el teléfono, donde cada uno se ve en grande (su dibujo no cuenta bien el negocio).
  */
 const PROJECTS = [
   { name: 'Nocturne Bistro', type: 'concept', preset: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' } },
@@ -59,8 +60,8 @@ const PROJECTS = [
   { name: 'Atelier Norte', type: 'concept', preset: { business: 'studio', mood: 'bold', color: 'forest', name: 'Atelier Norte' } },
   { name: 'Vera Solís', type: 'concept', preset: { business: 'personal', mood: 'calm', color: 'gold', name: 'Vera Solís' } },
   { name: 'Casa Brisa', type: 'concept', preset: { business: 'restaurant', mood: 'calm', color: 'forest', name: 'Casa Brisa' } },
-  { name: 'Orbit Coffee', type: 'concept', preset: { business: 'shop', mood: 'bold', color: 'gold', name: 'Orbit' } },
-  { name: 'Marea Surf School', type: 'concept', preset: { business: 'studio', mood: 'playful', color: 'ocean', name: 'Marea' } },
+  { name: 'Orbit Coffee', type: 'concept', phone: false, preset: { business: 'shop', mood: 'bold', color: 'gold', name: 'Orbit' } },
+  { name: 'Marea Surf School', type: 'concept', phone: false, preset: { business: 'studio', mood: 'playful', color: 'ocean', name: 'Marea' } },
   { name: 'Clínica Sol', type: 'concept', preset: { business: 'clinic', mood: 'playful', color: 'ember', name: 'Clínica Sol' } },
   { name: 'Nube Bakery', type: 'concept', preset: { business: 'shop', mood: 'calm', color: 'ember', name: 'Nube' } },
 ];

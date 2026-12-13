@@ -119,7 +119,8 @@ function initNav({ lenis, reduce, lite = false }) {
   const onScroll = (y) => {
     // On phones the bar turns solid as soon as the slogan starts to leave, so the
     // sentence never slides under see-through links.
-    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * (lite ? 1 : 0.5) : 600;
+    // Still pages have no pinned hero: there the text moves from the first swipe.
+    const heroEnd = lite && reduce ? 0 : hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * (lite ? 1 : 0.5) : 600;
     const pastHero = y > heroEnd + (lite ? 12 : 0);
     nav.classList.toggle('is-solid', pastHero);
     const goingDown = y > lastY + 2;

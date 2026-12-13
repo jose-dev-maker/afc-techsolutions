@@ -58,6 +58,11 @@ function initHero({ state, reduce, lite = false }) {
   const nav = document.querySelector('[data-nav]');
   state.winEl = hero.querySelector('[data-slogan-win]');
 
+  if (reduce && lite) {
+    // Still pages on a phone: the pictures belong to the page (see paintStills in main.js).
+    Object.assign(state, { eye: 1, intensity: 0, symForm: 0, dock: 0, winAmt: 0, winEl: null });
+    return { entrance: () => {}, finish: () => {} };
+  }
   if (reduce) {
     // Still pages: the velvet fills the first screen, then only the slogan's window.
     Object.assign(state, { eye: 1, intensity: 1, symForm: 1, dock: 1, winAmt: 1, winOpen: 1, winScale: 1 });
@@ -113,7 +118,7 @@ function initHero({ state, reduce, lite = false }) {
   tl.fromTo(state, { eye: 1 }, { eye: 0, duration: 0.18, ease: 'power2.inOut' }, 0.04);
   tl.fromTo(nav, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.07 }, 0.1);
   tl.fromTo(state, { phos: 0 }, { phos: 1, duration: 0.09 }, 0.15);
-  tl.set(open, { autoAlpha: 0 }, 0.23);
+  tl.set(open, lite ? { autoAlpha: 0, display: 'none' } : { autoAlpha: 0 }, 0.23);
   tl.set(state, { intensity: 0 }, 0.27);
 
   // 2: Imagine: words drift out of the dark, and are gone before the spark
@@ -189,6 +194,30 @@ function initHero({ state, reduce, lite = false }) {
       begin();
     };
     window.addEventListener('scroll', onFirstScroll, { passive: true });
+    // With the story told, the next swipe moves the page: no empty stretch to cross.
+    const settle = () => {
+      const seen = window.scrollY + window.innerHeight;
+      if (seen >= hero.offsetHeight) return;
+      hero.style.height = `${seen}px`;
+      ScrollTrigger.refresh(true);
+    };
+    tl.eventCallback('onComplete', () => {
+      if (!ScrollTrigger.isScrolling()) {
+        settle();
+        return;
+      }
+      const rest = () => {
+        ScrollTrigger.removeEventListener('scrollEnd', rest);
+        settle();
+      };
+      ScrollTrigger.addEventListener('scrollEnd', rest);
+    });
+    let width = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      if (hero.style.height) hero.style.height = '100svh';
+    });
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && window.scrollY > 0) finish();
     }).observe(pin);

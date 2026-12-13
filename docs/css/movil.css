@@ -85,6 +85,120 @@
   font-size: clamp(1.1rem, min(5.9vw, 7svh), 2.6rem);
 }
 
+/* Con «Reducir movimiento»: el terciopelo y el símbolo son imágenes de la página,
+   así que se van con el texto. Nada los persigue. */
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.still--velvet {
+  z-index: -1;
+}
+.lite.reduce-motion .hero__open {
+  isolation: isolate;
+}
+.lite.reduce-motion .hero__open::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 34%;
+  background: linear-gradient(rgb(9 7 15 / 0), var(--plum)); /* taste-skill-ignore: the velvet fades into the ground, no hard edge */
+}
+.lite.reduce-motion .hero__slogan {
+  min-height: 92svh;
+  padding-top: 0;
+}
+.lite .slogan__win {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Webs de muestra: grandes y de una en una, para que se entiendan */
+.samples__title {
+  max-width: 20ch;
+  margin-bottom: 30px;
+  font-size: clamp(2rem, 8.9vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  font-weight: 500;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.samples {
+  display: flex;
+  gap: 14px;
+  margin: 0 calc(-1 * var(--margin));
+  padding: 0 var(--margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--margin);
+  scrollbar-width: none;
+  list-style: none;
+}
+.samples::-webkit-scrollbar {
+  display: none;
+}
+.samples li {
+  flex: none;
+  width: min(100vw - 2 * var(--margin) - 64px, 380px);
+  scroll-snap-align: start;
+}
+.sample {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sample__shot {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 8px solid #2c3455;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #2c3455;
+  isolation: isolate;
+  transition: transform 180ms var(--ease-out);
+}
+.sample:active .sample__shot {
+  transform: scale(0.98);
+}
+.sample__shot .mock {
+  border-radius: 13px;
+  overflow: hidden;
+}
+.sample__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sample__name {
+  margin-top: 16px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.sample__kind {
+  margin-top: 2px;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 /* ---------- 2. Composición para una mano ---------- */
 @media (max-width: 760px) {
   :root {
@@ -134,7 +248,7 @@
     font-size: clamp(2rem, 9.4vw, 3rem);
     line-height: 1.2;
     letter-spacing: -0.026em;
-    text-wrap: wrap;
+    text-wrap: balance;
   }
 
   /* Servicios: primero todos los precios de un vistazo, luego cada grupo */
@@ -464,6 +578,7 @@
   /* En vertical (creador y tienda): la imagen arriba, el título debajo */
   .browser .mock__hero,
   .service__visual--mock .mock__hero,
+  .sample .mock .mock__hero,
   .browser .mock[data-mood='calm'] .mock__hero {
     display: flex;
     flex-direction: column-reverse;
@@ -471,12 +586,14 @@
     justify-content: flex-start;
   }
   .browser .mock__art,
+  .sample .mock__art,
   .service__visual--mock .mock__art {
     flex: 1 1 0;
     min-height: 0;
     aspect-ratio: auto;
   }
-  .browser .mock .mock__title {
+  .browser .mock .mock__title,
+  .sample .mock .mock__title {
     font-size: 12cqw;
   }
   .browser .mock .mock__sub {
