@@ -21,18 +21,20 @@ const GREETINGS = [
 const HELLO = { en: { t: 'Hello', lang: 'en' }, es: { t: 'Hola', lang: 'es' } };
 
 /**
- * Un visual por cada servicio (mismo orden que services.items en los diccionarios).
- * `mock` usa el mismo dibujo de web que el creador en vivo; `w`/`ratio` fijan
- * el tamaño de la tarjeta de cristal.
+ * Un visual por cada grupo de servicios (los ids son los de precios.js).
+ * `mock` usa el mismo dibujo de web que el creador en vivo; los demás `kind`
+ * están dibujados en js/app/visuals.js. `w`/`ratio` fijan el tamaño del cristal.
  */
-const SERVICE_VISUALS = [
-  { kind: 'mock', mock: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' }, w: 330, ratio: '4 / 5' },
-  { kind: 'mock', mock: { business: 'clinic', mood: 'calm', color: 'ocean', name: 'Lumen' }, w: 460, ratio: '3 / 2' },
-  { kind: 'mock', mock: { business: 'shop', mood: 'playful', color: 'orchid', name: 'Paper & Pine' }, w: 290, ratio: '1 / 1' },
-  { kind: 'mock', mock: { business: 'personal', mood: 'calm', color: 'gold', name: 'Vera Solís' }, w: 400, ratio: '4 / 3' },
-  { kind: 'redesign', mock: { business: 'studio', mood: 'bold', color: 'forest', name: 'Atelier Norte' }, w: 440, ratio: '16 / 10' },
-  { kind: 'soon', w: 250, ratio: '4 / 5' },
-];
+const SERVICE_VISUALS = {
+  websites: { kind: 'redesign', mock: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' }, w: 440, ratio: '4 / 3' },
+  stores: { kind: 'mock', mock: { business: 'shop', mood: 'playful', color: 'orchid', name: 'Paper & Pine' }, w: 340, ratio: '1 / 1' },
+  apps: { kind: 'app', w: 280, ratio: '4 / 5' },
+  software: { kind: 'software', w: 460, ratio: '3 / 2' },
+  found: { kind: 'found', w: 330, ratio: '1 / 1' },
+  design: { kind: 'design', w: 430, ratio: '4 / 3' },
+  social: { kind: 'social', w: 460, ratio: '16 / 11' },
+  care: { kind: 'care', w: 300, ratio: '1 / 1' },
+};
 
 /** Imágenes pequeñas de la frase de introducción (dibujadas con el creador). */
 // Fondos oscuros y colores intensos: al tamaño de una palabra tienen que seguir leyéndose como imágenes.

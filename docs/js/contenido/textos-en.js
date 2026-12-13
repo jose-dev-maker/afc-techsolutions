@@ -7,7 +7,7 @@ AFC.dict.en = {
   meta: {
     title: 'AFC Tech Solutions · If you can imagine it, we can create it.',
     description:
-      "AFC Tech Solutions designs and builds websites that load fast, work on every screen and look like no one else's.",
+      'AFC Tech Solutions makes websites, online stores, apps and business software, with clear prices from the start.',
   },
   skip: 'Skip to content',
   nav: {
@@ -26,7 +26,7 @@ AFC.dict.en = {
   loader: { hello: 'Hello' },
   hero: {
     poster: 'Close your eyes.',
-    support: "We're AFC Tech Solutions. We design and build websites. Scroll, and picture yours.",
+    support: "We're AFC Tech Solutions. We make websites, apps and more. Scroll, and picture yours.",
     cta: 'Start a project',
     hint: 'Scroll to close them',
     mindLead: 'Now, imagine.',
@@ -43,33 +43,261 @@ AFC.dict.en = {
   },
   // Statement with inline pictures: strings are text, numbers are picture slots.
   intro: [
-    'We design and build websites',
+    'We make websites',
     0,
-    'that load fast',
+    ', apps',
     1,
-    ', work on every screen',
+    'and everything around them',
     2,
-    ", and look like no one else's.",
+    ', so your business looks the way you imagine it.',
   ],
   introAlt: ['A restaurant website concept', 'A shop website on a phone', 'A studio website concept'],
   services: {
-    title: 'Websites, made to measure.',
-    items: [
-      { title: 'Landing pages', text: 'One page, one goal. Built to turn a visit into a message, a booking or a sale.' },
-      { title: 'Business websites', text: 'Who you are, what you do and how to reach you, told with the care your business deserves.' },
-      { title: 'Online stores', text: 'Products that look as good as they are, and a checkout without detours.' },
-      { title: 'Portfolios', text: 'Your work and your personal brand, presented the way you see them in your head.' },
-      { title: 'Redesigns', text: 'Already have a website? We rebuild it to feel modern, fast and unmistakably yours.' },
-      { title: 'More is on the way.', text: 'Web design is where we started. New services are coming; if you need something else, ask us.' },
-    ],
+    title: 'What we make, and what it costs.',
+    indexLabel: 'All our services',
+    from: 'from {price}',
+    once: 'one time',
+    month: 'a month',
+    each: 'each',
+    orYear: 'or {price} a year',
+    includes: 'What it includes',
+    add: 'Add to my list',
+    added: 'In my list',
+    terms:
+      'Prices in US dollars. You pay half to start and half when it is ready. Website hosting is free, and the domain, $12 to $20 a year, is always in your name.',
+    bundle: 'Opening a business? A Business website, your Google listing and WhatsApp Business, all for {price}.',
+    bundleAdd: 'Add all three',
+    families: {
+      websites: {
+        title: 'Websites',
+        text: 'Made for the phone first, with your own photos, so people find you and message you.',
+        plans: {
+          onepage: {
+            name: 'One page',
+            who: 'To be found and get messages.',
+            list: ['One long page with your photos, prices and hours', 'Buttons for WhatsApp, calls and directions', 'One round of changes'],
+            time: 'Ready in about 3 days',
+          },
+          business: {
+            name: 'Business website',
+            who: 'For a business with more to show.',
+            list: [
+              'Up to 5 pages: home, services, gallery, reviews and contact',
+              'Your real Google or Tripadvisor reviews',
+              'Set up so Google can find it',
+              'Two rounds of changes',
+            ],
+            time: 'Ready in about a week',
+          },
+          redesign: {
+            name: 'Redesign',
+            who: 'You have a website, but it feels old.',
+            list: ['Everything in the Business website', 'You keep your domain and the texts that work', 'Your old site stays up until the new one is ready'],
+            time: 'Ready in about a week',
+          },
+        },
+      },
+      stores: {
+        title: 'Stores and bookings',
+        text: 'Your customers choose on their own, and the order or booking reaches you already written.',
+        plans: {
+          catalogue: {
+            name: 'Catalogue',
+            who: 'To sell through WhatsApp.',
+            list: ['Everything in the Business website', 'Up to 40 products with photo and price', 'A cart that sends the order to your WhatsApp'],
+            time: 'Ready in about 2 weeks',
+          },
+          bookings: {
+            name: 'Bookings',
+            who: 'For rentals, tours, rooms and appointments.',
+            list: [
+              'Everything in the Business website',
+              'Dates, people and extras, with the price worked out live',
+              'The request reaches your WhatsApp, ready to confirm',
+            ],
+            time: 'Ready in about 2 weeks',
+          },
+          checkout: {
+            name: 'Card payments',
+            who: 'A store that gets paid on the website.',
+            list: ['Everything in the Catalogue', 'Customers pay by card through PayPal', 'PayPal takes its own fee from each payment'],
+            time: 'Ready in about 3 weeks',
+          },
+        },
+      },
+      apps: {
+        title: 'Apps',
+        text: "Your business on your customers' phones, with your own icon.",
+        plans: {
+          webapp: {
+            name: 'App from your website',
+            who: 'No app store and no waiting.',
+            list: [
+              'Installs on iPhone and Android from your own website',
+              'Your icon and your opening screen',
+              'Opens even when the signal is bad',
+              'One main job: orders, bookings or a loyalty card',
+            ],
+            time: 'Ready in about 3 weeks',
+          },
+          android: {
+            name: 'Android app',
+            who: 'To be on Google Play.',
+            list: [
+              'Published on Google Play under your name',
+              'Screens designed for your business',
+              'Notifications for your customers',
+              'Google charges $25 once for the account',
+            ],
+            time: 'Ready in about 6 weeks',
+          },
+        },
+      },
+      software: {
+        title: 'Business software',
+        text: 'Less paper and fewer notebooks: the day-to-day of your business in one place.',
+        plans: {
+          tool: {
+            name: 'One tool',
+            who: 'One job, done well.',
+            list: ['Appointments, receipts, client records or reports', 'Works on the computer and on the phone', 'PDFs with your logo'],
+            time: 'Ready in about 3 weeks',
+          },
+          system: {
+            name: 'Full system',
+            who: 'To run the whole business.',
+            list: [
+              'Sales, stock and daily closing together',
+              'Each person with their own access',
+              'Keeps working without internet and catches up later',
+              'Training for your team',
+            ],
+            time: 'Ready in about 6 weeks',
+          },
+        },
+      },
+      found: {
+        title: 'Get found',
+        text: 'The details that help people find you, trust you and write to you.',
+        plans: {
+          google: {
+            name: 'Google listing',
+            who: 'On Google Maps, the way it should be.',
+            list: ['Created or fixed, with photos, hours and services', 'Linked to your website and your WhatsApp', 'A link to ask your customers for reviews'],
+            time: "About 2 days, plus Google's own check",
+          },
+          whatsapp: {
+            name: 'WhatsApp Business',
+            who: "It answers even when you can't.",
+            list: ['Your catalogue with prices', 'Welcome and away messages', 'Quick replies, and labels for your orders'],
+            time: 'Ready in a day',
+          },
+          email: {
+            name: 'Email with your name',
+            who: 'Like info@yourbusiness.com.',
+            list: ['Set up on your phone and your computer', 'A signature with your logo', 'If the mailbox has a cost, you pay it to the provider'],
+            time: 'Ready in a day',
+          },
+        },
+      },
+      design: {
+        title: 'Design',
+        text: 'So that everything your customers see looks like the same business.',
+        plans: {
+          logo: {
+            name: 'Logo',
+            who: 'One that works anywhere.',
+            list: ['Two ideas to choose from', 'One round of changes', 'Files for web, print and social media'],
+            time: 'Ready in about 4 days',
+          },
+          menu: {
+            name: 'QR menu',
+            who: 'For restaurants, bars and salons.',
+            list: ['Opens on the phone, with nothing to install', 'Easy to update when a price changes', 'The QR code, ready to print'],
+            time: 'Ready in about 3 days',
+          },
+          print: {
+            name: 'Flyers and cards',
+            who: 'For the printer or for Instagram.',
+            list: ['A flyer, a business card, a printed menu or a post', 'In English, Spanish or both', 'Printing is not included'],
+            time: 'Ready in about 2 days',
+          },
+        },
+      },
+      social: {
+        title: 'Social media and ads',
+        text: 'Your business showing up every week, without you having to think about it.',
+        plans: {
+          posts: {
+            name: 'Posts',
+            who: 'To keep your profile alive.',
+            list: ['8 posts a month for Instagram and Facebook', 'Design and text included', 'You approve them before they go out'],
+            time: 'Month to month',
+          },
+          videos: {
+            name: 'Short videos',
+            who: 'For Reels and TikTok.',
+            list: ['4 videos a month from your photos and clips', 'Captions and music included', 'You approve them before they go out'],
+            time: 'Month to month',
+          },
+          ads: {
+            name: 'Ads',
+            who: 'On Facebook, Instagram and WhatsApp.',
+            list: ['We prepare them and keep an eye on them', 'You set the budget and pay it straight to Meta', 'A monthly summary in plain words'],
+            time: 'Month to month',
+          },
+        },
+      },
+      care: {
+        title: 'Care',
+        text: 'We look after it, so it never goes out of date.',
+        plans: {
+          webcare: {
+            name: 'Website care',
+            who: 'For any website we make.',
+            list: ['Small changes: texts, photos, prices and hours', 'Hosting, domain and backups looked after', 'Help on WhatsApp'],
+            time: 'Month to month',
+          },
+          appcare: {
+            name: 'App and software care',
+            who: 'For stores, apps and systems.',
+            list: ['Updates and fixes', 'Backups of your information', 'Help on WhatsApp for your team'],
+            time: 'Month to month',
+          },
+        },
+      },
+    },
     before: 'Before',
     after: 'After',
-    soon: 'Coming soon',
     old: {
       title: 'Welcome to our website!',
       text: 'We are a studio with many years of experience. Please click the links below to learn more.',
       link: 'Click here',
     },
+  },
+  list: {
+    label: 'Your list',
+    show: 'See my list',
+    hide: 'Close my list',
+    once: '{price} one time',
+    month: '{price} a month',
+    and: 'and',
+    save: 'Together you save {price}.',
+    send: 'Send on WhatsApp',
+    sendShort: 'Send',
+    remove: 'Remove {name}',
+    count: ['{n} service', '{n} services'],
+    intro: 'Hi AFC! I would like this:',
+    total: 'Total: {total}.',
+    end: 'Can we talk?',
+  },
+  ui: {
+    app: { title: 'Marea', note: 'Your table is ready', now: 'now', apps: ['Mail', 'Maps', 'Photos', 'Music', 'Notes'] },
+    software: { title: 'Today', total: 'Sales', stock: 'Stock', rows: ['Haircut and beard', 'Colour', 'Shampoo, 2 units'], low: 'Shampoo is running low', days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'] },
+    found: { name: 'Casa Brisa', open: 'Open now, until 9 pm', chips: ['Directions', 'Call', 'Website'] },
+    design: { name: 'Nube', sub: 'Bakery', items: ['Guava pastry', 'Coconut bread', 'Iced coffee'], scan: 'Scan for the menu' },
+    social: { name: 'marea.surf', tiles: ['First class free', 'Sunrise session', 'See you Saturday'] },
+    care: { title: 'All up to date', rows: ['Backup saved', 'New prices online', 'Domain renewed', 'Summer hours added'] },
   },
   builder: {
     title: ['Imagine it', 'right here.'],
@@ -131,7 +359,7 @@ AFC.dict.en = {
   process: {
     label: 'How we work',
     steps: [
-      { verb: 'Listen.', text: 'We start with a conversation: your business, your customers and the website you picture.' },
+      { verb: 'Listen.', text: 'We start with a conversation: your business, your customers and what you picture.' },
       { verb: 'Design.', text: 'We sketch the structure, then the look, and refine it with you until it feels right.' },
       { verb: 'Build.', text: 'We code it to be fast, responsive and easy to find, on every screen.' },
       { verb: 'Launch.', text: 'We publish it, and your idea is finally out in the world.' },
@@ -155,8 +383,8 @@ AFC.dict.en = {
     top: 'Back to top',
   },
   wa: {
-    contact: 'Hi AFC! I would like to talk about a website.',
-    project: 'Hi AFC! I have an idea for a website and I would like to start a project.',
+    contact: 'Hi AFC! I would like to talk about my project.',
+    project: 'Hi AFC! I have an idea and I would like to start a project.',
   },
 }
 ;

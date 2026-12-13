@@ -13,7 +13,7 @@ function initContact() {
   const apply = () => {
     document.querySelectorAll('[data-wa]').forEach((a) => {
       const key = a.getAttribute('data-wa-msg') || 'contact';
-      a.href = whatsappHref(t(`wa.${key}`));
+      a.href = whatsappHref(AFC.services.message() || t(`wa.${key}`));
       if (CONTACT.whatsapp) {
         a.target = '_blank';
         a.rel = 'noopener';
@@ -26,7 +26,7 @@ function initContact() {
     const list = document.querySelector('[data-footer-links]');
     if (!list) return;
     const items = [];
-    items.push({ label: t('footer.whatsapp'), href: whatsappHref(t('wa.contact')), icon: 'i-chat', external: Boolean(CONTACT.whatsapp) });
+    items.push({ label: t('footer.whatsapp'), href: whatsappHref(AFC.services.message() || t('wa.contact')), icon: 'i-chat', external: Boolean(CONTACT.whatsapp) });
     items.push({
       label: CONTACT.email || t('footer.email'),
       href: mailHref(),
@@ -46,13 +46,14 @@ function initContact() {
   };
   apply();
   onLangChange(apply);
+  AFC.services.onListChange(apply);
 }
 
 /* ------------------------------------------------------------------
    Navigation: smooth anchors, solid bar after the hero, hide on the way
    down, show on the way up; the phone menu.
    ------------------------------------------------------------------ */
-function initNav({ lenis, reduce }) {
+function initNav({ lenis, reduce, lite = false }) {
   const nav = document.querySelector('[data-nav]');
   const menu = document.querySelector('[data-menu]');
   const btn = document.querySelector('[data-menu-btn]');
@@ -89,7 +90,7 @@ function initNav({ lenis, reduce }) {
     btn.setAttribute('aria-expanded', 'true');
     btnLabel?.setAttribute('data-i18n', 'nav.close');
     if (btnLabel) btnLabel.textContent = t('nav.close');
-    lenis?.stop();
+    lenis ? lenis.stop() : document.documentElement.classList.add('is-locked');
     menu.querySelector('a')?.focus({ preventScroll: true });
   }
   function closeMenu() {
@@ -99,7 +100,7 @@ function initNav({ lenis, reduce }) {
     btn.setAttribute('aria-expanded', 'false');
     btnLabel?.setAttribute('data-i18n', 'nav.menu');
     if (btnLabel) btnLabel.textContent = t('nav.menu');
-    lenis?.start();
+    lenis ? lenis.start() : document.documentElement.classList.remove('is-locked');
     window.setTimeout(() => {
       if (!open) menu.hidden = true;
     }, 280);
@@ -116,8 +117,10 @@ function initNav({ lenis, reduce }) {
   const hero = document.querySelector('.hero');
   let lastY = window.scrollY;
   const onScroll = (y) => {
-    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.5 : 600;
-    const pastHero = y > heroEnd;
+    // On phones the bar turns solid as soon as the slogan starts to leave, so the
+    // sentence never slides under see-through links.
+    const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * (lite ? 1 : 0.5) : 600;
+    const pastHero = y > heroEnd + (lite ? 12 : 0);
     nav.classList.toggle('is-solid', pastHero);
     const goingDown = y > lastY + 2;
     const goingUp = y < lastY - 2;

@@ -20,9 +20,11 @@ const put = (el, w) => {
   el.classList.toggle('is-joined', Boolean(w.joined));
 };
 
-function runLoader({ lang = 'en', reduce = false, onReveal } = {}) {
+function runLoader({ lang = 'en', reduce = false, lite = false, skip: direct = false, onReveal } = {}) {
   const root = document.querySelector('.loader');
-  if (!root) {
+  // A link straight to a section (…/#apps) opens there, without the hello.
+  if (!root || direct) {
+    root?.remove();
     onReveal?.();
     return Promise.resolve();
   }
@@ -30,7 +32,17 @@ function runLoader({ lang = 'en', reduce = false, onReveal } = {}) {
   const slots = [...root.querySelectorAll('.loader__word')];
   const final = HELLO[lang] || HELLO.en;
   const other = lang === 'es' ? HELLO.en : HELLO.es;
-  const words = [other, ...GREETINGS, final];
+  // Phones get a shorter hello, and only the last word when coming back.
+  let seen = false;
+  try {
+    seen = lite && sessionStorage.getItem('afc-hello') === '1';
+    sessionStorage.setItem('afc-hello', '1');
+  } catch (e) {
+    /* private mode */
+  }
+  const words = seen ? [final] : [other, ...(lite ? GREETINGS.slice(0, (INTRO || {}).movil ?? 4) : GREETINGS), final];
+  // Blurring words is expensive on phones; there they only rise and fade.
+  const blur = (px) => (lite ? {} : { filter: `blur(${px}px)` });
 
   return new Promise((resolve) => {
     let revealed = false;
@@ -75,8 +87,8 @@ function runLoader({ lang = 'en', reduce = false, onReveal } = {}) {
     put(slots[0], words[0]);
     tl.fromTo(
       slots[0],
-      { yPercent: 70, autoAlpha: 0, filter: 'blur(4px)' },
-      { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.7, ease: 'expo.out' },
+      { yPercent: 70, autoAlpha: 0, ...blur(4) },
+      { yPercent: 0, autoAlpha: 1, ...blur(0), duration: 0.7, ease: 'expo.out' },
       0.2,
     );
 
@@ -89,13 +101,13 @@ function runLoader({ lang = 'en', reduce = false, onReveal } = {}) {
       tl.call(() => put(inn, w), null, at);
       tl.to(
         out,
-        { yPercent: -70, autoAlpha: 0, filter: 'blur(4px)', duration: speed.cambio * 0.85, ease: 'power2.inOut' },
+        { yPercent: -70, autoAlpha: 0, ...blur(4), duration: speed.cambio * 0.85, ease: 'power2.inOut' },
         at,
       );
       tl.fromTo(
         inn,
-        { yPercent: 70, autoAlpha: 0, filter: 'blur(4px)' },
-        { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: speed.cambio, ease: 'expo.out', immediateRender: false },
+        { yPercent: 70, autoAlpha: 0, ...blur(4) },
+        { yPercent: 0, autoAlpha: 1, ...blur(0), duration: speed.cambio, ease: 'expo.out', immediateRender: false },
         at + speed.cambio * 0.15,
       );
       cur = 1 - cur;
@@ -103,7 +115,7 @@ function runLoader({ lang = 'en', reduce = false, onReveal } = {}) {
     }
 
     tl.addLabel('lift', at);
-    tl.to(slots, { yPercent: -70, autoAlpha: 0, filter: 'blur(4px)', duration: 0.4, ease: 'power2.inOut' }, 'lift');
+    tl.to(slots, { yPercent: -70, autoAlpha: 0, ...blur(4), duration: 0.4, ease: 'power2.inOut' }, 'lift');
     tl.call(reveal, null, 'lift+=0.12');
     tl.to(
       panels,

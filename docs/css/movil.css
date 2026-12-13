@@ -1,0 +1,493 @@
+/* =========================================================
+   TELÉFONO
+   1. `.lite` (pantallas táctiles, lo pone index.html): el mismo diseño con
+      menos trabajo para el aparato. Nada persigue al dedo con scripts.
+   2. Hasta 760 px: la composición de cada sección para una mano.
+   Esta hoja va la última: en un ordenador no cambia nada.
+   ========================================================= */
+
+.process__hold {
+  display: contents;
+}
+
+/* ---------- 1. Menos trabajo ---------- */
+.is-locked,
+.is-locked body {
+  overflow: hidden;
+}
+/* El cristal esmerilado obliga al teléfono a desenfocar el terciopelo en cada
+   fotograma. Aquí es un tinte casi opaco con el mismo color y el mismo borde. */
+.lite .glass,
+.lite .browser {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #2c3455;
+}
+.lite .tilt,
+.lite .browser,
+.lite .hero__poster .w,
+.lite .slogan__line {
+  will-change: auto;
+}
+.lite .mind__lead,
+.lite .mind__idea {
+  will-change: transform, opacity;
+}
+.lite .compare__layer {
+  filter: none;
+  transition:
+    opacity 520ms ease,
+    transform 720ms var(--ease-out),
+    visibility 0s linear 720ms;
+}
+.lite .compare__layer.is-on {
+  filter: none;
+  transition:
+    opacity 520ms ease,
+    transform 720ms var(--ease-out),
+    visibility 0s;
+}
+.lite .mock {
+  transition: opacity 180ms ease;
+}
+.lite .mock.is-out {
+  filter: none;
+}
+
+/* La historia del inicio se queda quieta mientras se reproduce (posición
+   pegajosa del navegador, sin script) y el lienzo se va con ella. */
+.lite:not(.reduce-motion) .hero {
+  height: 235svh; /* lo que recorre un deslizón normal, para no saltarse la historia */
+}
+.lite:not(.reduce-motion) .hero > .stage {
+  position: sticky;
+  inset: 0 auto auto 0;
+  z-index: -1;
+  margin-bottom: calc(100svh - 100lvh);
+}
+.lite:not(.reduce-motion) .hero__pin {
+  position: sticky;
+  top: 0;
+  margin-top: -100svh;
+}
+.lite:not(.reduce-motion) .hero.is-past > .stage {
+  position: fixed;
+  margin: 0;
+}
+.lite:not(.reduce-motion) .hero.is-past .hero__pin {
+  margin-top: 0;
+}
+.lite .mind__lead {
+  font-size: clamp(1.9rem, 8vw, 3rem);
+}
+.lite .mind__idea {
+  font-size: clamp(1.35rem, min(6vw, 7svh), 2.6rem);
+}
+
+/* ---------- 2. Composición para una mano ---------- */
+@media (max-width: 760px) {
+  :root {
+    --nav-h: 66px;
+    --section-space: clamp(88px, 14svh, 130px);
+  }
+  .btn--accent,
+  .btn--ink {
+    touch-action: manipulation;
+  }
+
+  /* Inicio */
+  .hero__poster {
+    font-size: clamp(4rem, 20.5vw, 7rem);
+    line-height: 0.9;
+    max-width: none;
+  }
+  .hero__foot {
+    gap: 18px;
+  }
+  .hero__support {
+    font-size: 1.125rem;
+  }
+  .hero__slogan {
+    justify-content: center;
+    gap: 30px;
+    padding-bottom: 20px;
+  }
+  .slogan {
+    font-size: 8.9vw;
+    letter-spacing: -0.046em;
+  }
+  .slogan__win {
+    aspect-ratio: 1.62;
+    border-radius: 22px;
+  }
+  .slogan__actions {
+    gap: 8px 24px;
+  }
+
+  /* Frase */
+  .intro {
+    min-height: 100lvh;
+    padding: 96px var(--margin);
+  }
+  .intro__text {
+    font-size: clamp(2rem, 9.4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.026em;
+    text-wrap: wrap;
+  }
+
+  /* Servicios: primero todos los precios de un vistazo, luego cada grupo */
+  .services__head {
+    min-height: 0;
+    padding: var(--section-space) 0 34px;
+  }
+  .services__title {
+    font-size: min(10.4vw, 4.4rem);
+    line-height: 0.95;
+    max-width: none;
+  }
+  .services__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc-index {
+    position: static;
+    padding: 10px 18px;
+    border-radius: var(--radius-card);
+    background: rgb(37 44 72 / 0.94);
+  }
+  .svc-index ul {
+    columns: 1;
+  }
+  .svc-index a,
+  .svc-index a[aria-current] {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    padding: 4px 0;
+    color: var(--ink);
+    font-size: 1.125rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .svc-index a .svc-index__from {
+    flex: none;
+    font-size: 0.9375rem;
+    color: #cbc3d8;
+    opacity: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .services__list {
+    gap: 92px;
+    margin-top: 92px;
+  }
+  .service {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    scroll-margin-top: 34px;
+  }
+  .service__text {
+    max-width: none;
+  }
+  .service__title {
+    font-size: clamp(2.1rem, 9.6vw, 3rem);
+    letter-spacing: -0.034em;
+    margin-bottom: 0.32em;
+  }
+  .service__visual {
+    width: 100%;
+  }
+  .service__visual .glass__screen {
+    inset: 9px;
+    border-radius: 14px;
+  }
+  .service__visual--mock,
+  .service__visual--app,
+  .service__visual--found,
+  .service__visual--care {
+    width: 72%;
+  }
+  .compare__tag {
+    top: auto;
+    bottom: 10px;
+  }
+  .compare .mock__pill {
+    visibility: visible;
+  }
+  .service:nth-child(even) .service__visual {
+    justify-self: end;
+  }
+
+  /* Los planes se pasan de lado con el dedo; asoma el siguiente */
+  .plans,
+  .plans[data-count='2'] {
+    display: flex;
+    gap: 10px;
+    margin: 0 calc(-1 * var(--margin));
+    padding: 0 var(--margin);
+    border-radius: 0;
+    background: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--margin);
+    scrollbar-width: none;
+  }
+  .plans::-webkit-scrollbar {
+    display: none;
+  }
+  .plan {
+    display: flex;
+    flex: none;
+    width: min(100vw - 2 * var(--margin) - 40px, 400px);
+    padding: 22px 20px 20px;
+    border-radius: var(--radius-card);
+    background: rgb(37 44 72 / 0.94);
+    scroll-snap-align: start;
+  }
+  .plan--main {
+    background: #343d63;
+  }
+  .plan__name {
+    font-size: 1.5rem;
+  }
+  .plan__price {
+    margin-top: 16px;
+  }
+  .plan__price strong {
+    font-size: 3rem;
+  }
+  .plan__list {
+    margin-top: 18px;
+  }
+  .plan__time {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 18px;
+  }
+  .pick {
+    min-height: 48px;
+  }
+  .plans__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: -8px;
+  }
+  .plans__dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: rgb(184 174 198 / 0.45);
+    transition: background-color 200ms ease;
+  }
+  .plans__dots .is-on {
+    background: var(--ink);
+  }
+  .bundle,
+  .services__terms {
+    margin-left: 0;
+  }
+  .bundle {
+    margin-top: 100px;
+    gap: 22px;
+  }
+  .bundle__text {
+    font-size: clamp(1.75rem, 7.8vw, 2.4rem);
+    line-height: 1.18;
+    letter-spacing: -0.024em;
+  }
+
+  /* Barra de la lista */
+  .mylist {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+  }
+  .mylist__sum {
+    flex-direction: column;
+    font-size: 1rem;
+  }
+  .mylist__sum [data-mylist-count] {
+    font-size: 0.9375rem;
+  }
+  .mylist__long {
+    display: none;
+  }
+  .mylist__short {
+    display: inline;
+  }
+
+  /* Creador en vivo: título, explicación, la web y los controles */
+  .builder {
+    row-gap: 28px;
+  }
+  .builder__title {
+    font-size: clamp(3.2rem, 16.6vw, 5.6rem);
+  }
+  .builder__lead {
+    grid-row: 2;
+    max-width: none;
+    font-size: 1.1875rem;
+  }
+  .builder__object {
+    grid-row: 3;
+    width: 100%;
+    margin: 10px 0 8px;
+    justify-self: stretch;
+  }
+  .browser {
+    border-radius: 24px;
+  }
+  .browser__url {
+    transform: none;
+    font-size: 1rem;
+  }
+  .browser__dots {
+    display: none;
+  }
+  .browser__view {
+    aspect-ratio: 5 / 6;
+    border-radius: 17px;
+  }
+  .builder__send .btn {
+    width: 100%;
+  }
+
+  /* Proceso: el verbo queda sobre la figura y la frase debajo de ella; el
+     espacio final de cada paso evita que el siguiente verbo se encime */
+  .process__step {
+    height: auto;
+    min-height: 138svh;
+    padding-bottom: 48svh;
+  }
+  .process__step:last-child {
+    min-height: 112svh;
+    padding-bottom: 16svh;
+  }
+  .process__hold {
+    display: grid;
+    gap: 15svh;
+    position: sticky;
+    top: calc(50svh - 11vw);
+    padding: 0 var(--margin);
+  }
+  .process__verb {
+    position: static;
+    margin: 0;
+    transform: none;
+    font-size: min(22.5vw, 8rem);
+    text-align: center;
+  }
+  /* "Escuchar." y "Construir." son más largas que en inglés */
+  :lang(es) .process__verb {
+    font-size: min(18.6vw, 7rem);
+  }
+  .process__text {
+    position: static;
+    max-width: 32ch;
+    min-height: 4.4em;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+  }
+
+  /* Conceptos y cierre */
+  .work__para {
+    font-size: clamp(2.2rem, 10.4vw, 3.4rem);
+    line-height: 1.16;
+  }
+  .footer__links li {
+    min-width: 44px;
+  }
+  :lang(es) .footer__title {
+    font-size: 11.4vw;
+  }
+
+  /* Las webs dibujadas se recomponen para leerse en pequeño
+     (menos de 100 px son las miniaturas dentro de las frases: no se tocan) */
+  @container (min-width: 100px) {
+    .mock__nav {
+      padding: 4.6cqw 5cqw 2cqw;
+      font-size: 4cqw;
+    }
+    .mock__logo {
+      max-width: 60cqw;
+      font-size: 5.4cqw;
+    }
+    .mock__links,
+    .mock__cards,
+    .mock__sub {
+      display: none;
+    }
+    .mock__pill {
+      padding: 1.9cqw 3.6cqw;
+    }
+    .mock__hero {
+      gap: 4cqw;
+      padding: 1cqw 5cqw 5cqw;
+    }
+    .mock__title,
+    .mock[data-mood='bold'] .mock__title {
+      margin-bottom: 4cqw;
+      font-size: 9.4cqw;
+    }
+    .mock__btn {
+      padding: 2.8cqw 4.6cqw;
+      font-size: 4.2cqw;
+    }
+    .mock {
+      --m-r-lg: 4.4cqw;
+    }
+    .mock[data-mood='playful'] {
+      --m-r: 4.4cqw;
+    }
+    .mock[data-mood='bold'] {
+      --m-r-lg: 0px;
+    }
+    .oldsite__h {
+      font-size: 7.4cqw;
+    }
+    .oldsite__bar {
+      height: 10cqw;
+      font-size: 5cqw;
+      line-height: 10cqw;
+    }
+    .oldsite__p,
+    .oldsite__link {
+      font-size: 4.4cqw;
+    }
+  }
+  /* En vertical (creador y tienda): la imagen arriba, el título debajo */
+  .browser .mock__hero,
+  .service__visual--mock .mock__hero,
+  .browser .mock[data-mood='calm'] .mock__hero {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  .browser .mock__art,
+  .service__visual--mock .mock__art {
+    flex: 1 1 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .browser .mock .mock__title {
+    font-size: 12cqw;
+  }
+  .browser .mock .mock__sub {
+    display: block;
+    max-width: none;
+    margin-bottom: 4cqw;
+    font-size: 4.6cqw;
+  }
+}
+
+/* Teléfonos estrechos */
+@media (max-width: 345px) {
+  .svc-index a,
+  .svc-index a[aria-current] {
+    font-size: 1.0625rem;
+  }
+  .plan__price strong {
+    font-size: 2.6rem;
+  }
+}

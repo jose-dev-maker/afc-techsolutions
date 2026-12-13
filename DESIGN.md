@@ -154,7 +154,7 @@ Una paleta de marca de tres colores en proporciones fijas, más la chispa del lo
 
 ### Hierarchy (jerarquía)
 - **Display** (500, clamp(3.5rem → 11.5rem), 0.92): una línea póster por momento, como "Cierra los ojos." y los verbos del proceso.
-- **Headline** (500, clamp(2.6rem → 5.25rem), 0.98): las frases de sección, como "Páginas web, a medida."
+- **Headline** (500, clamp(2.6rem → 5.25rem), 0.98): las frases de sección, como "Lo que hacemos y lo que cuesta."
 - **Title** (500, clamp(1.75rem → 3rem), 1.04): títulos de fila dentro de una sección (nombres de servicios).
 - **Lead** (500, clamp(1.5rem → 2.25rem), 1.3): frases compuestas como párrafos, de tres líneas como máximo.
 - **Body** (400, clamp(1.0625rem → 1.25rem), 1.55): texto corrido, de 34 a 62 caracteres por línea.
@@ -169,11 +169,11 @@ Una paleta de marca de tres colores en proporciones fijas, más la chispa del lo
 
 Una sola página sobre una retícula de 12 columnas, con márgenes fluidos (clamp(18px, 2.4vw, 36px)) y medianiles (clamp(16px, 2vw, 28px)). Las secciones se separan clamp(120px, 18vh, 220px).
 
-- **Hero:** anclado durante 3,2 pantallas mientras se cuenta la historia.
-- **Servicios:** las filas cuelgan de un eje al 35 % del ancho, con las vistas previas de cristal en el margen derecho y tamaños deliberadamente distintos.
+- **Hero:** anclado durante 3,2 pantallas mientras se cuenta la historia. En el teléfono, algo más de una pantalla: la historia corre sola (ver "El teléfono").
+- **Servicios:** las filas cuelgan de un eje al 35 % del ancho. A la izquierda, un índice que acompaña y marca el grupo que se lee; a la derecha, cada grupo con su vista de cristal (tamaños deliberadamente distintos) y, debajo, sus planes. Por debajo de 1020 px el índice sube encima de la lista.
 - **Creador:** el texto ocupa las columnas 1–6 y el navegador flotante las 7–12. Nada tapa nunca un titular.
 - **Proceso:** cuatro paneles de pantalla completa, cada uno con un verbo fijo.
-- **Móvil (menos de 760 px):** todo se apila sobre el margen izquierdo.
+- **Móvil (menos de 760 px):** todo se apila sobre el margen izquierdo. El índice de servicios es la lista de precios completa, los planes se pasan de lado con el siguiente asomando, y cada verbo del proceso lleva su frase justo debajo de la figura.
 - **Navegación (menos de 920 px):** se reduce a logo, idioma y un enlace "Menú" que abre una lista a pantalla completa.
 
 ## Elevation & Depth
@@ -213,6 +213,16 @@ La profundidad viene del escenario WebGL que hay detrás de la página, no de ta
 - **Sombra:** el borde de cristal (ver Elevation & Depth).
 - **Relleno interior:** 13 px alrededor de una pantalla interior.
 
+### Plans (planes y precios)
+- **Una hoja por grupo:** los planes de un servicio comparten una sola hoja Indigo al 90 % con esquinas de 22 px; no son tarjetas sueltas. El plan recomendado es un tono más claro (blanco al 7,5 %) con esquinas de 12 px, concéntricas con la hoja. En el teléfono cada plan es su propia hoja y el recomendado es #343D63.
+- **Orden fijo:** nombre, para quién es, precio (lo más grande), lo que incluye, plazo y botón, alineados entre planes.
+- **"Añadir a mi lista":** forma de chip, 46 px. Orquídea solo en el plan recomendado; una vez añadido se invierte a Velvet Ink, como los chips.
+- **Barra de la lista:** #343D63, flota abajo y solo existe cuando hay algo elegido. Lleva el total y una acción orquídea.
+- **Precios:** solo en js/contenido/precios.js; nunca escritos dentro de un texto.
+
+### Drawn screens (pantallas dibujadas)
+Cada servicio enseña lo que entrega con una interfaz pequeña dibujada en HTML (css/services.css, `.mini`), medida en cqw. Usan la letra del sistema porque son pantallas, no texto de la página. Los nombres son los mismos conceptos del creador (Marea, Nube, Casa Brisa).
+
 ### Inputs / Fields (campos)
 - **Estilo:** Indigo Shadow al 62 %, sin borde, esquinas de 14 px y 52 px de alto.
 - **Foco:** anillo Orchid Ink de 2 px.
@@ -230,6 +240,12 @@ Un único lienzo WebGL fijo detrás de la página. Hace tres cosas:
 
 El mismo lienzo dibuja el símbolo 3D de AFC y las partículas del proceso. Cada sección decide cuánto terciopelo muestra ("capítulos").
 
+### El teléfono (clase `lite`)
+En pantallas táctiles el diseño es el mismo y cambia la maquinaria:
+- **Nada va atado al dedo.** El teléfono mueve la página aparte de los scripts, así que lo atado al scroll llega tarde y tiembla. La historia del inicio corre por tiempo, con el primer deslizón; lo fijo se hace con `position: sticky`.
+- **Sin desenfoques.** El cristal es un tinte casi opaco (#2C3455) con el mismo borde; los textos entran con fundido.
+- **Terciopelo en dos pasadas:** la tela se pinta pequeña y se amplía; la nitidez se guarda para el símbolo, las partículas y los bordes.
+
 ### El creador en vivo (componente propio)
 Un navegador de cristal muestra la web que imagina el visitante (negocio × estilo × color × nombre) y se redibuja con un fundido desenfocado en cada cambio. Su mensaje va ya escrito para WhatsApp o correo.
 
@@ -244,6 +260,7 @@ Un navegador de cristal muestra la web que imagina el visitante (negocio × esti
 
 ### Don't (no):
 - **No** poner cristal donde no haya terciopelo detrás.
+- **No** atar animaciones al scroll ni usar `backdrop-filter` o `filter: blur()` en el teléfono.
 - **No** usar el naranja Ember para nada que no sea el nodo del logo y la chispa.
 - **No** dejar que un objeto o una imagen tape un titular.
 - **No** añadir antetítulos, pasos numerados, etiquetas en mayúsculas espaciadas ni texto con degradado.

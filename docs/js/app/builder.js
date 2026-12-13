@@ -13,7 +13,7 @@ const { renderMock, slugify, esc } = AFC.mock;
  * and a name, sees a sketch of their website, and sends it to AFC with the
  * message already written.
  */
-function initBuilder({ reduce }) {
+function initBuilder({ reduce, lite = false }) {
   const section = document.querySelector('.builder');
   const form = document.querySelector('[data-builder-form]');
   if (!section || !form) return { applyPreset: () => {} };
@@ -101,8 +101,8 @@ function initBuilder({ reduce }) {
   update(false);
 
   // The object leans toward the pointer and settles with the scroll.
-  gsap.set(browser, { rotationX: 5, rotationY: -6, rotationZ: -2.5 });
-  if (!reduce) {
+  gsap.set(browser, lite ? { rotationZ: -1.5 } : { rotationX: 5, rotationY: -6, rotationZ: -2.5 });
+  if (!reduce && !lite) {
     gsap.fromTo(
       object,
       { y: 90 },

@@ -10,6 +10,11 @@ const THREE = window.THREE;
  * like an eye) and the rounded "window" inside the slogan where the
  * imagined velvet stays alive after the eyes open.
  * Colours are written straight to the canvas as sRGB values.
+ *
+ * On phones it works in two passes: the cloth, which is soft by nature, is
+ * painted small into a texture, and the full-size pass only reads it and draws
+ * what has an edge (the eyelids and the window). Same picture, a fraction of
+ * the work, so the rest of the canvas can be sharper.
  */
 
 const vertexShader = /* glsl */ `
@@ -18,7 +23,7 @@ const vertexShader = /* glsl */ `
   }
 `;
 
-const fragmentShader = /* glsl */ `
+const UNIFORMS = /* glsl */ `
   uniform vec2 uRes;
   uniform float uTime;
   uniform vec2 uMouse;
@@ -37,12 +42,9 @@ const fragmentShader = /* glsl */ `
   uniform vec3 cIndigo;
   uniform vec3 cOrchid;
   uniform vec3 cDark;
+`;
 
-  float hash(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
-  }
+const CLOTH = /* glsl */ `
 
   // Height of the cloth: a few warped sine folds, slow and large.
   float field(vec2 p, float t) {
@@ -82,6 +84,39 @@ const fragmentShader = /* glsl */ `
     return col;
   }
 
+  vec2 outside(vec2 fc, float minRes) {
+    return (fc - 0.5 * uRes) / minRes * 3.1 / uZoom + uMouse * vec2(0.08, 0.06);
+  }
+  // The window shows a close-up of one fold: larger, brighter, alive.
+  vec2 inside(vec2 fc, vec2 wc, float minRes) {
+    return (fc - wc) / uWinScale / minRes * 2.2 + vec2(-0.55, 0.35) + uMouse * 0.05;
+  }
+`;
+
+// The cloth alone, for the small texture. uScale brings its pixels to full-size ones.
+const clothShader = /* glsl */ `
+  ${UNIFORMS}
+  uniform float uScale;
+  uniform float uInside;
+  ${CLOTH}
+  void main() {
+    vec2 fc = gl_FragCoord.xy * uScale;
+    float minRes = min(uRes.x, uRes.y);
+    vec2 p = uInside > 0.5 ? inside(fc, uWin.xy + 0.5 * uWin.zw, minRes) : outside(fc, minRes);
+    gl_FragColor = vec4(velvet(p, uTime), 1.0);
+  }
+`;
+
+const screenShader = (split) => /* glsl */ `
+  ${UNIFORMS}
+  ${split ? 'uniform sampler2D tCloth;' : CLOTH}
+
+  float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
   float sdRoundRect(vec2 p, vec2 b, float r) {
     vec2 q = abs(p) - b + vec2(r);
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
@@ -100,14 +135,15 @@ const fragmentShader = /* glsl */ `
     inWin *= 1.0 - smoothstep(shutterX - 1.5, shutterX + 1.5, fc.x);
     inWin *= uWinAmt;
 
-    vec2 pOut = (fc - 0.5 * uRes) / minRes * 3.1 / uZoom + uMouse * vec2(0.08, 0.06);
-    // The window shows a close-up of one fold: larger, brighter, alive.
-    vec2 pIn = (fc - wc) / uWinScale / minRes * 2.2 + vec2(-0.55, 0.35) + uMouse * 0.05;
     float useIn = step(0.5, inWin);
-    vec2 p = mix(pOut, pIn, useIn);
-    vec3 vel = velvet(p, t) * mix(1.0, 1.35, useIn);
-
     vec2 uv = fc / uRes;
+    ${
+      split
+        ? 'vec3 cloth = texture2D(tCloth, uv).rgb;'
+        : 'vec3 cloth = velvet(mix(outside(fc, minRes), inside(fc, wc, minRes), useIn), t);'
+    }
+    vec3 vel = cloth * mix(1.0, 1.35, useIn);
+
     float vig = smoothstep(1.25, 0.18, length((uv - 0.5) * vec2(uRes.x / uRes.y, 1.0)));
     vel *= mix(mix(0.5, 1.0, vig), 1.0, useIn);
 
@@ -136,7 +172,11 @@ const fragmentShader = /* glsl */ `
 
 const rgb = (r, g, b) => new THREE.Vector3(r / 255, g / 255, b / 255);
 
-function createVelvet() {
+/**
+ * With `split`, also returns `cloth`: the small pass, to render into a texture
+ * (its own scene) before the main one, which reads it from uniforms.tCloth.
+ */
+function createVelvet({ split = false } = {}) {
   const uniforms = {
     uRes: { value: new THREE.Vector2(1, 1) },
     uTime: { value: 0 },
@@ -157,17 +197,25 @@ function createVelvet() {
     cOrchid: { value: rgb(168, 59, 137) },
     cDark: { value: rgb(4, 3, 8) },
   };
-  const material = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader,
-    fragmentShader,
-    depthTest: false,
-    depthWrite: false,
-  });
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
-  mesh.frustumCulled = false;
-  mesh.renderOrder = -10;
-  return { mesh, uniforms };
+  const plane = (fragmentShader, extra) => {
+    const material = new THREE.ShaderMaterial({
+      uniforms: { ...uniforms, ...extra },
+      vertexShader,
+      fragmentShader,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = -10;
+    return mesh;
+  };
+  if (!split) return { mesh: plane(screenShader(false)), uniforms };
+
+  Object.assign(uniforms, { tCloth: { value: null }, uScale: { value: 1 }, uInside: { value: 0 } });
+  const cloth = new THREE.Scene();
+  cloth.add(plane(clothShader));
+  return { mesh: plane(screenShader(true)), uniforms, cloth };
 }
 
 AFC.velvet = { createVelvet };

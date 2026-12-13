@@ -42,7 +42,11 @@ function makeGlowTexture() {
   return tex;
 }
 
-function createSymbol() {
+/**
+ * `lite` (phones) keeps the gloss and the colours but leaves out the two
+ * costliest layers of the pearl, sheen and iridescence, and half the triangles.
+ */
+function createSymbol({ lite = false } = {}) {
   const group = new THREE.Group();
   const inner = new THREE.Group();
   group.add(inner);
@@ -53,13 +57,17 @@ function createSymbol() {
     metalness: 0.05,
     clearcoat: 1,
     clearcoatRoughness: 0.08,
-    iridescence: 1,
-    iridescenceIOR: 1.38,
-    iridescenceThicknessMinimum: 160,
-    iridescenceThicknessMaximum: 520,
-    sheen: 1,
-    sheenColor: new THREE.Color(0xa83b89),
-    sheenRoughness: 0.35,
+    ...(lite
+      ? {}
+      : {
+          iridescence: 1,
+          iridescenceIOR: 1.38,
+          iridescenceThicknessMinimum: 160,
+          iridescenceThicknessMaximum: 520,
+          sheen: 1,
+          sheenColor: new THREE.Color(0xa83b89),
+          sheenRoughness: 0.35,
+        }),
   });
   const ember = new THREE.MeshPhysicalMaterial({
     color: 0xe9672b,
@@ -70,7 +78,7 @@ function createSymbol() {
     clearcoatRoughness: 0.12,
   });
 
-  const node = new THREE.Mesh(new THREE.SphereGeometry(8 * S, 64, 48), ember);
+  const node = new THREE.Mesh(new THREE.SphereGeometry(8 * S, lite ? 44 : 64, lite ? 32 : 48), ember);
   node.position.copy(W(30, 10));
   inner.add(node);
 
@@ -98,7 +106,7 @@ function createSymbol() {
     return { mesh, capA, capB, a, b };
   });
 
-  const ringGeo = new THREE.TorusGeometry(7 * S, 1.75 * S, 32, 128);
+  const ringGeo = new THREE.TorusGeometry(7 * S, 1.75 * S, lite ? 20 : 32, lite ? 80 : 128);
   const rings = [
     [11, 45],
     [49, 45],

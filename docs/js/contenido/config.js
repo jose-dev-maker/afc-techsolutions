@@ -41,8 +41,9 @@ const DEFAULT_LANG = 'en';
  *   palabra: lo que se queda cada una de las siguientes
  *   ultima:  lo que se queda la palabra final (el idioma del visitante)
  *   cambio:  lo que tarda una palabra en dejar paso a la siguiente
+ *   movil:   cuántos idiomas pasan en el teléfono (en PC pasan todos)
  */
-const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5 };
+const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5, movil: 4 };
 
 /** Crea un enlace de WhatsApp con un mensaje ya escrito. */
 function whatsappHref(message = '') {

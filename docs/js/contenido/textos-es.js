@@ -7,7 +7,7 @@ AFC.dict.es = {
   meta: {
     title: 'AFC Tech Solutions · Si puedes imaginarlo, podemos crearlo.',
     description:
-      'AFC Tech Solutions diseña y crea páginas web que cargan rápido, funcionan en cualquier pantalla y no se parecen a ninguna otra.',
+      'AFC Tech Solutions crea páginas web, tiendas online, apps y programas para negocios, con precios claros desde el principio.',
   },
   skip: 'Saltar al contenido',
   nav: {
@@ -26,7 +26,7 @@ AFC.dict.es = {
   loader: { hello: 'Hola' },
   hero: {
     poster: 'Cierra los ojos.',
-    support: 'Somos AFC Tech Solutions. Diseñamos y creamos páginas web. Desliza e imagina la tuya.',
+    support: 'Somos AFC Tech Solutions. Creamos páginas web, apps y más. Desliza e imagina lo tuyo.',
     cta: 'Empezar un proyecto',
     hint: 'Desliza para cerrarlos',
     mindLead: 'Ahora, imagina.',
@@ -42,33 +42,261 @@ AFC.dict.es = {
     more: 'Mira lo que creamos',
   },
   intro: [
-    'Diseñamos y creamos páginas web',
+    'Creamos páginas web',
     0,
-    'que cargan rápido',
+    ', apps',
     1,
-    ', funcionan en cualquier pantalla',
+    'y todo lo que las rodea',
     2,
-    ' y no se parecen a ninguna otra.',
+    ', para que tu negocio se vea como lo imaginas.',
   ],
   introAlt: ['Concepto de web para un restaurante', 'Web de una tienda en un teléfono', 'Concepto de web para un estudio'],
   services: {
-    title: 'Páginas web, a medida.',
-    items: [
-      { title: 'Landing pages', text: 'Una página, un objetivo. Pensada para convertir una visita en un mensaje, una reserva o una venta.' },
-      { title: 'Webs corporativas', text: 'Quién eres, qué haces y cómo contactarte, contado con el cuidado que merece tu negocio.' },
-      { title: 'Tiendas online', text: 'Productos que lucen tan bien como son y una compra sin rodeos.' },
-      { title: 'Portafolios', text: 'Tu trabajo y tu marca personal, presentados tal y como los ves en tu cabeza.' },
-      { title: 'Rediseños', text: '¿Ya tienes una web? La rehacemos para que sea moderna, rápida e inconfundiblemente tuya.' },
-      { title: 'Viene más.', text: 'El diseño web es nuestro punto de partida. Pronto sumaremos más servicios; si necesitas otra cosa, pregúntanos.' },
-    ],
+    title: 'Lo que hacemos y lo que cuesta.',
+    indexLabel: 'Todos nuestros servicios',
+    from: 'desde {price}',
+    once: 'pago único',
+    month: 'al mes',
+    each: 'cada uno',
+    orYear: 'o {price} al año',
+    includes: 'Qué incluye',
+    add: 'Añadir a mi lista',
+    added: 'En mi lista',
+    terms:
+      'Precios en dólares (US$). Pagas la mitad para empezar y la otra mitad cuando está listo. El alojamiento de la web es gratis, y el dominio, de $12 a $20 al año, queda siempre a tu nombre.',
+    bundle: '¿Abres un negocio? Web de negocio, ficha de Google y WhatsApp Business, todo por {price}.',
+    bundleAdd: 'Añadir los tres',
+    families: {
+      websites: {
+        title: 'Páginas web',
+        text: 'Pensadas primero para el teléfono, con tus propias fotos, para que te encuentren y te escriban.',
+        plans: {
+          onepage: {
+            name: 'Una página',
+            who: 'Para que te encuentren y te escriban.',
+            list: ['Una página larga con tus fotos, precios y horario', 'Botones de WhatsApp, llamada y cómo llegar', 'Una ronda de cambios'],
+            time: 'Lista en unos 3 días',
+          },
+          business: {
+            name: 'Web de negocio',
+            who: 'Para un negocio con más que enseñar.',
+            list: [
+              'Hasta 5 páginas: inicio, servicios, galería, reseñas y contacto',
+              'Tus reseñas reales de Google o Tripadvisor',
+              'Preparada para que Google la encuentre',
+              'Dos rondas de cambios',
+            ],
+            time: 'Lista en una semana, más o menos',
+          },
+          redesign: {
+            name: 'Rediseño',
+            who: 'Ya tienes web, pero se ve antigua.',
+            list: ['Todo lo de la Web de negocio', 'Conservas tu dominio y los textos que funcionan', 'La web vieja sigue en línea hasta que la nueva esté lista'],
+            time: 'Listo en una semana, más o menos',
+          },
+        },
+      },
+      stores: {
+        title: 'Tiendas y reservas',
+        text: 'Tus clientes eligen solos, y el pedido o la reserva te llega ya escrito.',
+        plans: {
+          catalogue: {
+            name: 'Catálogo',
+            who: 'Para vender por WhatsApp.',
+            list: ['Todo lo de la Web de negocio', 'Hasta 40 productos con foto y precio', 'Un carrito que manda el pedido a tu WhatsApp'],
+            time: 'Listo en unas 2 semanas',
+          },
+          bookings: {
+            name: 'Reservas',
+            who: 'Para alquileres, tours, habitaciones y citas.',
+            list: [
+              'Todo lo de la Web de negocio',
+              'Fechas, personas y extras, con el precio calculado al momento',
+              'La solicitud llega a tu WhatsApp, lista para confirmar',
+            ],
+            time: 'Listo en unas 2 semanas',
+          },
+          checkout: {
+            name: 'Pago con tarjeta',
+            who: 'Una tienda que cobra en la propia web.',
+            list: ['Todo lo del Catálogo', 'Tus clientes pagan con tarjeta a través de PayPal', 'PayPal se queda su comisión en cada pago'],
+            time: 'Listo en unas 3 semanas',
+          },
+        },
+      },
+      apps: {
+        title: 'Apps',
+        text: 'Tu negocio en el teléfono de tus clientes, con tu propio icono.',
+        plans: {
+          webapp: {
+            name: 'App desde tu web',
+            who: 'Sin tiendas de apps y sin esperas.',
+            list: [
+              'Se instala en iPhone y Android desde tu propia web',
+              'Tu icono y tu pantalla de inicio',
+              'Se abre aunque haya mala señal',
+              'Una función principal: pedidos, reservas o tarjeta de puntos',
+            ],
+            time: 'Lista en unas 3 semanas',
+          },
+          android: {
+            name: 'App de Android',
+            who: 'Para estar en Google Play.',
+            list: [
+              'Publicada en Google Play a tu nombre',
+              'Pantallas diseñadas para tu negocio',
+              'Notificaciones para tus clientes',
+              'Google cobra $25 una sola vez por la cuenta',
+            ],
+            time: 'Lista en unas 6 semanas',
+          },
+        },
+      },
+      software: {
+        title: 'Programas para tu negocio',
+        text: 'Menos papeles y menos libretas: el día a día de tu negocio en un solo sitio.',
+        plans: {
+          tool: {
+            name: 'Una herramienta',
+            who: 'Una sola tarea, bien hecha.',
+            list: ['Citas, recibos, fichas de clientes o informes', 'Funciona en la computadora y en el teléfono', 'PDF con tu logo'],
+            time: 'Lista en unas 3 semanas',
+          },
+          system: {
+            name: 'Sistema completo',
+            who: 'Para llevar el negocio entero.',
+            list: [
+              'Ventas, inventario y cierre del día juntos',
+              'Cada persona con su propio acceso',
+              'Sigue funcionando sin internet y se pone al día después',
+              'Formación para tu equipo',
+            ],
+            time: 'Listo en unas 6 semanas',
+          },
+        },
+      },
+      found: {
+        title: 'Que te encuentren',
+        text: 'Los detalles que hacen que la gente te encuentre, confíe en ti y te escriba.',
+        plans: {
+          google: {
+            name: 'Ficha de Google',
+            who: 'En Google Maps, como debe estar.',
+            list: ['Creada o arreglada, con fotos, horario y servicios', 'Conectada con tu web y tu WhatsApp', 'Un enlace para pedir reseñas a tus clientes'],
+            time: 'Unos 2 días, más la revisión de Google',
+          },
+          whatsapp: {
+            name: 'WhatsApp Business',
+            who: 'Contesta aunque tú no puedas.',
+            list: ['Tu catálogo con precios', 'Mensajes de bienvenida y de ausencia', 'Respuestas rápidas y etiquetas para tus pedidos'],
+            time: 'Listo en un día',
+          },
+          email: {
+            name: 'Correo con tu nombre',
+            who: 'Como info@tunegocio.com.',
+            list: ['Configurado en tu teléfono y tu computadora', 'Una firma con tu logo', 'Si el buzón tiene coste, se lo pagas al proveedor'],
+            time: 'Listo en un día',
+          },
+        },
+      },
+      design: {
+        title: 'Diseño',
+        text: 'Para que todo lo que ven tus clientes parezca del mismo negocio.',
+        plans: {
+          logo: {
+            name: 'Logo',
+            who: 'Uno que funcione en cualquier sitio.',
+            list: ['Dos ideas para elegir', 'Una ronda de cambios', 'Archivos para web, imprenta y redes'],
+            time: 'Listo en unos 4 días',
+          },
+          menu: {
+            name: 'Menú con QR',
+            who: 'Para restaurantes, bares y salones.',
+            list: ['Se abre en el teléfono, sin instalar nada', 'Fácil de actualizar cuando cambia un precio', 'El código QR, listo para imprimir'],
+            time: 'Listo en unos 3 días',
+          },
+          print: {
+            name: 'Flyers y tarjetas',
+            who: 'Para la imprenta o para Instagram.',
+            list: ['Un flyer, una tarjeta, un menú impreso o un post', 'En inglés, en español o en los dos', 'La impresión no está incluida'],
+            time: 'Listo en unos 2 días',
+          },
+        },
+      },
+      social: {
+        title: 'Redes y anuncios',
+        text: 'Tu negocio presente cada semana, sin que tengas que pensar en ello.',
+        plans: {
+          posts: {
+            name: 'Publicaciones',
+            who: 'Para mantener vivo tu perfil.',
+            list: ['8 publicaciones al mes para Instagram y Facebook', 'Diseño y texto incluidos', 'Las apruebas antes de que salgan'],
+            time: 'Mes a mes',
+          },
+          videos: {
+            name: 'Videos cortos',
+            who: 'Para Reels y TikTok.',
+            list: ['4 videos al mes con tus fotos y tus clips', 'Subtítulos y música incluidos', 'Los apruebas antes de que salgan'],
+            time: 'Mes a mes',
+          },
+          ads: {
+            name: 'Anuncios',
+            who: 'En Facebook, Instagram y WhatsApp.',
+            list: ['Los preparamos y los vigilamos', 'Tú pones el presupuesto y se lo pagas directamente a Meta', 'Un resumen al mes, en palabras claras'],
+            time: 'Mes a mes',
+          },
+        },
+      },
+      care: {
+        title: 'Mantenimiento',
+        text: 'Lo cuidamos nosotros, para que nunca se quede viejo.',
+        plans: {
+          webcare: {
+            name: 'Cuidado de la web',
+            who: 'Para cualquier web que hagamos.',
+            list: ['Cambios pequeños: textos, fotos, precios y horario', 'Alojamiento, dominio y copias de seguridad al día', 'Ayuda por WhatsApp'],
+            time: 'Mes a mes',
+          },
+          appcare: {
+            name: 'Cuidado de apps y programas',
+            who: 'Para tiendas, apps y sistemas.',
+            list: ['Actualizaciones y arreglos', 'Copias de seguridad de tu información', 'Ayuda por WhatsApp para tu equipo'],
+            time: 'Mes a mes',
+          },
+        },
+      },
+    },
     before: 'Antes',
     after: 'Después',
-    soon: 'Muy pronto',
     old: {
       title: '¡Bienvenidos a nuestra web!',
       text: 'Somos un estudio con muchos años de experiencia. Haga clic en los enlaces para saber más.',
       link: 'Haga clic aquí',
     },
+  },
+  list: {
+    label: 'Tu lista',
+    show: 'Ver mi lista',
+    hide: 'Cerrar mi lista',
+    once: '{price} pago único',
+    month: '{price} al mes',
+    and: 'y',
+    save: 'Juntos te ahorras {price}.',
+    send: 'Enviar por WhatsApp',
+    sendShort: 'Enviar',
+    remove: 'Quitar {name}',
+    count: ['{n} servicio', '{n} servicios'],
+    intro: '¡Hola AFC! Me interesa esto:',
+    total: 'Total: {total}.',
+    end: '¿Hablamos?',
+  },
+  ui: {
+    app: { title: 'Marea', note: 'Tu mesa está lista', now: 'ahora', apps: ['Correo', 'Mapas', 'Fotos', 'Música', 'Notas'] },
+    software: { title: 'Hoy', total: 'Ventas', stock: 'Inventario', rows: ['Corte y barba', 'Color', 'Champú, 2 unidades'], low: 'Queda poco champú', days: ['L', 'M', 'X', 'J', 'V', 'S', 'D'] },
+    found: { name: 'Casa Brisa', open: 'Abierto, hasta las 9 pm', chips: ['Cómo llegar', 'Llamar', 'Web'] },
+    design: { name: 'Nube', sub: 'Panadería', items: ['Pastel de guayaba', 'Pan de coco', 'Café frío'], scan: 'Escanea el menú' },
+    social: { name: 'marea.surf', tiles: ['Primera clase gratis', 'Sesión al amanecer', 'Nos vemos el sábado'] },
+    care: { title: 'Todo al día', rows: ['Copia guardada', 'Precios nuevos en línea', 'Dominio renovado', 'Horario de verano añadido'] },
   },
   builder: {
     title: ['Imagínala', 'aquí mismo.'],
@@ -130,10 +358,10 @@ AFC.dict.es = {
   process: {
     label: 'Cómo trabajamos',
     steps: [
-      { verb: 'Escuchar.', text: 'Empezamos con una conversación: tu negocio, tus clientes y la web que imaginas.' },
+      { verb: 'Escuchar.', text: 'Empezamos con una conversación: tu negocio, tus clientes y lo que imaginas.' },
       { verb: 'Diseñar.', text: 'Bocetamos la estructura, luego el aspecto, y lo afinamos contigo hasta que encaje.' },
-      { verb: 'Construir.', text: 'La programamos para que sea rápida, adaptable y fácil de encontrar, en cualquier pantalla.' },
-      { verb: 'Lanzar.', text: 'La publicamos, y tu idea por fin sale al mundo.' },
+      { verb: 'Construir.', text: 'Lo programamos para que sea rápido, adaptable y fácil de encontrar, en cualquier pantalla.' },
+      { verb: 'Lanzar.', text: 'Lo publicamos, y tu idea por fin sale al mundo.' },
     ],
   },
   work: {
@@ -154,8 +382,8 @@ AFC.dict.es = {
     top: 'Volver arriba',
   },
   wa: {
-    contact: '¡Hola AFC! Me gustaría hablar sobre una página web.',
-    project: '¡Hola AFC! Tengo una idea para una web y me gustaría empezar un proyecto.',
+    contact: '¡Hola AFC! Me gustaría hablar sobre mi proyecto.',
+    project: '¡Hola AFC! Tengo una idea y me gustaría empezar un proyecto.',
   },
 }
 ;

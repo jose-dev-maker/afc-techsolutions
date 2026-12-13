@@ -44,6 +44,7 @@
 }
 .hero__support {
   max-width: 34ch;
+  text-wrap: pretty;
   font-size: var(--step-body);
   line-height: 1.45;
 }
@@ -173,59 +174,8 @@
 }
 
 /* =========================================================
-   SERVICES: rows hanging from one axis, glass pictures in the margin
+   GLASS AND PICTURES used by the services (their layout is in services.css)
    ========================================================= */
-.services {
-  position: relative;
-  padding: 0 var(--margin) var(--section-space);
-}
-.services__head {
-  display: flex;
-  align-items: center;
-  min-height: 44svh;
-  padding: clamp(48px, 8vh, 96px) 0 clamp(64px, 10vh, 120px) calc(35% - var(--margin));
-}
-.services__title {
-  font-size: var(--step-head);
-  line-height: 0.98;
-  letter-spacing: -0.038em;
-  font-weight: 500;
-  max-width: 11ch;
-  text-wrap: balance;
-}
-.services__list {
-  display: grid;
-  gap: clamp(80px, 12vh, 132px);
-}
-.service {
-  display: grid;
-  grid-template-columns: calc(35% - var(--margin)) minmax(0, 1fr) auto;
-  column-gap: var(--gap);
-  align-items: start;
-}
-.service__text {
-  grid-column: 2;
-  max-width: 34ch;
-}
-.service__title {
-  font-size: clamp(1.75rem, 1.05rem + 2.1vw, 3rem);
-  line-height: 1.04;
-  letter-spacing: -0.028em;
-  font-weight: 500;
-  margin-bottom: 0.5em;
-  text-wrap: balance;
-}
-.service__body {
-  line-height: 1.55;
-}
-.service__visual {
-  grid-column: 3;
-  width: min(var(--w), 32vw);
-}
-.service__visual .glass {
-  aspect-ratio: var(--ratio);
-}
-
 /* Glass: frosted panes over the velvet */
 .glass {
   position: relative;
@@ -290,6 +240,10 @@
   background: rgb(9 7 15 / 0.78);
   color: #fff;
 }
+/* the tag sits where the drawing has its own button */
+.compare .mock__pill {
+  visibility: hidden;
+}
 .oldsite {
   position: absolute;
   inset: 0;
@@ -325,38 +279,6 @@
   font-size: 3cqw;
   color: #1a0dab;
   text-decoration: underline;
-}
-
-/* More is on the way: the network grows */
-.soon {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-}
-.soon svg {
-  width: 72%;
-  height: auto;
-  overflow: visible;
-}
-.soon__ghost {
-  stroke-dasharray: 3 4;
-  animation: soon-dash 3.2s linear infinite;
-}
-@keyframes soon-dash {
-  to {
-    stroke-dashoffset: -28;
-  }
-}
-.soon__label {
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--ink);
 }
 
 /* =========================================================
@@ -859,34 +781,6 @@
     max-width: none;
     text-align: left;
   }
-  .services__head {
-    min-height: 54svh;
-    padding-left: 0;
-  }
-  .services__title {
-    font-size: 11vw;
-  }
-  .service {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 22px;
-  }
-  .service__text {
-    grid-column: 1;
-  }
-  .service__title {
-    font-size: 1.625rem;
-  }
-  .service__visual {
-    grid-column: 1;
-    width: 100%;
-  }
-  .service:nth-child(3n + 2) .service__visual {
-    width: 72%;
-    justify-self: end;
-  }
-  .service:nth-child(3n) .service__visual {
-    width: 58%;
-  }
   .builder {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -958,8 +852,7 @@
   min-height: 100svh;
   visibility: visible;
 }
-.reduce-motion .icon--hint,
-.reduce-motion .soon__ghost {
+.reduce-motion .icon--hint {
   animation: none;
 }
 .reduce-motion [data-reveal] {

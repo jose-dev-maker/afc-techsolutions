@@ -9,17 +9,20 @@ Web de una sola página, bilingüe (inglés por defecto, con selector EN/ES) y c
 - **Ver la web:** doble clic en `index.html`.
 - **Verla en español directamente:** añade `?lang=es` al final de la dirección en el navegador.
 - **Revisar las animaciones a cámara lenta:** añade `?slowmo=0.2`.
+- **Abrirla directamente en un servicio:** añade `#` y su nombre, por ejemplo `#apps`, `#design` o `#stores`. Se salta la intro y sirve para mandarle a un cliente justo lo que preguntó. Los nombres están en `precios.js`. Se puede combinar: `?lang=es#apps`.
 
 ## Qué hay en cada carpeta
 
 ```
 web/
 ├── index.html          La página
-├── css/                Estilos (fonts.css lleva la tipografía incrustada)
+├── css/                Estilos (fonts.css lleva la tipografía incrustada;
+│                       services.css, los servicios; movil.css, el teléfono)
 ├── brand/              Favicons e imagen para redes
 └── js/
     ├── contenido/      ← LO QUE VAS A EDITAR
     │   ├── config.js       WhatsApp, correo, redes e idioma por defecto
+    │   ├── precios.js      Los planes de cada servicio y sus precios
     │   ├── datos.js        Proyectos, ejemplos de cada servicio, saludos de la intro
     │   ├── textos-en.js    Todos los textos en inglés
     │   └── textos-es.js    Todos los textos en español
@@ -50,13 +53,13 @@ En ese mismo archivo, `DEFAULT_LANG` decide el idioma con el que se abre la web 
 También en `js/contenido/config.js`, `INTRO` marca cuántos segundos se queda cada "hola":
 
 ```js
-const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5 };
+const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5, movil: 4 };
 ```
 
 - **Más despacio:** sube los números.
 - **Más rápido:** bájalos.
 
-`primera` es la primera palabra, `palabra` cada una de las siguientes, `ultima` la del idioma del visitante y `cambio` lo que tarda cada transición. El visitante siempre puede saltarse la intro con un clic, una tecla o el scroll.
+`primera` es la primera palabra, `palabra` cada una de las siguientes, `ultima` la del idioma del visitante y `cambio` lo que tarda cada transición. `movil` es cuántos idiomas se ven en el teléfono, donde la intro es más corta; quien vuelve en la misma visita solo ve el último saludo. El visitante siempre puede saltarse la intro con un clic, una tecla o el scroll.
 
 ## Proyectos reales
 
@@ -75,9 +78,17 @@ Las rutas van **sin barra inicial** (`work/…`, no `/work/…`), para que funci
 
 Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:" a "Proyectos:" (en inglés, de "Concepts:" a "Selected work:"). Borra los conceptos cuando ya no los quieras.
 
-## Nuevos servicios
+## Servicios y precios
 
-Añade la entrada en `services.items` de **los dos** archivos de textos (`textos-en.js` y `textos-es.js`) y su visual en `SERVICE_VISUALS` (`datos.js`). El orden de las tres listas debe coincidir.
+**Cambiar un precio:** abre `js/contenido/precios.js` y cambia el número. Se actualiza solo en todas partes: el plan, el "desde" del índice, el total de la lista y el mensaje de WhatsApp.
+
+**Cambiar un nombre, lo que incluye un plan o el plazo:** está en `services.families` de **los dos** archivos de textos (`textos-en.js` y `textos-es.js`), con el mismo nombre que en `precios.js`.
+
+**Añadir un plan:** una línea en `precios.js` y su texto en los dos idiomas. **Añadir un grupo de servicios:** lo mismo, más su dibujo en `SERVICE_VISUALS` (`datos.js`).
+
+**Quitar un plan:** borra su línea en `precios.js`. Si forma parte de un paquete (`BUNDLES`, al final del archivo), quítalo también de ahí.
+
+**La lista del visitante:** al tocar "Añadir a mi lista" aparece una barra abajo con el total. El botón de enviar abre WhatsApp con todo escrito (cuando haya número en `config.js`). De las webs y tiendas solo se puede elegir una, porque la tienda ya incluye la web. Los descuentos de `BUNDLES` se aplican solos.
 
 ## Subirla a GitHub
 
@@ -93,6 +104,11 @@ Añade la entrada en `services.items` de **los dos** archivos de textos (`textos
 - **"Close your eyes" / "Cierra los ojos":** una secuencia ligada al scroll (`js/app/hero.js`).
   - Los párpados se cierran, las ideas flotan en la oscuridad y una chispa naranja forma el símbolo de AFC en 3D.
   - Al abrir los ojos aparece el eslogan, con el símbolo dentro de una ventana en la frase.
+- **En el teléfono** (pantallas táctiles, clase `lite` en la página): mismo diseño con menos trabajo para el aparato.
+  - La historia del inicio se reproduce sola con el primer deslizón, en lugar de ir atada al dedo: el teléfono mueve la página por su cuenta y lo atado siempre llega tarde y tiembla.
+  - El terciopelo se pinta pequeño y se amplía (es suave, no se nota), y el resto del 3D va al doble de nitidez. Si el teléfono no llega, baja la nitidez solo.
+  - Sin desenfoques: el cristal es un tinte casi opaco del mismo color.
+  - Los planes se pasan de lado. Todo esto está en `css/movil.css`.
 - **3D:** un único lienzo detrás de toda la página (`js/app/3d/`):
   - el terciopelo (shader);
   - el logo en 3D, reconstruido con la geometría exacta del Logo Kit;

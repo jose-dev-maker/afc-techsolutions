@@ -9,7 +9,18 @@ const ScrollTrigger = window.ScrollTrigger;
  * Close your eyes → imagine → the spark → open your eyes on the slogan.
  * One pinned, scrubbed timeline (0 → 1). The WebGL stage reads `state`;
  * the DOM layers get the same eyelid shape as a CSS mask.
+ *
+ * On phones (`lite`) the same timeline plays by itself instead of being tied
+ * to the finger: the first swipe starts it. Touch scrolling runs apart from
+ * the page's scripts, so a tied animation always arrives late and shakes. The
+ * masks and blurs, which a phone repaints in full every frame, become fades.
  */
+
+/** Seconds the story takes on phones, from the first swipe to the slogan. */
+const STORY = 5.9;
+/** Where each idea appears on a narrow screen (% of width, % of height from the
+ *  centre): one after another land far apart, so two never share a line. */
+const PHONE_SPOTS = [[-10, -22], [8, 12], [-4, -11], [9, 27], [-8, -31], [0, 4]];
 
 const unit = (value, size) => (parseFloat(value) || 0) * size * 0.01;
 
@@ -33,7 +44,7 @@ function splitWords(el) {
   return [...el.querySelectorAll('.w')];
 }
 
-function initHero({ state, reduce }) {
+function initHero({ state, reduce, lite = false }) {
   const hero = document.querySelector('.hero');
   const pin = hero.querySelector('.hero__pin');
   const open = hero.querySelector('.hero__open');
@@ -57,35 +68,48 @@ function initHero({ state, reduce }) {
     window.addEventListener('scroll', apply, { passive: true });
     window.addEventListener('resize', apply);
     apply();
-    return { entrance: () => {} };
+    return { entrance: () => {}, finish: () => {} };
   }
 
+  const blur = (px) => (lite ? {} : { filter: `blur(${px}px)` });
+  // Keeps a floating idea inside a narrow screen, whole.
+  const within = (el, x) => {
+    const room = Math.max(0, (window.innerWidth - el.offsetWidth) / 2 - 14);
+    return lite ? Math.max(-room, Math.min(room, x)) : x;
+  };
+
   gsap.set(lead, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
-  ideas.forEach((el) => {
+  const depth = lite ? -520 : -2600;
+  ideas.forEach((el, i) => {
+    const spot = lite ? PHONE_SPOTS[i % PHONE_SPOTS.length] : null;
+    const at = (prop, k) => (spot ? spot[k] : el.style.getPropertyValue(prop));
     gsap.set(el, {
       xPercent: -50,
       yPercent: -50,
-      x: () => unit(el.style.getPropertyValue('--x'), window.innerWidth),
-      y: () => unit(el.style.getPropertyValue('--y'), window.innerHeight),
-      z: -2600,
+      x: () => within(el, unit(at('--x', 0), window.innerWidth)),
+      y: () => unit(at('--y', 1), window.innerHeight),
+      z: depth,
       autoAlpha: 0,
     });
   });
 
   const tl = gsap.timeline({
+    paused: lite,
     defaults: { ease: 'none' },
-    onUpdate: () => {
-      setEyeMask(open, state.eye);
-      setEyeMask(sloganWrap, state.eye);
-    },
+    onUpdate: lite
+      ? undefined
+      : () => {
+          setEyeMask(open, state.eye);
+          setEyeMask(sloganWrap, state.eye);
+        },
   });
 
   // 1: The eyes close
   tl.fromTo(foot, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 26, duration: 0.07, ease: 'power1.in' }, 0.02);
   tl.fromTo(
     poster,
-    { filter: 'blur(0px)', opacity: 1, scale: 1 },
-    { filter: 'blur(14px)', opacity: 0.3, scale: 0.965, duration: 0.18, ease: 'power1.in' },
+    { ...blur(0), opacity: 1, scale: 1 },
+    { ...blur(14), opacity: lite ? 0 : 0.3, scale: 0.965, duration: lite ? 0.14 : 0.18, ease: 'power1.in' },
     0.04,
   );
   tl.fromTo(state, { eye: 1 }, { eye: 0, duration: 0.18, ease: 'power2.inOut' }, 0.04);
@@ -97,25 +121,26 @@ function initHero({ state, reduce }) {
   // 2: Imagine: words drift out of the dark, and are gone before the spark
   tl.fromTo(
     lead,
-    { autoAlpha: 0, y: 18, filter: 'blur(8px)' },
-    { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.06, ease: 'power2.out', immediateRender: false },
+    { autoAlpha: 0, y: 18, ...blur(8) },
+    { autoAlpha: 1, y: 0, ...blur(0), duration: 0.06, ease: 'power2.out', immediateRender: false },
     0.22,
   );
-  tl.to(lead, { autoAlpha: 0, y: -16, filter: 'blur(8px)', duration: 0.05, ease: 'power1.in' }, 0.31);
+  tl.to(lead, { autoAlpha: 0, y: -16, ...blur(8), duration: 0.05, ease: 'power1.in' }, 0.31);
   ideas.forEach((el, i) => {
     tl.to(
       el,
       {
         keyframes: {
-          '0%': { z: -2600, autoAlpha: 0, filter: 'blur(6px)' },
-          '28%': { autoAlpha: 1, filter: 'blur(0px)' },
-          '76%': { autoAlpha: 1, filter: 'blur(0px)' },
-          '100%': { z: 700, autoAlpha: 0, filter: 'blur(6px)' },
+          '0%': { z: depth, autoAlpha: 0, ...blur(6) },
+          [lite ? '22%' : '28%']: { autoAlpha: 1, ...blur(0) },
+          // On a narrow screen each idea fades before it grows past the edges.
+          [lite ? '66%' : '76%']: { autoAlpha: 1, ...blur(0) },
+          '100%': { z: lite ? 60 : 700, autoAlpha: 0, ...blur(6) },
         },
-        duration: 0.19,
+        duration: lite ? 0.135 : 0.19,
         ease: 'none',
       },
-      0.26 + i * 0.034,
+      lite ? 0.25 + i * 0.044 : 0.26 + i * 0.034,
     );
   });
 
@@ -137,8 +162,8 @@ function initHero({ state, reduce }) {
   lines.forEach((line, i) => {
     tl.fromTo(
       line,
-      { yPercent: 45, autoAlpha: 0, filter: 'blur(10px)' },
-      { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.1, ease: 'power3.out' },
+      { yPercent: 45, autoAlpha: 0, ...blur(10) },
+      { yPercent: 0, autoAlpha: 1, ...blur(0), duration: 0.1, ease: 'power3.out' },
       0.8 + i * 0.035,
     );
   });
@@ -146,24 +171,46 @@ function initHero({ state, reduce }) {
   tl.to(nav, { autoAlpha: 1, duration: 0.06 }, 0.86);
   tl.to({}, { duration: 0.05 }, 0.95);
 
-  ScrollTrigger.create({
-    trigger: hero,
-    start: 'top top',
-    end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
-    pin,
-    scrub: 0.8,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-    animation: tl,
-  });
+  let begin = () => {};
+  let finish = () => {};
+  if (lite) {
+    tl.timeScale(1 / STORY);
+    begin = () => {
+      if (tl.progress() === 0) tl.play();
+    };
+    // Leaving early, or arriving further down the page, settles on the slogan.
+    finish = () => {
+      if (tl.progress() < 1) tl.progress(1).pause();
+    };
+    const onFirstScroll = () => {
+      if (window.scrollY < 12) return;
+      window.removeEventListener('scroll', onFirstScroll);
+      begin();
+    };
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && window.scrollY > 0) finish();
+    }).observe(pin);
+  } else {
+    ScrollTrigger.create({
+      trigger: hero,
+      start: 'top top',
+      end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
+      pin,
+      scrub: 0.8,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      animation: tl,
+    });
+  }
 
   // First appearance, as the loader's panels lift
   function entrance() {
     const words = splitWords(poster);
     gsap.fromTo(
       words,
-      { yPercent: 55, autoAlpha: 0, filter: 'blur(10px)' },
-      { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.15 },
+      { yPercent: 55, autoAlpha: 0, ...blur(10) },
+      { yPercent: 0, autoAlpha: 1, ...blur(0), duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.15 },
     );
     gsap.fromTo(
       foot.children,
@@ -171,9 +218,11 @@ function initHero({ state, reduce }) {
       { y: 0, autoAlpha: 1, duration: 1.2, ease: 'expo.out', stagger: 0.09, delay: 0.5 },
     );
     gsap.fromTo(state, { zoom: 1.35 }, { zoom: 1, duration: 2.8, ease: 'expo.out' });
+    // Nobody should miss the story for waiting: it also starts on its own.
+    if (lite) gsap.delayedCall(4.5, begin);
   }
 
-  return { entrance };
+  return { entrance, finish };
 }
 
 AFC.hero = { initHero };

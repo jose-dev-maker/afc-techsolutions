@@ -8,7 +8,8 @@ const Lenis = window.Lenis;
 const { initI18n, getLang, onLangChange } = AFC.i18n;
 const { runLoader } = AFC.loader;
 const { initHero } = AFC.hero;
-const { initIntro, initServices, initProcess, initWork } = AFC.sections;
+const { initIntro, initProcess, initWork } = AFC.sections;
+const { initServices } = AFC.services;
 const { initBuilder } = AFC.builder;
 const { initContact, initNav, initReveal } = AFC.chrome;
 
@@ -23,6 +24,11 @@ window.__afcReady = true;
 const html = document.documentElement;
 const reduce = html.classList.contains('reduce-motion');
 const isMobile = () => window.innerWidth < 760;
+// Touch screens (set in index.html): same page, lighter machinery. See movil.css.
+const lite = html.classList.contains('lite');
+
+// A link to a section, like …/#apps, opens right there.
+const linked = /^#[\w-]+$/.test(window.location.hash) && window.location.hash !== '#top' ? window.location.hash : '';
 
 /* Shared state: scroll timelines write it, the WebGL stage reads it. */
 const state = {
@@ -54,7 +60,8 @@ window.scrollTo(0, 0);
 
 /* ---------- Smooth scroll ---------- */
 let lenis = null;
-if (!reduce) {
+// Phones already scroll smoothly by themselves; there the page leaves it alone.
+if (!reduce && !lite) {
   lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, autoRaf: false });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -66,10 +73,12 @@ if (!reduce) {
 initI18n();
 // The hero pin must be created first: every ScrollTrigger below it on the page
 // needs the pin's extra scroll length when it measures its own start and end.
-const hero = initHero({ state, reduce });
+const canvas = document.querySelector('.stage');
+if (lite && !reduce) document.querySelector('.hero').prepend(canvas);
+const hero = initHero({ state, reduce, lite });
 initIntro();
-initServices();
-const builder = initBuilder({ reduce });
+initServices({ lite, reduce });
+const builder = initBuilder({ reduce, lite });
 initProcess(state);
 initWork({
   onPreset: (preset) => {
@@ -80,7 +89,7 @@ initWork({
   },
 });
 initContact();
-initNav({ lenis, reduce });
+initNav({ lenis, reduce, lite });
 const reveal = initReveal();
 onLangChange(() => {
   reveal.scan();
@@ -90,11 +99,10 @@ onLangChange(() => {
 /* ---------- WebGL stage (loaded on demand so the page never waits on it) ---------- */
 let stage = null;
 async function startStage() {
-  const canvas = document.querySelector('.stage');
   try {
     const { createStage } = AFC.stage;
-    stage = createStage(canvas, state, { reduce });
-    stage.compile();
+    stage = createStage(canvas, state, { reduce, lite });
+    stage.warm();
     gsap.ticker.add((time) => stage.frame(time));
     let resizeTimer;
     let lastW = window.innerWidth;
@@ -168,6 +176,20 @@ function chapters() {
   });
 }
 
+/* ---------- Phones: the canvas leaves with the hero ---------- */
+// During the hero the canvas is part of it, so it scrolls away with the slogan
+// without a script chasing it. Once the hero is gone it goes back to being the
+// fixed background of the page.
+if (lite && !reduce) {
+  const heroEl = document.querySelector('.hero');
+  const place = () => {
+    const free = window.scrollY > heroEl.offsetTop + heroEl.offsetHeight;
+    heroEl.classList.toggle('is-past', free);
+  };
+  window.addEventListener('scroll', place, { passive: true });
+  place();
+}
+
 /* ---------- Boot ---------- */
 chapters();
 
@@ -179,11 +201,21 @@ async function boot() {
   await runLoader({
     lang: getLang(),
     reduce,
+    lite,
+    skip: Boolean(linked && document.querySelector(linked)),
     onReveal: () => {
       html.classList.remove('is-loading');
       ScrollTrigger.refresh();
       lenis?.start();
-      hero.entrance();
+      const target = linked && document.querySelector(linked);
+      if (!target) {
+        hero.entrance();
+        return;
+      }
+      hero.finish();
+      if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+      else target.scrollIntoView({ behavior: 'instant' });
+      ScrollTrigger.update();
     },
   });
 }
