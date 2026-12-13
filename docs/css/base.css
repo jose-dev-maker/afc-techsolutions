@@ -108,6 +108,9 @@ textarea {
 button {
   cursor: pointer;
 }
+[hidden] {
+  display: none !important;
+}
 fieldset {
   margin: 0;
   padding: 0;
@@ -186,10 +189,12 @@ html.lenis body {
   color: var(--plum);
   font-size: var(--step-small);
   text-decoration: none;
+  opacity: 0; /* además de fuera: Safari enseña lo que hay detrás de su barra */
   transform: translateY(-160%);
   transition: transform 200ms var(--ease-out);
 }
 .skip:focus-visible {
+  opacity: 1;
   transform: none;
 }
 .icon {
@@ -200,28 +205,38 @@ html.lenis body {
 
 /* Cambio de idioma: un fundido corto en las secciones (solo opacidad, para que
    las capas fijas y ancladas no pierdan su posición). */
-.intro,
-.services,
-.builder,
-.process__list,
-.work,
+main > *:not(.hero),
 .footer__top,
-.footer__base,
+.footer__map,
 .footer__legal,
-.nav__main,
+.nav__links,
 .menu__links {
   transition: opacity 240ms ease;
 }
-.is-switching-lang .intro,
-.is-switching-lang .services,
-.is-switching-lang .builder,
-.is-switching-lang .process__list,
-.is-switching-lang .work,
+.is-switching-lang main > *:not(.hero),
 .is-switching-lang .footer__top,
-.is-switching-lang .footer__base,
+.is-switching-lang .footer__map,
 .is-switching-lang .footer__legal,
-.is-switching-lang .nav__main,
+.is-switching-lang .nav__links,
 .is-switching-lang .menu__links {
   transition-duration: 170ms;
   opacity: 0.2;
+}
+/* Una página en español no enseña antes el inglés con el que está escrita */
+.is-waiting body {
+  opacity: 0;
+}
+
+/* De una página a otra: un fundido, con el menú quieto en su sitio */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
 }

@@ -5,7 +5,7 @@ const AFC = (window.AFC = window.AFC || {});
 const ScrollTrigger = window.ScrollTrigger;
 const { t, onLangChange } = AFC.i18n;
 const { INTRO_THUMBS, PROJECTS } = AFC.data;
-const { renderMock, esc } = AFC.mock;
+const { renderMock, esc, ideaHref } = AFC.mock;
 
 /* ------------------------------------------------------------------
    Intro statement: text with small live pictures between the words
@@ -118,7 +118,7 @@ function initProcess(state) {
 /* ------------------------------------------------------------------
    Work: all names in one paragraph, each with a small picture
    ------------------------------------------------------------------ */
-function initWork({ onPreset, lite = false }) {
+function initWork({ lite = false } = {}) {
   const para = document.querySelector('[data-work]');
   const note = document.querySelector('[data-work-note]');
   if (!para) return;
@@ -135,7 +135,7 @@ function initWork({ onPreset, lite = false }) {
       const inner = `<span class="sample__shot" aria-hidden="true">${shot}</span><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(kinds[i] || '')}</span>`;
       return p.url
         ? `<li><a class="sample" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a></li>`
-        : `<li><button type="button" class="sample" data-preset="${i}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</button></li>`;
+        : `<li><a class="sample" href="${esc(ideaHref(p.preset))}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</a></li>`;
     };
     para.classList.add('work__para--samples');
     para.innerHTML = `
@@ -160,9 +160,7 @@ function initWork({ onPreset, lite = false }) {
       if (p.url) {
         return `<a class="work__item" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`;
       }
-      return `<button type="button" class="work__item" data-preset="${i}" aria-label="${esc(
-        t('work.openConcept', { name: p.name }),
-      )}">${inner}</button>`;
+      return `<a class="work__item" href="${esc(ideaHref(p.preset))}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</a>`;
     });
     para.innerHTML = `<h2 class="work__head" id="work-title">${esc(head)}</h2> ${items.join(' ')}`;
     if (note) note.textContent = hasClient ? t('work.noteWork', { count: PROJECTS.length, years: '2026' }) : t('work.noteConcepts');
@@ -177,13 +175,6 @@ function initWork({ onPreset, lite = false }) {
   };
   render();
   onLangChange(render);
-
-  para.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-preset]');
-    if (!btn) return;
-    const p = PROJECTS[Number(btn.getAttribute('data-preset'))];
-    if (p?.preset) onPreset(p.preset);
-  });
 }
 
 AFC.sections = { initIntro, initProcess, initWork };

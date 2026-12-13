@@ -24,10 +24,21 @@ function t(key, vars) {
   let value = lookup(DICTS[current], key);
   if (value === undefined) value = lookup(DICTS.en, key);
   if (value === undefined) return key;
-  if (typeof value === 'string' && vars) {
-    value = value.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{${k}}`));
+  if (typeof value === 'string') {
+    if (value.includes('{$')) value = withPrices(value);
+    if (vars) value = value.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{${k}}`));
   }
   return value;
+}
+
+/** Prices inside a sentence: {$business} or {$webcare.year} take the number from precios.js. */
+const money = (n) => `$${n.toLocaleString('en-US')}`;
+const PRICED = Object.fromEntries(AFC.prices.FAMILIES.flatMap((f) => f.plans.map((p) => [p.id, p])));
+function withPrices(text) {
+  return text.replace(/\{\$(\w+)(?:\.(\w+))?\}/g, (whole, id, field) => {
+    const n = PRICED[id]?.[field || 'price'];
+    return n === undefined ? whole : money(n);
+  });
 }
 
 const getLang = () => current;
@@ -50,9 +61,10 @@ function applyStatic(root = document) {
         if (attr && key) el.setAttribute(attr, t(key));
       });
   });
-  document.title = t('meta.title');
+  const page = document.documentElement.getAttribute('data-page') || 'home';
+  document.title = t(`pages.${page}.meta.title`);
   const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.setAttribute('content', t('meta.description'));
+  if (desc) desc.setAttribute('content', t(`pages.${page}.meta.description`));
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang-btn') === current));
   });
@@ -95,5 +107,5 @@ function initI18n() {
   });
 }
 
-AFC.i18n = { t, getLang, onLangChange, applyStatic, setLang, initI18n };
+AFC.i18n = { t, money, getLang, onLangChange, applyStatic, setLang, initI18n };
 })();

@@ -22,7 +22,7 @@ const put = (el, w) => {
 
 function runLoader({ lang = 'en', reduce = false, lite = false, skip: direct = false, onReveal } = {}) {
   const root = document.querySelector('.loader');
-  // A link straight to a section (…/#apps) opens there, without the hello.
+  // Coming back to the start, or a link straight to a section, opens without the hello.
   if (!root || direct) {
     root?.remove();
     onReveal?.();
@@ -32,15 +32,14 @@ function runLoader({ lang = 'en', reduce = false, lite = false, skip: direct = f
   const slots = [...root.querySelectorAll('.loader__word')];
   const final = HELLO[lang] || HELLO.en;
   const other = lang === 'es' ? HELLO.en : HELLO.es;
-  // Phones get a shorter hello, and only the last word when coming back.
-  let seen = false;
+  // Once per visit: the script in the page's head reads this and skips the hello next time.
   try {
-    seen = lite && sessionStorage.getItem('afc-hello') === '1';
     sessionStorage.setItem('afc-hello', '1');
   } catch (e) {
     /* private mode */
   }
-  const words = seen ? [final] : [other, ...(lite ? GREETINGS.slice(0, (INTRO || {}).movil ?? 4) : GREETINGS), final];
+  // Phones get a shorter hello.
+  const words = [other, ...(lite ? GREETINGS.slice(0, (INTRO || {}).movil ?? 4) : GREETINGS), final];
   // Blurring words is expensive on phones; there they only rise and fade.
   const blur = (px) => (lite ? {} : { filter: `blur(${px}px)` });
 

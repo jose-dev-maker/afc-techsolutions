@@ -174,7 +174,7 @@
 }
 
 /* =========================================================
-   GLASS AND PICTURES used by the services (their layout is in services.css)
+   GLASS AND PICTURES used by the services (their layout is in paginas.css)
    ========================================================= */
 /* Glass: frosted panes over the velvet */
 .glass {
@@ -645,42 +645,57 @@
 .footer__line {
   display: block;
 }
-.footer__links {
+.footer__act {
   display: grid;
-  gap: 2px;
-  min-width: 190px;
-  padding-top: 0.6em;
-  font-size: 1.0625rem;
+  justify-items: start;
+  gap: 26px;
+  max-width: 400px;
+  padding-top: 0.7em;
 }
-.footer__links a {
+.footer__support {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem);
+  text-wrap: pretty;
+}
+/* Todos los apartados de la web, siempre a mano */
+.footer__map {
+  display: grid;
+  grid-template-columns: calc(35% - var(--margin)) repeat(2, minmax(0, 1fr));
+  gap: 40px var(--gap);
+  margin-top: clamp(72px, 12vh, 140px);
+}
+.footer__head {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+}
+.footer__map a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 42px;
-  text-decoration: none;
-}
-.footer__links a span {
+  min-height: 40px;
+  font-size: 1.0625rem;
+  line-height: 1.25;
   text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.45);
+  text-decoration-color: transparent;
   text-underline-offset: 0.28em;
   transition: text-decoration-color 200ms ease;
 }
+.footer__head a {
+  min-height: 44px;
+  margin-block: -8px;
+  font-size: inherit;
+}
 @media (hover: hover) and (pointer: fine) {
-  .footer__links a:hover span {
+  .footer__map a:hover {
     text-decoration-color: #fff;
   }
 }
-.footer__base {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 24px 40px;
-  margin-top: clamp(64px, 11vh, 130px);
+.footer--plain {
+  padding-top: clamp(56px, 9vh, 96px);
 }
-.footer__support {
-  max-width: 36ch;
-  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem);
+.footer--plain .footer__map {
+  margin-top: 0;
 }
 .footer__legal {
   display: flex;
@@ -688,7 +703,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 24px;
-  margin-top: clamp(80px, 13vh, 150px);
+  margin-top: clamp(56px, 9vh, 104px);
+  padding-bottom: var(--margin);
   font-size: var(--step-small);
 }
 .footer__legal a,
@@ -822,14 +838,25 @@
   .footer__title {
     font-size: 14vw;
   }
-  .footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 18px;
+  .footer__act {
+    max-width: none;
     padding-top: 0;
   }
-  .footer__base .btn {
-    width: 100%;
+  .footer__map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__col--wide {
+    grid-column: 1 / -1;
+  }
+  .footer__col--wide ul {
+    columns: 2;
+    column-gap: var(--gap);
+  }
+  .footer__col li {
+    break-inside: avoid;
+  }
+  .footer__map a {
+    min-height: 44px;
   }
 }
 

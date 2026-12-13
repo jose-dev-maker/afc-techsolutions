@@ -1,0 +1,20 @@
+{
+  "name": "AFC Tech Solutions",
+  "short_name": "AFC",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#09070F",
+  "theme_color": "#09070F",
+  "icons": [
+    {
+      "src": "brand/favicon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "brand/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

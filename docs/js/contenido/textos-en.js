@@ -4,19 +4,19 @@ const AFC = (window.AFC = window.AFC || {});
 
 AFC.dict = AFC.dict || {};
 AFC.dict.en = {
-  meta: {
-    title: 'AFC Tech Solutions · If you can imagine it, we can create it.',
-    description:
-      'AFC Tech Solutions makes websites, online stores, apps and business software, with clear prices from the start.',
-  },
   skip: 'Skip to content',
   nav: {
     label: 'Main',
     home: 'AFC Tech Solutions, home',
+    start: 'Home',
     services: 'Services',
+    showServices: 'Show the services',
+    prices: 'Prices',
     imagine: 'Imagine yours',
-    process: 'Process',
+    process: 'How we work',
     work: 'Work',
+    about: 'About us',
+    questions: 'Questions',
     contact: 'Contact',
     cta: "Let's talk",
     menu: 'Menu',
@@ -53,7 +53,6 @@ AFC.dict.en = {
   ],
   introAlt: ['A restaurant website concept', 'A shop website on a phone', 'A studio website concept'],
   services: {
-    title: 'What we make, and what it costs.',
     indexLabel: 'All our services',
     from: 'from {price}',
     once: 'one time',
@@ -283,7 +282,7 @@ AFC.dict.en = {
     month: '{price} a month',
     and: 'and',
     save: 'Together you save {price}.',
-    send: 'Send on WhatsApp',
+    send: 'Send my list',
     sendShort: 'Send',
     remove: 'Remove {name}',
     count: ['{n} service', '{n} services'],
@@ -357,7 +356,6 @@ AFC.dict.en = {
     },
   },
   process: {
-    label: 'How we work',
     steps: [
       { verb: 'Listen.', text: 'We start with a conversation: your business, your customers and what you picture.' },
       { verb: 'Design.', text: 'We sketch the structure, then the look, and refine it with you until it feels right.' },
@@ -368,27 +366,31 @@ AFC.dict.en = {
   work: {
     headConcepts: 'Concepts:',
     headWork: 'Selected work:',
-    noteConcepts: 'Concept designs made with the builder above. Client projects are coming to this page soon.',
+    noteConcepts: 'Our own examples, not clients. Open one and it waits for your name, your colour and your mood.',
     noteWork: '{count} projects, {years}.',
-    openConcept: 'Open {name} in the builder',
+    openConcept: 'Make {name} yours',
     // En el teléfono (mismo orden que PROJECTS en datos.js)
     headSamples: 'Sample sites. Tap one to make it yours.',
-    noteSamples: 'These are our own examples, not clients. Tap one and it opens in the builder above, ready for your name.',
+    noteSamples: 'These are our own examples, not clients. Tap one and it opens ready for your name.',
     kinds: ['Restaurant', 'Dentist', 'Stationery shop', 'Architecture studio', 'Personal brand', 'Restaurant', 'Coffee shop', 'Surf school', 'Clinic', 'Bakery'],
   },
   footer: {
     title: ['Imagined it?', "Let's create it."],
     support: "Tell us about your idea on WhatsApp or by email, and we'll answer you personally.",
-    cta: 'Message us on WhatsApp',
+    write: 'Write to us',
+    map: 'All pages',
+    studio: 'The studio',
+    contact: 'Contact',
+    form: 'Contact form',
     whatsapp: 'WhatsApp',
-    email: 'Email',
+    privacy: 'Privacy',
+    terms: 'Terms',
     rights: '© 2026 AFC Tech Solutions',
     lang: 'Español',
     top: 'Back to top',
   },
   wa: {
     contact: 'Hi AFC! I would like to talk about my project.',
-    project: 'Hi AFC! I have an idea and I would like to start a project.',
   },
 }
 ;

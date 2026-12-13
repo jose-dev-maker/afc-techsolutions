@@ -9,6 +9,13 @@ const AFC = (window.AFC = window.AFC || {});
  * Los campos marcados como PENDIENTE esperan los datos reales.
  */
 
+/**
+ * Dirección donde está publicada la web, con la barra final. La usan el mapa del
+ * sitio y la vista previa al compartir: si cambia, cámbiala aquí y ejecuta
+ * `node tools/build.mjs`.
+ */
+const SITE_URL = 'https://jose-dev-maker.github.io/afc-techsolutions/';
+
 const CONTACT = {
   // PENDIENTE: número de WhatsApp en formato internacional, solo dígitos.
   // Ejemplo España: '34600111222'  ·  México: '5215512345678'
@@ -17,18 +24,13 @@ const CONTACT = {
   // PENDIENTE: correo de contacto, p. ej. 'hola@afctechsolutions.com'
   email: '',
 
-  // PENDIENTE: URL de cada perfil. Deja url vacía para ocultar esa red
-  // (cuando showPendingSocials sea false).
+  // PENDIENTE: URL de cada perfil. Con la url vacía, esa red no se muestra.
   socials: [
     { id: 'instagram', label: 'Instagram', url: '' },
     { id: 'linkedin', label: 'LinkedIn', url: '' },
     { id: 'tiktok', label: 'TikTok', url: '' },
     { id: 'facebook', label: 'Facebook', url: '' },
   ],
-
-  // Mientras los datos estén PENDIENTES, las redes se muestran igualmente
-  // para poder revisar el diseño. Ponlo en false cuando estén las URL reales.
-  showPendingSocials: true,
 };
 
 /** Idioma por defecto cuando el visitante aún no ha elegido ('en' o 'es'). */
@@ -45,16 +47,16 @@ const DEFAULT_LANG = 'en';
  */
 const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5, movil: 4 };
 
-/** Crea un enlace de WhatsApp con un mensaje ya escrito. */
+/** Crea un enlace de WhatsApp con un mensaje ya escrito. Sin número, lleva a la página de contacto. */
 function whatsappHref(message = '') {
-  if (!CONTACT.whatsapp) return '#contact';
+  if (!CONTACT.whatsapp) return 'contact.html';
   const text = message ? `?text=${encodeURIComponent(message)}` : '';
   return `https://wa.me/${CONTACT.whatsapp}${text}`;
 }
 
 /** Crea un enlace de correo (mailto) con asunto y cuerpo. */
 function mailHref(subject = '', body = '') {
-  if (!CONTACT.email) return '#contact';
+  if (!CONTACT.email) return 'contact.html';
   const params = new URLSearchParams();
   if (subject) params.set('subject', subject);
   if (body) params.set('body', body);
@@ -62,5 +64,5 @@ function mailHref(subject = '', body = '') {
   return `mailto:${CONTACT.email}${q ? `?${q}` : ''}`;
 }
 
-AFC.config = { CONTACT, DEFAULT_LANG, INTRO, whatsappHref, mailHref };
+AFC.config = { SITE_URL, CONTACT, DEFAULT_LANG, INTRO, whatsappHref, mailHref };
 })();

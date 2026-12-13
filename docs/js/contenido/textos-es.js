@@ -4,19 +4,19 @@ const AFC = (window.AFC = window.AFC || {});
 
 AFC.dict = AFC.dict || {};
 AFC.dict.es = {
-  meta: {
-    title: 'AFC Tech Solutions · Si puedes imaginarlo, podemos crearlo.',
-    description:
-      'AFC Tech Solutions crea páginas web, tiendas online, apps y programas para negocios, con precios claros desde el principio.',
-  },
   skip: 'Saltar al contenido',
   nav: {
     label: 'Principal',
     home: 'AFC Tech Solutions, inicio',
+    start: 'Inicio',
     services: 'Servicios',
+    showServices: 'Mostrar los servicios',
+    prices: 'Precios',
     imagine: 'Imagina la tuya',
-    process: 'Proceso',
+    process: 'Cómo trabajamos',
     work: 'Proyectos',
+    about: 'Nosotros',
+    questions: 'Preguntas',
     contact: 'Contacto',
     cta: 'Hablemos',
     menu: 'Menú',
@@ -52,7 +52,6 @@ AFC.dict.es = {
   ],
   introAlt: ['Concepto de web para un restaurante', 'Web de una tienda en un teléfono', 'Concepto de web para un estudio'],
   services: {
-    title: 'Lo que hacemos y lo que cuesta.',
     indexLabel: 'Todos nuestros servicios',
     from: 'desde {price}',
     once: 'pago único',
@@ -153,7 +152,7 @@ AFC.dict.es = {
         },
       },
       software: {
-        title: 'Programas para tu negocio',
+        title: 'Programas a medida',
         text: 'Menos papeles y menos libretas: el día a día de tu negocio en un solo sitio.',
         plans: {
           tool: {
@@ -282,7 +281,7 @@ AFC.dict.es = {
     month: '{price} al mes',
     and: 'y',
     save: 'Juntos te ahorras {price}.',
-    send: 'Enviar por WhatsApp',
+    send: 'Enviar mi lista',
     sendShort: 'Enviar',
     remove: 'Quitar {name}',
     count: ['{n} servicio', '{n} servicios'],
@@ -356,7 +355,6 @@ AFC.dict.es = {
     },
   },
   process: {
-    label: 'Cómo trabajamos',
     steps: [
       { verb: 'Escuchar.', text: 'Empezamos con una conversación: tu negocio, tus clientes y lo que imaginas.' },
       { verb: 'Diseñar.', text: 'Bocetamos la estructura, luego el aspecto, y lo afinamos contigo hasta que encaje.' },
@@ -367,27 +365,31 @@ AFC.dict.es = {
   work: {
     headConcepts: 'Conceptos:',
     headWork: 'Proyectos:',
-    noteConcepts: 'Diseños conceptuales hechos con el creador de arriba. Muy pronto, proyectos de clientes en esta página.',
+    noteConcepts: 'Son ejemplos nuestros, no clientes. Abre uno y te espera para ponerle tu nombre, tu color y tu estilo.',
     noteWork: '{count} proyectos, {years}.',
-    openConcept: 'Abrir {name} en el creador',
+    openConcept: 'Haz tuya {name}',
     // En el teléfono (mismo orden que PROJECTS en datos.js)
     headSamples: 'Webs de muestra. Toca una y hazla tuya.',
-    noteSamples: 'Son ejemplos nuestros, no clientes. Al tocar uno se abre en el creador de arriba, listo para ponerle tu nombre.',
+    noteSamples: 'Son ejemplos nuestros, no clientes. Toca uno y se abre listo para ponerle tu nombre.',
     kinds: ['Restaurante', 'Dentista', 'Papelería', 'Estudio de arquitectura', 'Marca personal', 'Restaurante', 'Cafetería', 'Escuela de surf', 'Clínica', 'Panadería'],
   },
   footer: {
     title: ['¿Ya lo imaginas?', 'Vamos a crearlo.'],
     support: 'Cuéntanos tu idea por WhatsApp o por correo y te responderemos personalmente.',
-    cta: 'Escríbenos por WhatsApp',
+    write: 'Escríbenos',
+    map: 'Todas las páginas',
+    studio: 'El estudio',
+    contact: 'Contacto',
+    form: 'Formulario de contacto',
     whatsapp: 'WhatsApp',
-    email: 'Correo',
+    privacy: 'Privacidad',
+    terms: 'Condiciones',
     rights: '© 2026 AFC Tech Solutions',
     lang: 'English',
     top: 'Volver arriba',
   },
   wa: {
     contact: '¡Hola AFC! Me gustaría hablar sobre mi proyecto.',
-    project: '¡Hola AFC! Tengo una idea y me gustaría empezar un proyecto.',
   },
 }
 ;

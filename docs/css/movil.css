@@ -1,6 +1,6 @@
 /* =========================================================
    TELÉFONO
-   1. `.lite` (pantallas táctiles, lo pone index.html): el mismo diseño con
+   1. `.lite` (pantallas táctiles, lo pone la cabecera de cada página): el mismo diseño con
       menos trabajo para el aparato. Nada persigue al dedo con scripts.
    2. Hasta 760 px: la composición de cada sección para una mano.
    Esta hoja va la última: en un ordenador no cambia nada.
@@ -121,7 +121,7 @@
 .samples__title {
   max-width: 20ch;
   margin-bottom: 30px;
-  font-size: clamp(2rem, 8.9vw, 3.4rem);
+  font-size: clamp(1.55rem, 8.9vw, 3.4rem);
   line-height: 1.1;
   letter-spacing: -0.032em;
   font-weight: 500;
@@ -251,19 +251,7 @@
     text-wrap: balance;
   }
 
-  /* Servicios: primero todos los precios de un vistazo, luego cada grupo */
-  .services__head {
-    min-height: 0;
-    padding: var(--section-space) 0 34px;
-  }
-  .services__title {
-    font-size: min(10.4vw, 4.4rem);
-    line-height: 0.95;
-    max-width: none;
-  }
-  .services__body {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  /* El índice de precios: todos de un vistazo */
   .svc-index {
     position: static;
     padding: 10px 18px;
@@ -291,45 +279,12 @@
     opacity: 1;
     font-variant-numeric: lining-nums tabular-nums;
   }
-  .services__list {
-    gap: 92px;
-    margin-top: 92px;
-  }
-  .service {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-    scroll-margin-top: 34px;
-  }
-  .service__text {
-    max-width: none;
-  }
-  .service__title {
-    font-size: clamp(2.1rem, 9.6vw, 3rem);
-    letter-spacing: -0.034em;
-    margin-bottom: 0.32em;
-  }
-  .service__visual {
-    width: 100%;
-  }
-  .service__visual .glass__screen {
-    inset: 9px;
-    border-radius: 14px;
-  }
-  .service__visual--mock,
-  .service__visual--app,
-  .service__visual--found,
-  .service__visual--care {
-    width: 72%;
-  }
   .compare__tag {
     top: auto;
     bottom: 10px;
   }
   .compare .mock__pill {
     visibility: visible;
-  }
-  .service:nth-child(even) .service__visual {
-    justify-self: end;
   }
 
   /* Los planes se pasan de lado con el dedo; asoma el siguiente */
@@ -398,12 +353,8 @@
   .plans__dots .is-on {
     background: var(--ink);
   }
-  .bundle,
-  .services__terms {
-    margin-left: 0;
-  }
   .bundle {
-    margin-top: 100px;
+    margin-left: 0;
     gap: 22px;
   }
   .bundle__text {
@@ -436,7 +387,7 @@
     row-gap: 28px;
   }
   .builder__title {
-    font-size: clamp(3.2rem, 16.6vw, 5.6rem);
+    font-size: clamp(3rem, 16.2vw, 5.6rem);
   }
   .builder__lead {
     grid-row: 2;
@@ -502,6 +453,9 @@
     min-height: 4.4em;
     font-size: 1.1875rem;
     line-height: 1.45;
+    /* Al subir pasa por encima del dibujo de partículas: lleva su propio fondo */
+    background: rgb(9 7 15 / 0.86);
+    box-shadow: 0 0 18px 12px rgb(9 7 15 / 0.86);
   }
 
   /* Conceptos y cierre */
@@ -509,8 +463,13 @@
     font-size: clamp(2.2rem, 10.4vw, 3.4rem);
     line-height: 1.16;
   }
-  .footer__links li {
-    min-width: 44px;
+  /* El aviso legal en su línea y los cuatro enlaces juntos debajo. */
+  .footer__legal {
+    justify-content: flex-start;
+    gap: 4px 18px;
+  }
+  .footer__legal > span {
+    flex-basis: 100%;
   }
   :lang(es) .footer__title {
     font-size: 11.4vw;
@@ -577,7 +536,7 @@
   }
   /* En vertical (creador y tienda): la imagen arriba, el título debajo */
   .browser .mock__hero,
-  .service__visual--mock .mock__hero,
+  .visual--mock .mock__hero,
   .sample .mock .mock__hero,
   .browser .mock[data-mood='calm'] .mock__hero {
     display: flex;
@@ -587,7 +546,7 @@
   }
   .browser .mock__art,
   .sample .mock__art,
-  .service__visual--mock .mock__art {
+  .visual--mock .mock__art {
     flex: 1 1 0;
     min-height: 0;
     aspect-ratio: auto;
@@ -612,5 +571,11 @@
   }
   .plan__price strong {
     font-size: 2.6rem;
+  }
+  .samples__title {
+    font-size: 1.55rem;
+  }
+  .plan__name {
+    font-size: 1.0625rem;
   }
 }

@@ -4,8 +4,39 @@ const AFC = (window.AFC = window.AFC || {});
 
 /**
  * Contenido que no es texto traducido.
- * Los textos en cada idioma están en src/i18n/en.js y src/i18n/es.js.
+ * Los textos en cada idioma están en textos-*.js y paginas-*.js.
  */
+
+/** Archivo de cada página. Los servicios llevan el mismo id que en precios.js. */
+const PAGES = {
+  home: 'index.html',
+  services: 'services.html',
+  websites: 'websites.html',
+  stores: 'stores.html',
+  apps: 'apps.html',
+  software: 'software.html',
+  found: 'get-found.html',
+  design: 'design.html',
+  social: 'social-media.html',
+  care: 'care.html',
+  prices: 'prices.html',
+  work: 'work.html',
+  imagine: 'imagine.html',
+  process: 'how-we-work.html',
+  about: 'about.html',
+  questions: 'questions.html',
+  contact: 'contact.html',
+  privacy: 'privacy.html',
+  terms: 'terms.html',
+  notfound: '404.html',
+};
+
+/**
+ * Las personas del estudio, para la página "Nosotros".
+ * PENDIENTE: mientras esté vacío, ese apartado no aparece.
+ *   { name: 'Nombre', role: { en: 'What they do', es: 'Lo que hace' }, photo: 'img/nombre.webp' }
+ */
+const TEAM = [];
 
 /** Saludos de la intro. La última palabra es siempre la del idioma del visitante. */
 const GREETINGS = [
@@ -49,8 +80,8 @@ const INTRO_THUMBS = [
  * PENDIENTE: sustituir estos conceptos por los proyectos reales del estudio.
  *   type: 'client' para trabajos reales (el título cambia a "Proyectos" / "Selected work").
  *   url: la web publicada (se abre en una pestaña nueva).
- *   image: ruta relativa, p. ej. 'work/mi-proyecto.webp' (carpeta web/work, unos 600×400 px).
- * Los conceptos, en cambio, abren el creador en vivo con su configuración.
+ *   image: ruta relativa, p. ej. 'work/mi-proyecto.webp' (carpeta docs/work, unos 1200×750 px).
+ * Los conceptos, en cambio, abren la página "Imagina la tuya" con su configuración.
  *   phone: false  no sale en el teléfono, donde cada uno se ve en grande (su dibujo no cuenta bien el negocio).
  */
 const PROJECTS = [
@@ -83,5 +114,5 @@ const MOCK_COLORS = {
   gold: '#C9971C',
 };
 
-AFC.data = { GREETINGS, HELLO, SERVICE_VISUALS, INTRO_THUMBS, PROJECTS, BUILDER, MOCK_COLORS };
+AFC.data = { PAGES, TEAM, GREETINGS, HELLO, SERVICE_VISUALS, INTRO_THUMBS, PROJECTS, BUILDER, MOCK_COLORS };
 })();

@@ -3,27 +3,78 @@
 const AFC = (window.AFC = window.AFC || {});
 
 const gsap = window.gsap;
-const { t, onLangChange } = AFC.i18n;
+const { t, money, onLangChange } = AFC.i18n;
 const { FAMILIES, BUNDLES } = AFC.prices;
-const { SERVICE_VISUALS } = AFC.data;
+const { PAGES, SERVICE_VISUALS } = AFC.data;
 const { CONTACT, whatsappHref } = AFC.config;
 const { renderMock, esc } = AFC.mock;
 const { draw } = AFC.visuals;
 
+/*
+ * Plans, prices and the visitor's list, for whichever page asks for them:
+ *   [data-plans-of="id"]   the sheet with the plans of one service
+ *   [data-price-list]      every plan of every service, in rows
+ *   [data-services-index]  the index that follows those rows
+ *   [data-bundle]          the offer for someone opening a business
+ *   [data-visual="id"]     the glass pane with the drawing of a service
+ *   [data-from="id"]       "from $250"
+ */
+
 const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const money = (n) => `$${n.toLocaleString('en-US')}`;
+const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"></use></svg>`;
 
 /* Every plan by id, with the family it belongs to. */
 const PLANS = new Map();
 FAMILIES.forEach((f) => f.plans.forEach((p) => PLANS.set(p.id, { ...p, family: f })));
+const title = (id) => t(`services.families.${id}.title`);
 const planText = (id) => t(`services.families.${PLANS.get(id).family.id}.plans.${id}`);
 const unit = (p) => (p.per === 'month' ? t('services.month') : p.each ? t('services.each') : t('services.once'));
 
+/** "from $250", or "from $25 a month" when every plan of the service is monthly. */
+function fromText(id) {
+  const { plans } = FAMILIES.find((f) => f.id === id);
+  const from = t('services.from', { price: money(Math.min(...plans.map((p) => p.price))) });
+  return plans.every((p) => p.per === 'month') ? `${from} ${t('services.month')}` : from;
+}
+
 /* ------------------------------------------------------------------
-   The visitor's list: pick plans, see the total, send it on WhatsApp
+   The visitor's list: pick plans, see the total, send it on WhatsApp.
+   It is kept in the browser, so it goes along from page to page.
    ------------------------------------------------------------------ */
-const chosen = new Set();
+const KEY = 'afc-list';
+const chosen = new Set(readList());
 const listeners = new Set();
+
+function readList() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    return Array.isArray(saved) ? saved.filter((id) => PLANS.has(id)) : [];
+  } catch (e) {
+    return []; // private mode, or something else wrote there
+  }
+}
+
+function changed() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...chosen]));
+  } catch (e) {
+    /* private mode: the list lives on this page only */
+  }
+  listeners.forEach((fn) => fn());
+}
+
+function reload() {
+  chosen.clear();
+  readList().forEach((id) => chosen.add(id));
+  listeners.forEach((fn) => fn());
+}
+// Chosen in another tab, or before coming back with the back button.
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY) reload();
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) reload();
+});
 
 function bundleFor(ids) {
   // Each entry of a bundle is a plan id, or several ids where any of them counts.
@@ -51,19 +102,21 @@ function totalText() {
   return parts.join(` ${t('list.and')} `);
 }
 
-/** The WhatsApp message with the whole list, or '' when nothing is chosen. */
-function message() {
-  if (!chosen.size) return '';
-  const lines = [...chosen].map((id) => {
+/** The list written line by line, with its total; empty when nothing is chosen. */
+function lines() {
+  if (!chosen.size) return [];
+  const out = [...chosen].map((id) => {
     const p = PLANS.get(id);
     return `- ${planText(id).name}, ${money(p.price)} ${unit(p)}`;
   });
   const { save } = totals();
-  if (save) lines.push(t('list.save', { price: money(save) }));
-  return [t('list.intro'), ...lines, t('list.total', { total: totalText() }), t('list.end')].join('\n');
+  if (save) out.push(t('list.save', { price: money(save) }));
+  out.push(t('list.total', { total: totalText() }));
+  return out;
 }
 
-const changed = () => listeners.forEach((fn) => fn());
+/** The WhatsApp message with the whole list, or '' when nothing is chosen. */
+const message = () => (chosen.size ? [t('list.intro'), ...lines(), t('list.end')].join('\n') : '');
 
 function add(id) {
   const { family } = PLANS.get(id);
@@ -83,8 +136,80 @@ function toggle(id) {
   changed();
 }
 
+/** The chosen plans with their price and a button to take each one out. */
+const itemsMarkup = () => `
+  <ul>${[...chosen]
+    .map((id) => {
+      const p = PLANS.get(id);
+      const { name } = planText(id);
+      return `<li><span>${esc(name)}</span><span class="mylist__price">${money(p.price)} <small>${esc(unit(p))}</small></span><button type="button" data-drop-plan="${id}" aria-label="${esc(
+        t('list.remove', { name }),
+      )}">${icon('i-close')}</button></li>`;
+    })
+    .join('')}</ul>
+  ${totals().save ? `<p class="mylist__save">${esc(t('list.save', { price: money(totals().save) }))}</p>` : ''}`;
+
 /* ------------------------------------------------------------------
    Markup
+   ------------------------------------------------------------------ */
+const pickMarkup = (id, name) => `
+  <button type="button" class="pick" data-plan="${id}" aria-pressed="${chosen.has(id)}">
+    ${icon('i-plus')}<span></span><span class="sr-only">: ${esc(name)}</span>
+  </button>`;
+
+const priceMarkup = (p) => `
+  <p class="plan__price"><strong>${money(p.price)}</strong> <span>${esc(unit(p))}</span></p>
+  ${p.year ? `<p class="plan__year">${esc(t('services.orYear', { price: money(p.year) }))}</p>` : ''}`;
+
+const includesMarkup = (txt) => `
+  <ul class="plan__list" aria-label="${esc(t('services.includes'))}">
+    ${txt.list.map((line) => `<li>${icon('i-check')}<span>${esc(line)}</span></li>`).join('')}
+  </ul>`;
+
+/** One plan inside the sheet of its service page. */
+function planMarkup(p) {
+  const txt = planText(p.id);
+  return `
+    <li class="plan${p.main ? ' plan--main' : ''}">
+      <h3 class="plan__name">${esc(txt.name)}</h3>
+      <p class="plan__who">${esc(txt.who)}</p>
+      ${priceMarkup(p)}
+      ${includesMarkup(txt)}
+      <p class="plan__time">${esc(txt.time)}</p>
+      ${pickMarkup(p.id, txt.name)}
+    </li>`;
+}
+
+/** One plan as a row of the prices page. */
+function rowMarkup(p) {
+  const txt = planText(p.id);
+  return `
+    <li class="prow" data-row="${p.id}">
+      <div class="prow__what">
+        <h3 class="plan__name">${esc(txt.name)}</h3>
+        <p class="plan__who">${esc(txt.who)}</p>
+      </div>
+      <div class="prow__price">${priceMarkup(p)}</div>
+      ${pickMarkup(p.id, txt.name)}
+      <details class="prow__more">
+        <summary><span>${esc(t('pages.prices.details'))}<span class="sr-only">: ${esc(txt.name)}</span></span>${icon('i-caret')}</summary>
+        ${includesMarkup(txt)}
+        <p class="plan__time">${esc(txt.time)}</p>
+      </details>
+    </li>`;
+}
+
+const familyMarkup = (f) => `
+  <section class="pfam" id="${f.id}" aria-labelledby="t-${f.id}">
+    <div class="pfam__head">
+      <h2 class="pfam__title" id="t-${f.id}">${esc(title(f.id))}</h2>
+      <a class="link" href="${PAGES[f.id]}">${esc(t('pages.services.open'))}<span class="sr-only">: ${esc(title(f.id))}</span></a>
+    </div>
+    <ul class="prows">${f.plans.map(rowMarkup).join('')}</ul>
+  </section>`;
+
+/* ------------------------------------------------------------------
+   The glass pane with the drawing of a service
    ------------------------------------------------------------------ */
 function visualMarkup(v) {
   if (v.kind === 'redesign') {
@@ -106,41 +231,6 @@ function visualMarkup(v) {
   }
   if (v.kind === 'mock') return '<div class="mock-host" data-service-mock></div>';
   return draw(v.kind);
-}
-
-function planMarkup(p) {
-  const txt = planText(p.id);
-  return `
-    <li class="plan${p.main ? ' plan--main' : ''}">
-      <h4 class="plan__name">${esc(txt.name)}</h4>
-      <p class="plan__who">${esc(txt.who)}</p>
-      <p class="plan__price"><strong>${money(p.price)}</strong> <span>${esc(unit(p))}</span></p>
-      ${p.year ? `<p class="plan__year">${esc(t('services.orYear', { price: money(p.year) }))}</p>` : ''}
-      <ul class="plan__list" aria-label="${esc(t('services.includes'))}">
-        ${txt.list.map((line) => `<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>${esc(line)}</span></li>`).join('')}
-      </ul>
-      <p class="plan__time">${esc(txt.time)}</p>
-      <button type="button" class="pick" data-plan="${p.id}" aria-pressed="${chosen.has(p.id)}">
-        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span></span><span class="sr-only">: ${esc(txt.name)}</span>
-      </button>
-    </li>`;
-}
-
-function familyMarkup(f) {
-  const v = SERVICE_VISUALS[f.id];
-  const txt = t(`services.families.${f.id}`);
-  return `
-    <li class="service" id="${f.id}" data-family="${f.id}">
-      <div class="service__text">
-        <h3 class="service__title" data-reveal>${esc(txt.title)}</h3>
-        <p class="service__body" data-reveal style="--d:90ms">${esc(txt.text)}</p>
-      </div>
-      <figure class="service__visual service__visual--${v.kind}" style="--w:${v.w}px;--ratio:${v.ratio};--d:160ms" data-reveal aria-hidden="true">
-        <div class="glass tilt" data-tilt><div class="glass__screen">${visualMarkup(v)}</div></div>
-      </figure>
-      <ul class="plans" data-plans data-count="${f.plans.length}" data-reveal style="--d:120ms">${f.plans.map(planMarkup).join('')}</ul>
-      <p class="plans__dots" data-dots aria-hidden="true">${f.plans.map((_, i) => `<i${i ? '' : ' class="is-on"'}></i>`).join('')}</p>
-    </li>`;
 }
 
 /* The old website blurs and rebuilds itself into the new one while it is on screen. */
@@ -172,27 +262,83 @@ function initCompare(cmp, still) {
     if (entry.isIntersecting) timer = window.setTimeout(loop, 1200);
   }).observe(cmp);
   if (!finePointer()) return;
-  const pane = cmp.closest('.glass');
-  pane.addEventListener('pointerenter', () => {
+  cmp.addEventListener('pointerenter', () => {
     hovering = true;
     window.clearTimeout(timer);
     show(true);
   });
-  pane.addEventListener('pointerleave', () => {
+  cmp.addEventListener('pointerleave', () => {
     hovering = false;
     timer = window.setTimeout(loop, 1600);
   });
 }
 
+/** Draws service `id` inside `host`. Call it again to change the drawing or the language. */
+function paintVisual(host, id, { reduce = false } = {}) {
+  const v = SERVICE_VISUALS[id];
+  [...host.classList].filter((c) => c.startsWith('visual--')).forEach((c) => host.classList.remove(c));
+  host.classList.add('visual', `visual--${v.kind}`);
+  host.style.setProperty('--ratio', v.ratio);
+  host.style.setProperty('--w', `${v.w}px`);
+  if (!host.querySelector('.glass')) host.innerHTML = '<div class="glass tilt"><div class="glass__screen"></div></div>';
+  host.querySelector('.glass__screen').innerHTML = visualMarkup(v);
+  host.querySelectorAll('[data-service-mock]').forEach((el) => renderMock(el, v.mock));
+  host.querySelectorAll('[data-compare]').forEach((cmp) => initCompare(cmp, reduce));
+}
+
+/**
+ * On a computer the glass panes drift against the scroll and lean toward the
+ * pointer. Phones scroll on their own thread, where a tied drift would shake.
+ */
+function lean(host, { lite, reduce, drift = 30, area = host } = {}) {
+  if (lite || reduce) return;
+  const pane = host.querySelector('.glass');
+  if (drift) {
+    gsap.fromTo(pane, { y: drift }, { y: -drift, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+  if (!finePointer()) return;
+  const rx = gsap.quickTo(pane, 'rotationX', { duration: 0.7, ease: 'power3' });
+  const ry = gsap.quickTo(pane, 'rotationY', { duration: 0.7, ease: 'power3' });
+  gsap.set(pane, { transformPerspective: 900 });
+  area.addEventListener('pointermove', (e) => {
+    const r = area.getBoundingClientRect();
+    ry(((e.clientX - r.left) / r.width - 0.5) * 14);
+    rx(-((e.clientY - r.top) / r.height - 0.5) * 12);
+  });
+  area.addEventListener('pointerleave', () => {
+    rx(0);
+    ry(0);
+  });
+}
+
 /* ------------------------------------------------------------------
-   Section
+   Plans and prices on the page
    ------------------------------------------------------------------ */
+/** Which plan of the swipe row is in view (the dots only show on phones). */
+function followDots(row, dots) {
+  let queued = false;
+  row.addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const step = row.firstElementChild.offsetWidth + 10;
+        const at = Math.min(dots.length - 1, Math.round(row.scrollLeft / step));
+        dots.forEach((d, i) => d.classList.toggle('is-on', i === at));
+      });
+    },
+    { passive: true },
+  );
+}
+
 function initServices({ lite = false, reduce = false } = {}) {
-  const list = document.querySelector('[data-services]');
+  const sheet = document.querySelector('[data-plans-of]');
+  const rows = document.querySelector('[data-price-list]');
   const index = document.querySelector('[data-services-index]');
   const bundleBox = document.querySelector('[data-bundle]');
-  if (!list) return;
-  let drift = [];
+  const visuals = [...document.querySelectorAll('[data-visual]')];
   let watch = null;
 
   const paintPicks = () => {
@@ -211,120 +357,74 @@ function initServices({ lite = false, reduce = false } = {}) {
     }
   };
 
-  const render = () => {
-    drift.forEach((tw) => {
-      tw.scrollTrigger?.kill();
-      tw.kill();
+  const renderSheet = () => {
+    const { plans } = FAMILIES.find((f) => f.id === sheet.getAttribute('data-plans-of'));
+    sheet.innerHTML = `
+      <ul class="plans" data-count="${plans.length}" data-reveal>${plans.map(planMarkup).join('')}</ul>
+      <p class="plans__dots" aria-hidden="true">${plans.map((_, i) => `<i${i ? '' : ' class="is-on"'}></i>`).join('')}</p>`;
+    followDots(sheet.querySelector('.plans'), sheet.querySelectorAll('.plans__dots i'));
+  };
+
+  const renderRows = () => {
+    // What was unfolded stays unfolded when the language changes.
+    const open = [...rows.querySelectorAll('.prow:has(details[open])')].map((row) => row.getAttribute('data-row'));
+    rows.innerHTML = FAMILIES.map(familyMarkup).join('');
+    open.forEach((id) => {
+      rows.querySelector(`[data-row="${id}"] details`).open = true;
     });
-    drift = [];
-    list.innerHTML = FAMILIES.map(familyMarkup).join('');
-    list.querySelectorAll('[data-service-mock]').forEach((host) => {
-      renderMock(host, SERVICE_VISUALS[host.closest('[data-family]').getAttribute('data-family')].mock);
-    });
+  };
 
-    if (index) {
-      index.innerHTML = FAMILIES.map((f) => {
-        const least = Math.min(...f.plans.map((p) => p.price));
-        const monthly = f.plans.every((p) => p.per === 'month');
-        const from = t('services.from', { price: money(least) }) + (monthly ? ` ${t('services.month')}` : '');
-        return `<li><a href="#${f.id}" data-scroll-to="#${f.id}"><span>${esc(t(`services.families.${f.id}.title`))}</span> <span class="svc-index__from">${esc(from)}</span></a></li>`;
-      }).join('');
-    }
-
-    if (bundleBox) {
-      const b = BUNDLES[0];
-      const price = b.plans.reduce((sum, want) => sum + PLANS.get([].concat(want)[0]).price, 0) - b.save;
-      bundleBox.innerHTML = `
-        <p class="bundle__text" data-reveal>${esc(t('services.bundle', { price: money(price) }))}</p>
-        <button type="button" class="pick pick--bundle" data-bundle-add aria-pressed="false" data-reveal style="--d:90ms">
-          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span></span>
-        </button>`;
-    }
-    paintPicks();
-
-    // On a computer the glass panes drift against the scroll and lean toward the
-    // pointer. Phones scroll on their own thread, where a tied drift would shake.
-    if (!lite && !reduce) {
-      list.querySelectorAll('[data-tilt]').forEach((pane, i) => {
-        drift.push(
-          gsap.fromTo(
-            pane,
-            { y: 30 + (i % 3) * 8 },
-            {
-              y: -30 - (i % 3) * 8,
-              ease: 'none',
-              scrollTrigger: { trigger: pane.closest('.service__visual'), start: 'top bottom', end: 'bottom top', scrub: true },
-            },
-          ),
-        );
-        if (!finePointer()) return;
-        const rx = gsap.quickTo(pane, 'rotationX', { duration: 0.7, ease: 'power3' });
-        const ry = gsap.quickTo(pane, 'rotationY', { duration: 0.7, ease: 'power3' });
-        gsap.set(pane, { transformPerspective: 900 });
-        pane.addEventListener('pointermove', (e) => {
-          const r = pane.getBoundingClientRect();
-          ry(((e.clientX - r.left) / r.width - 0.5) * 14);
-          rx(-((e.clientY - r.top) / r.height - 0.5) * 12);
-        });
-        pane.addEventListener('pointerleave', () => {
-          rx(0);
-          ry(0);
-        });
-      });
-    }
-
-    list.querySelectorAll('[data-compare]').forEach((cmp) => initCompare(cmp, reduce));
-
-    // Which plan of the swipe row is in view (the dots only show on phones).
-    list.querySelectorAll('[data-plans]').forEach((row) => {
-      const dots = row.parentElement.querySelectorAll('[data-dots] i');
-      let queued = false;
-      row.addEventListener(
-        'scroll',
-        () => {
-          if (queued) return;
-          queued = true;
-          requestAnimationFrame(() => {
-            queued = false;
-            const step = row.firstElementChild.offsetWidth + 10;
-            const at = Math.min(dots.length - 1, Math.round(row.scrollLeft / step));
-            dots.forEach((d, i) => d.classList.toggle('is-on', i === at));
-          });
-        },
-        { passive: true },
-      );
-    });
-
-    // The index follows the family being read.
+  const renderIndex = () => {
+    index.innerHTML = FAMILIES.map(
+      (f) => `<li><a href="#${f.id}" data-scroll-to="#${f.id}"><span>${esc(title(f.id))}</span> <span class="svc-index__from">${esc(fromText(f.id))}</span></a></li>`,
+    ).join('');
+    // The index follows the service being read.
     watch?.disconnect();
-    if (index) {
-      watch = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const link = index.querySelector(`a[href="#${entry.target.id}"]`);
-            if (!link) return;
-            if (entry.isIntersecting) link.setAttribute('aria-current', 'true');
-            else link.removeAttribute('aria-current');
-          });
-        },
-        { rootMargin: '-38% 0px -60% 0px' },
-      );
-      list.querySelectorAll('.service').forEach((row) => watch.observe(row));
-    }
+    watch = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const link = index.querySelector(`a[href="#${entry.target.id}"]`);
+          if (entry.isIntersecting) link?.setAttribute('aria-current', 'true');
+          else link?.removeAttribute('aria-current');
+        });
+      },
+      { rootMargin: '-38% 0px -60% 0px' },
+    );
+    document.querySelectorAll('.pfam').forEach((fam) => watch.observe(fam));
+  };
+
+  const renderBundle = () => {
+    const b = BUNDLES[0];
+    const price = b.plans.reduce((sum, want) => sum + PLANS.get([].concat(want)[0]).price, 0) - b.save;
+    bundleBox.innerHTML = `
+      <p class="bundle__text" data-reveal>${esc(t('services.bundle', { price: money(price) }))}</p>
+      <button type="button" class="pick pick--bundle" data-bundle-add aria-pressed="false" data-reveal style="--d:90ms">${icon('i-plus')}<span></span></button>`;
+  };
+
+  const render = () => {
+    document.querySelectorAll('[data-from]').forEach((el) => {
+      el.textContent = fromText(el.getAttribute('data-from'));
+    });
+    visuals.forEach((host) => paintVisual(host, host.getAttribute('data-visual'), { reduce }));
+    if (sheet) renderSheet();
+    if (rows) renderRows();
+    if (index) renderIndex();
+    if (bundleBox) renderBundle();
+    paintPicks();
   };
 
   render();
+  visuals.forEach((host) => lean(host, { lite, reduce }));
   onLangChange(() => {
     render();
     // The words change in place: nothing already read should enter again.
-    document.querySelectorAll('.services [data-reveal]').forEach((el) => el.classList.add('is-in'));
+    document.querySelectorAll('[data-plans-of] [data-reveal], [data-bundle] [data-reveal]').forEach((el) => el.classList.add('is-in'));
   });
 
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-plan]');
     if (btn) toggle(btn.getAttribute('data-plan'));
-    const offer = e.target.closest('[data-bundle-add]');
-    if (offer) {
+    if (e.target.closest('[data-bundle-add]')) {
       const ids = BUNDLES[0].plans.map((want) => [].concat(want)[0]);
       if (ids.every((id) => chosen.has(id))) ids.forEach((id) => chosen.delete(id));
       else ids.forEach(add);
@@ -336,11 +436,12 @@ function initServices({ lite = false, reduce = false } = {}) {
 }
 
 /* ------------------------------------------------------------------
-   The bar at the bottom with the list. It exists only while something is chosen.
+   The bar at the bottom with the list. It exists only while something is
+   chosen; the contact page has the list inside its form instead.
    ------------------------------------------------------------------ */
 function initList() {
   const bar = document.querySelector('[data-mylist]');
-  if (!bar) return;
+  if (!bar || document.querySelector('[data-contact-list]')) return;
   const items = bar.querySelector('[data-mylist-items]');
   const btn = bar.querySelector('[data-mylist-toggle]');
   const count = bar.querySelector('[data-mylist-count]');
@@ -361,24 +462,12 @@ function initList() {
       count.textContent = t('list.count')[n === 1 ? 0 : 1].replace('{n}', n);
       total.textContent = totalText();
     }
-    const { save } = totals();
-    items.innerHTML = `
-      <ul>${[...chosen]
-        .map((id) => {
-          const p = PLANS.get(id);
-          const { name } = planText(id);
-          return `<li><span>${esc(name)}</span><span class="mylist__price">${money(p.price)} <small>${esc(unit(p))}</small></span><button type="button" data-drop="${id}" aria-label="${esc(
-            t('list.remove', { name }),
-          )}"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></li>`;
-        })
-        .join('')}</ul>
-      ${save ? `<p class="mylist__save">${esc(t('list.save', { price: money(save) }))}</p>` : ''}`;
+    items.innerHTML = itemsMarkup();
+    // Without a number yet, the contact page receives the list.
     send.href = whatsappHref(message());
     if (CONTACT.whatsapp) {
       send.target = '_blank';
       send.rel = 'noopener';
-    } else {
-      send.setAttribute('data-scroll-to', '#contact');
     }
   };
 
@@ -387,10 +476,10 @@ function initList() {
     paint();
   });
   items.addEventListener('click', (e) => {
-    const x = e.target.closest('[data-drop]');
+    const x = e.target.closest('[data-drop-plan]');
     if (!x) return;
-    toggle(x.getAttribute('data-drop'));
-    (chosen.size ? items.querySelector('[data-drop]') : document.querySelector('[data-services-index] a'))?.focus({ preventScroll: true });
+    toggle(x.getAttribute('data-drop-plan'));
+    (chosen.size ? items.querySelector('[data-drop-plan]') : document.querySelector('#main'))?.focus({ preventScroll: true });
   });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && open) {
@@ -404,5 +493,18 @@ function initList() {
   paint();
 }
 
-AFC.services = { initServices, message, onListChange: (fn) => listeners.add(fn) };
+AFC.services = {
+  initServices,
+  message,
+  lines,
+  itemsMarkup,
+  totalText,
+  toggle,
+  title,
+  fromText,
+  paintVisual,
+  lean,
+  size: () => chosen.size,
+  onListChange: (fn) => listeners.add(fn),
+};
 })();

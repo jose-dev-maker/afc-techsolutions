@@ -2,7 +2,7 @@
 'use strict';
 const AFC = (window.AFC = window.AFC || {});
 
-const { MOCK_COLORS } = AFC.data;
+const { MOCK_COLORS, PAGES } = AFC.data;
 const { t } = AFC.i18n;
 
 /*
@@ -129,5 +129,10 @@ function slugify(name) {
   );
 }
 
-AFC.mock = { esc, mockMarkup, renderMock, slugify };
+/** Link that opens the "Imagine yours" page with this idea already set. */
+function ideaHref({ business, mood, color, name }) {
+  return `${PAGES.imagine}?${new URLSearchParams({ b: business, m: mood, c: color, n: name })}`;
+}
+
+AFC.mock = { esc, mockMarkup, renderMock, slugify, ideaHref };
 })();

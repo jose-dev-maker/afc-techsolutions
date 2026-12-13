@@ -1,32 +1,9 @@
 /* =========================================================
-   SERVICIOS Y PRECIOS
+   PLANES, PRECIOS Y LISTA DEL VISITANTE
    Los precios están en js/contenido/precios.js y los textos en
    js/contenido/textos-en.js y textos-es.js (bloque `services`).
+   Dónde va cada cosa en la página está en paginas.css.
    ========================================================= */
-.services {
-  position: relative;
-  padding: 0 var(--margin) var(--section-space);
-}
-.services__head {
-  display: flex;
-  align-items: center;
-  min-height: 44svh;
-  padding: clamp(48px, 8vh, 96px) 0 clamp(64px, 10vh, 120px) calc(35% - var(--margin));
-}
-.services__title {
-  font-size: var(--step-head);
-  line-height: 0.98;
-  letter-spacing: -0.038em;
-  font-weight: 500;
-  max-width: 15ch;
-  text-wrap: balance;
-}
-.services__body {
-  display: grid;
-  grid-template-columns: calc(35% - var(--margin)) minmax(0, 1fr);
-  align-items: start;
-}
-
 /* El índice acompaña a la lista y marca el grupo que se está leyendo */
 .svc-index {
   position: sticky;
@@ -67,42 +44,8 @@
   }
 }
 
-.services__list {
-  display: grid;
-  gap: clamp(104px, 16vh, 168px);
-}
-.service {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(32px, 5vh, 52px) var(--gap);
-  align-items: end;
-  scroll-margin-top: calc(var(--nav-h) + 20px);
-}
-.service__text {
-  max-width: 34ch;
-}
-.service__title {
-  font-size: clamp(1.75rem, 1.05rem + 2.1vw, 3rem);
-  line-height: 1.04;
-  letter-spacing: -0.028em;
-  font-weight: 500;
-  margin-bottom: 0.5em;
-  text-wrap: balance;
-}
-.service__body {
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-.service__visual {
-  width: min(var(--w), 32vw);
-}
-.service__visual .glass {
-  aspect-ratio: var(--ratio);
-}
-
 /* Los planes de un grupo comparten una sola hoja índigo; el recomendado va más claro */
 .plans {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 8px;
@@ -266,7 +209,7 @@
   display: grid;
   justify-items: start;
   gap: 26px;
-  margin: clamp(96px, 15vh, 160px) 0 0 calc(35% - var(--margin));
+  margin-left: calc(35% - var(--margin));
   max-width: 900px;
 }
 .bundle__text {
@@ -282,14 +225,6 @@
   margin: 0;
   padding: 0 24px 0 18px;
   font-size: 1.0625rem;
-}
-.services__terms {
-  margin: clamp(48px, 8vh, 80px) 0 0 calc(35% - var(--margin));
-  max-width: 58ch;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--muted);
-  text-wrap: pretty;
 }
 
 /* =========================================================
@@ -860,13 +795,6 @@
 
 /* Ventanas medianas y tabletas: el índice arriba, en dos columnas, y los planes a todo el ancho */
 @media (max-width: 1020px) {
-  .services__head {
-    min-height: 34svh;
-    padding-left: 0;
-  }
-  .services__body {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .svc-index {
     position: static;
     padding: 0;
@@ -887,15 +815,8 @@
     color: #cbc3d8;
     opacity: 1;
   }
-  .services__list {
-    margin-top: 96px;
-  }
-  .bundle,
-  .services__terms {
+  .bundle {
     margin-left: 0;
-  }
-  .service__visual {
-    width: min(var(--w), 44vw);
   }
   :lang(es) .footer__title {
     font-size: 7.4vw;
