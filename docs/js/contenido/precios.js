@@ -30,8 +30,8 @@ const FAMILIES = [
     plans: [
       { id: 'onepage', price: 450 },
       { id: 'business', price: 850, main: true },
-      { id: 'complete', price: 1400, includes: ['email'] },
-      { id: 'redesign', price: 750 },
+      { id: 'complete', price: 1200, includes: ['email'] },
+      { id: 'redesign', price: 650 },
     ],
   },
   {
