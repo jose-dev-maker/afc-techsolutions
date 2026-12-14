@@ -133,7 +133,7 @@ AFC.dict.es = {
           },
           checkout: {
             name: 'Pago con tarjeta',
-            who: 'Una tienda que cobra en la propia web.',
+            who: 'Una tienda que cobra por internet.',
             list: ['Todo lo del Catálogo', 'Tus clientes pagan con tarjeta en la página de PayPal', 'PayPal se queda su comisión en cada pago'],
             time: 'Listo en unas 3 semanas',
           },

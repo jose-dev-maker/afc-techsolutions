@@ -134,7 +134,7 @@ AFC.dict.en = {
           },
           checkout: {
             name: 'Card payments',
-            who: 'A store that gets paid on the website.',
+            who: 'A store that takes payments online.',
             list: ['Everything in the Catalogue', 'Customers pay by card on PayPal’s own page', 'PayPal takes its own fee from each payment'],
             time: 'Ready in about 3 weeks',
           },
