@@ -1636,7 +1636,14 @@ a.browser .browser__view {
   .related__list .tile__title {
     font-size: 1.0625rem;
   }
-  .footer__col .icon {
-    display: none;
+}
+/* El correo y el teléfono no caben en media pantalla: cada apartado del pie ocupa la fila entera */
+@media (max-width: 560px) {
+  .footer__map > .footer__col {
+    grid-column: 1 / -1;
+  }
+  .footer__col:nth-child(2) ul {
+    columns: 2;
+    column-gap: var(--gap);
   }
 }

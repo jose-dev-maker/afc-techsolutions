@@ -65,7 +65,7 @@ email: 'hola@tudominio.com',
 socials: [{ id: 'instagram', label: 'Instagram', url: 'https://instagram.com/...' }, …],
 ```
 
-Todos los botones de WhatsApp abren ese chat con el mensaje ya escrito; el del creador incluye la idea que montó el visitante. El correo y cada red están pendientes: aparecen en el pie y en Contacto al rellenarlos.
+Todos los botones de WhatsApp abren ese chat con el mensaje ya escrito; el del creador incluye la idea que montó el visitante. El correo, info@afctechstudio.com, también está en `config.js`. Las redes están pendientes: aparecen en el pie y en Contacto al rellenarlas.
 
 En ese mismo archivo, `DEFAULT_LANG` decide el idioma con el que se abre la web la primera vez (`'en'` o `'es'`).
 

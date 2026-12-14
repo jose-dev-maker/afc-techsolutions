@@ -20,8 +20,8 @@ const CONTACT = {
   // Número de WhatsApp del negocio, con el prefijo del país y escrito como debe leerse.
   whatsapp: '+1 649 443 8896',
 
-  // PENDIENTE: correo de contacto, p. ej. 'hola@afctechsolutions.com'
-  email: '',
+  // Correo del negocio. Sale en el pie, en Contacto y en el creador de ideas.
+  email: 'info@afctechstudio.com',
 
   // PENDIENTE: URL de cada perfil. Con la url vacía, esa red no se muestra.
   socials: [
