@@ -117,7 +117,7 @@ AFC.dict.es = {
           catalogue: {
             name: 'Catálogo',
             who: 'Para vender por WhatsApp.',
-            list: ['Todo lo de la Web de negocio', 'Hasta 40 productos con foto y precio', 'Un carrito que manda el pedido a tu WhatsApp'],
+            list: ['Todo lo de la Web de negocio', 'Hasta 40 productos con foto y precio', 'Un carrito que manda el pedido a tu WhatsApp', 'Alojamiento preparado para vender, incluido'],
             time: 'Listo en unas 2 semanas',
           },
           bookings: {
@@ -127,13 +127,14 @@ AFC.dict.es = {
               'Todo lo de la Web de negocio',
               'Fechas, personas y extras, con el precio calculado al momento',
               'La solicitud llega a tu WhatsApp, lista para confirmar',
+              'Alojamiento preparado para vender, incluido',
             ],
             time: 'Listo en unas 2 semanas',
           },
           checkout: {
             name: 'Pago con tarjeta',
             who: 'Una tienda que cobra en la propia web.',
-            list: ['Todo lo del Catálogo', 'Tus clientes pagan con tarjeta a través de PayPal', 'PayPal se queda su comisión en cada pago'],
+            list: ['Todo lo del Catálogo', 'Tus clientes pagan con tarjeta en la página de PayPal', 'PayPal se queda su comisión en cada pago'],
             time: 'Listo en unas 3 semanas',
           },
         },

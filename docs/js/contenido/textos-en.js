@@ -118,7 +118,7 @@ AFC.dict.en = {
           catalogue: {
             name: 'Catalogue',
             who: 'To sell through WhatsApp.',
-            list: ['Everything in the Business website', 'Up to 40 products with photo and price', 'A cart that sends the order to your WhatsApp'],
+            list: ['Everything in the Business website', 'Up to 40 products with photo and price', 'A cart that sends the order to your WhatsApp', 'Hosting made for selling online, included'],
             time: 'Ready in about 2 weeks',
           },
           bookings: {
@@ -128,13 +128,14 @@ AFC.dict.en = {
               'Everything in the Business website',
               'Dates, people and extras, with the price worked out live',
               'The request reaches your WhatsApp, ready to confirm',
+              'Hosting made for selling online, included',
             ],
             time: 'Ready in about 2 weeks',
           },
           checkout: {
             name: 'Card payments',
             who: 'A store that gets paid on the website.',
-            list: ['Everything in the Catalogue', 'Customers pay by card through PayPal', 'PayPal takes its own fee from each payment'],
+            list: ['Everything in the Catalogue', 'Customers pay by card on PayPal’s own page', 'PayPal takes its own fee from each payment'],
             time: 'Ready in about 3 weeks',
           },
         },
