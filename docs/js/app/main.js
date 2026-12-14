@@ -82,7 +82,7 @@ html.classList.remove('is-waiting');
 const canvas = document.querySelector('.stage');
 if (home && lite && !reduce) document.querySelector('.hero').prepend(canvas);
 const hero = home ? AFC.hero.initHero({ state, reduce, lite }) : null;
-initIntro({ lite });
+initIntro();
 initServices({ lite, reduce });
 initBuilder({ reduce, lite });
 initTeaser({ reduce, lite });

@@ -90,16 +90,16 @@ AFC.dict.es.pages = {
   stores: {
     meta: {
       title: 'Tiendas online y reservas desde {$catalogue} · AFC Tech Solutions',
-      description: 'Un catálogo con carrito, reservas con el precio calculado al momento o pago con tarjeta. El pedido llega a tu WhatsApp ya escrito. Desde {$catalogue}.',
+      description: 'Pedidos por WhatsApp con carrito, reservas con el precio calculado al momento o una tienda que cobra con tarjeta. El pedido te llega ya escrito. Desde {$catalogue}.',
     },
-    lead: 'Tus clientes eligen, suman y piden solos. A ti te llega el pedido o la reserva ya escrito.',
+    lead: 'En una página web te ven y te escriben. Aquí, además, eligen y piden solos, y a ti te llega el pedido ya escrito.',
     points: [
       { t: 'Un mensaje, un pedido.', d: 'El pedido llega con los productos, las tallas, las cantidades y el total.' },
       { t: 'El precio se calcula al momento.', d: 'Fechas, personas, extras y descuentos se van sumando mientras eligen.' },
       { t: 'Recibe pedidos mientras duermes.', d: 'Tu vitrina sigue abierta día y noche, también para quien prepara el viaje desde otro país.' },
     ],
     needs: ['La lista de tus productos o servicios, con precios', 'Una foto de cada uno', 'Tus reglas: días mínimos, depósitos, zonas de entrega', 'Para cobrar con tarjeta, una cuenta de PayPal Business a tu nombre'],
-    stepsTitle: 'Un catálogo, semana a semana.',
+    stepsTitle: 'Una tienda, semana a semana.',
     steps: [
       { w: 'Primeros días', d: 'Repasamos juntos tus productos y tus reglas.' },
       { w: 'Primera semana', d: 'Diseñamos la tienda y cargamos tus productos y tus fotos.' },
@@ -107,7 +107,7 @@ AFC.dict.es.pages = {
       { w: 'Lista', d: 'Sale en línea, y el próximo pedido llega a tu WhatsApp.' },
     ],
     faqs: [
-      { q: '¿Mis clientes pueden pagar con tarjeta?', a: 'Sí, con el plan Pago con tarjeta, a través de PayPal. PayPal se queda su comisión en cada pago, y te decimos la de tu país antes de que decidas.' },
+      { q: '¿Mis clientes pueden pagar con tarjeta?', a: 'Sí, con el plan Tienda con pago, a través de PayPal. PayPal se queda su comisión en cada pago, y te decimos la de tu país antes de que decidas.' },
       { q: '¿La reserva bloquea la fecha sola?', a: 'La solicitud llega a tu WhatsApp y tú la confirmas, así que siempre tienes la última palabra. Si necesitas que las fechas se bloqueen solas, eso va en un Sistema completo.' },
       { q: '¿Y si tengo más de 40 productos?', a: 'No hay problema. Depende de cuántos sean y de si tienes las fotos, y te decimos el precio antes de empezar.' },
       { q: '¿Necesito también una página web?', a: 'No. La tienda ya incluye todo lo de la Web de negocio, así que pagas una sola cosa.' },
@@ -162,7 +162,7 @@ AFC.dict.es.pages = {
     faqs: [
       { q: '¿Qué puede hacer?', a: 'Lo que hoy haces en papel: citas, recibos, fichas de clientes, informes con tu logo, inventario, ventas. Cuéntanoslo y te decimos con sinceridad si vale la pena un programa.' },
       { q: '¿Mi información está segura?', a: 'Cada persona entra con su propia contraseña y hay copias de seguridad. La información es siempre tuya, y puedes pedir una copia cuando quieras.' },
-      { q: '¿Y si algo falla?', a: 'Si el error es nuestro, lo arreglamos sin coste. Las actualizaciones, las copias y lo nuevo que necesites van en el Cuidado de apps y programas, {$appcare} al mes.' },
+      { q: '¿Y si algo falla?', a: 'Si el error es nuestro, lo arreglamos sin costo. Las actualizaciones, las copias y lo nuevo que necesites van en el Cuidado de apps y programas, {$appcare} al mes.' },
     ],
     related: ['apps', 'care', 'stores'],
   },
@@ -305,7 +305,7 @@ AFC.dict.es.pages = {
       { q: '¿Estos son los precios finales?', a: 'Sí, por lo que dice cada plan. Si tu negocio necesita algo que no está ahí, te damos el precio antes de empezar, nunca al final.' },
       { q: '¿Hay descuento por contratar varios?', a: 'Sí. La Web de negocio, la ficha de Google y WhatsApp Business juntos salen más baratos que uno por uno. La lista lo calcula sola.' },
       { q: '¿Y si cambio de idea?', a: 'Si no hemos empezado, te devolvemos lo que pagaste. Si ya empezamos, la primera mitad cubre el trabajo que ya está hecho.' },
-      { q: '¿Tengo que pagar todos los meses?', a: 'Solo si quieres. Una web no tiene coste mensual: el mantenimiento, las redes y los anuncios son opcionales, y los puedes parar cuando quieras.' },
+      { q: '¿Tengo que pagar todos los meses?', a: 'Solo si quieres. Una web no tiene costo mensual: el mantenimiento, las redes y los anuncios son opcionales, y los puedes parar cuando quieras.' },
     ],
   },
 
@@ -355,7 +355,7 @@ AFC.dict.es.pages = {
     after: 'Cuando ya está en línea.',
     afterList: [
       { t: 'Te lo damos todo.', d: 'El dominio a tu nombre, las cuentas a tu nombre y una copia de tu web.' },
-      { t: 'No desaparecemos.', d: 'Si algo está mal por culpa nuestra, lo arreglamos sin coste.' },
+      { t: 'No desaparecemos.', d: 'Si algo está mal por culpa nuestra, lo arreglamos sin costo.' },
       { t: 'Si quieres, la cuidamos.', d: 'El Cuidado de la web la mantiene al día por {$webcare} al mes. Es opcional.' },
     ],
   },
@@ -366,7 +366,7 @@ AFC.dict.es.pages = {
       description: 'AFC Tech Solutions es un estudio pequeño que diseña y crea páginas web, apps y programas para negocios, en español y en inglés.',
     },
     title: 'Creamos lo que imaginas.',
-    lead: 'AFC Tech Solutions es un estudio pequeño. Diseñamos y creamos páginas web, apps y programas para negocios, desde las islas Turcas y Caicos.',
+    lead: 'AFC Tech Solutions es un estudio pequeño. Diseñamos y creamos páginas web, apps y programas para negocios, en español y en inglés.',
     storyTitle: '¿Por qué los ojos cerrados?',
     story: [
       'Casi todo el que nos escribe ya tiene la idea. Ve el color, la foto de la portada, al cliente que por fin lo encuentra. Lo que falta es quien la construya.',
@@ -394,7 +394,7 @@ AFC.dict.es.pages = {
     google: {
       lead: 'Si hemos trabajado juntos, cuéntales a otros cómo fue. En Google se tarda un minuto.',
       write: 'Dejar mi reseña en Google',
-      note: 'Abre Google en otra pestaña. Hace falta una cuenta de Google, vale la de tu teléfono.',
+      note: 'Abre Google en otra pestaña. Hace falta una cuenta de Google, sirve la de tu teléfono.',
       none: 'No tengo cuenta de Google',
       read: 'Leerlas en Google',
       from: 'en Google',
@@ -434,8 +434,8 @@ AFC.dict.es.pages = {
         list: [
           { q: '¿Cómo empezamos?', a: 'Escríbenos y cuéntanos a qué te dedicas. Te hacemos unas preguntas, te decimos qué plan te va y cuánto cuesta, y si te gusta ponemos fecha.' },
           { q: 'No tengo nada preparado. ¿Pasa algo?', a: 'No. Muchos negocios empiezan con un teléfono lleno de fotos y una lista de precios en papel. Te ayudamos a ponerlo en orden.' },
-          { q: '¿Tenemos que vernos en persona?', a: 'No. Todo se puede hacer por WhatsApp. Si estás en Providenciales y prefieres hablar cara a cara, buscamos un momento.' },
-          { q: '¿Trabajan con negocios de otros países?', a: 'Sí. Trabajamos desde las islas Turcas y Caicos, y una web se hace igual de bien a distancia.' },
+          { q: '¿Tenemos que vernos en persona?', a: 'No. Todo se puede hacer por WhatsApp. Si estamos cerca y prefieres hablar cara a cara, buscamos un momento.' },
+          { q: '¿Trabajan con negocios de otros países?', a: 'Sí. Una web se hace igual de bien a distancia: lo hablamos todo por WhatsApp y la vas viendo en tu teléfono.' },
         ],
       },
       {
@@ -443,7 +443,7 @@ AFC.dict.es.pages = {
         list: [
           { q: '¿Cuánto tarda?', a: 'Una web de una página, unos 3 días. Una web de negocio, más o menos una semana. Cada plan dice su plazo, contado desde el día en que tenemos tus fotos y tu información.' },
           { q: '¿Cómo pago?', a: 'La mitad para empezar y la mitad cuando está listo, en efectivo, por transferencia o con PayPal. Los servicios al mes, por transferencia o en efectivo.' },
-          { q: '¿Hay costes que no veo?', a: 'No. Todas las webs incluyen el alojamiento. El dominio cuesta de $12 a $20 al año, a tu nombre, y desde la Web de negocio incluimos el primero. Lo que se paga a otros está en la página de precios.' },
+          { q: '¿Hay costos que no veo?', a: 'No. Todas las webs incluyen el alojamiento. El dominio cuesta de $12 a $20 al año, a tu nombre, y desde la Web de negocio incluimos el primero. Lo que se paga a otros está en la página de precios.' },
           { q: '¿Y si cambio de idea?', a: 'Si no hemos empezado, te devolvemos lo que pagaste. Si ya empezamos, la primera mitad cubre el trabajo que ya está hecho.' },
         ],
       },
@@ -461,7 +461,7 @@ AFC.dict.es.pages = {
         list: [
           { q: '¿Puedo cambiar cosas más adelante?', a: 'Sí. Con el Cuidado de la web, los cambios pequeños están incluidos. Sin él, nos escribes, te decimos el precio y lo hacemos.' },
           { q: '¿Y si dejo de pagar el mantenimiento?', a: 'A tu web no le pasa nada. Sigue en línea y sigue siendo tuya.' },
-          { q: '¿Y si algo se rompe?', a: 'Si el error es nuestro, lo arreglamos sin coste, con mantenimiento o sin él.' },
+          { q: '¿Y si algo se rompe?', a: 'Si el error es nuestro, lo arreglamos sin costo, con mantenimiento o sin él.' },
         ],
       },
     ],
@@ -513,7 +513,7 @@ AFC.dict.es.pages = {
     lead: 'En corto: esta web no te sigue y no tiene publicidad.',
     updated: 'Actualizado el 13 de diciembre de 2026.',
     sections: [
-      { t: 'Lo que se queda en tu navegador', p: ['Tu idioma, los servicios que añades a tu lista y si ya viste la apertura. Se guardan en tu propio aparato para que no tengas que elegir otra vez, y los borras al limpiar los datos de esta web. Nosotros no podemos verlos.'] },
+      { t: 'Lo que se queda en tu navegador', p: ['Tu idioma, los servicios que añades a tu lista y si ya viste la apertura. Se guardan en tu propio teléfono o computadora para que no tengas que elegir otra vez, y los borras al limpiar los datos de esta web. Nosotros no podemos verlos.'] },
       { t: 'Lo que no usamos', p: ['Ni cookies de publicidad, ni estadísticas de visitas, ni botones de redes que te rastreen.'] },
       { t: 'Cuando nos escribes', p: ['Los formularios de contacto y de reseñas no mandan nada por su cuenta: abren WhatsApp o tu correo con el mensaje escrito, y tú decides si lo envías. Lo que mandas nos llega a través de esos servicios, que tienen sus propias políticas de privacidad.', 'Lo usamos para contestarte y para hacer el trabajo que pides. No lo vendemos ni lo compartimos con nadie que no haga falta para ese trabajo.', 'Publicamos una reseña solo cuando nos la mandas para eso o cuando ya la has puesto en Google, y la quitamos cuando nos lo pidas.'] },
       { t: 'Dónde está esta web', p: ['Está alojada en GitHub Pages. Como cualquier alojamiento, GitHub puede registrar la dirección de quien la visita, por seguridad.'] },
@@ -536,7 +536,7 @@ AFC.dict.es.pages = {
       { t: 'Los cambios', p: ['Cada plan dice cuántas rondas de cambios incluye. Una ronda es una lista con todo lo que quieras cambiar. Después de esas rondas, te decimos antes el precio de cada cambio nuevo.'] },
       { t: 'Lo que es tuyo', p: ['El dominio y las cuentas están a tu nombre desde el principio. La web, la app, el programa o el diseño es tuyo cuando está pagado del todo, y te damos una copia de los archivos.', 'Podemos enseñar el trabajo terminado como ejemplo de lo que hacemos, solo si estás de acuerdo.'] },
       { t: 'Lo que es de otros', p: ['Los dominios, las tiendas de apps, los servicios de pago, los buzones de correo, los anuncios y la imprenta son de otras empresas, con sus propios precios y condiciones. Se los pagas directamente, menos el primer año del dominio en los planes que lo incluyen.'] },
-      { t: 'Si algo falla', p: ['Si el error es nuestro, lo arreglamos sin coste. No podemos responder por los fallos de los servicios de otras empresas, pero te ayudamos a resolverlos.'] },
+      { t: 'Si algo falla', p: ['Si el error es nuestro, lo arreglamos sin costo. No podemos responder por los fallos de los servicios de otras empresas, pero te ayudamos a resolverlos.'] },
       { t: 'Si cambias de idea', p: ['Si no hemos empezado, te devolvemos lo que pagaste. Si ya empezamos, la primera mitad cubre el trabajo hecho y te lo quedas. Los servicios al mes paran cuando nos lo digas, al final del mes o del año que hayas pagado.'] },
     ],
   },

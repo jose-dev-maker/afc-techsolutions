@@ -78,14 +78,6 @@ const SERVICE_VISUALS = {
   care: { kind: 'care', w: 300, ratio: '1 / 1' },
 };
 
-/** Imágenes pequeñas de la frase de introducción (dibujadas con el creador). */
-// Fondos oscuros y colores intensos: al tamaño de una palabra tienen que seguir leyéndose como imágenes.
-const INTRO_THUMBS = [
-  { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Casa Brisa' },
-  { business: 'shop', mood: 'playful', color: 'orchid', name: 'Orbit' },
-  { business: 'studio', mood: 'bold', color: 'ocean', name: 'Vela' },
-];
-
 /**
  * Portafolio.
  * PENDIENTE: sustituir estos conceptos por los proyectos reales del estudio.
@@ -94,6 +86,7 @@ const INTRO_THUMBS = [
  *   url: la web publicada (se abre en una pestaña nueva).
  *   image: ruta relativa, p. ej. 'work/mi-proyecto.webp' (carpeta docs/work, unos 1200×750 px).
  * Los conceptos, en cambio, abren la página "Imagina la tuya" con su configuración.
+ * En la portada salen todos en el teléfono y los tres primeros en la PC; la página Proyectos los enseña todos.
  *   phone: false  no sale en el teléfono, donde cada uno se ve en grande (su dibujo no cuenta bien el negocio).
  */
 const PROJECTS = [
@@ -126,5 +119,5 @@ const MOCK_COLORS = {
   gold: '#C9971C',
 };
 
-AFC.data = { PAGES, TEAM, REVIEWS, GREETINGS, HELLO, SERVICE_VISUALS, INTRO_THUMBS, PROJECTS, BUILDER, MOCK_COLORS };
+AFC.data = { PAGES, TEAM, REVIEWS, GREETINGS, HELLO, SERVICE_VISUALS, PROJECTS, BUILDER, MOCK_COLORS };
 })();

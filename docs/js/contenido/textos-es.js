@@ -42,16 +42,7 @@ AFC.dict.es = {
     slogan: ['Si puedes imaginarlo,', 'podemos crearlo.'],
     more: 'Mira lo que creamos',
   },
-  intro: [
-    'Creamos páginas web',
-    0,
-    ', apps',
-    1,
-    'y todo lo que las rodea',
-    2,
-    ', para que tu negocio se vea como lo imaginas.',
-  ],
-  introAlt: ['Concepto de web para un restaurante', 'Web de una tienda en un teléfono', 'Concepto de web para un estudio'],
+  intro: 'Creamos páginas web, apps y todo lo que las rodea, para que tu negocio se vea como lo imaginas.',
   services: {
     indexLabel: 'Todos nuestros servicios',
     from: 'desde {price}',
@@ -113,10 +104,12 @@ AFC.dict.es = {
       stores: {
         title: 'Tiendas y reservas',
         text: 'Tus clientes eligen solos, y el pedido o la reserva te llega ya escrito.',
+        // Solo en la página de precios: en qué se diferencia de una página web
+        hint: 'En una página web te ven y te escriben. Aquí, además, eligen y piden solos.',
         plans: {
           catalogue: {
-            name: 'Catálogo',
-            who: 'Para vender por WhatsApp.',
+            name: 'Pedidos por WhatsApp',
+            who: 'Para tiendas que arreglan el pago con el cliente.',
             list: ['Todo lo de la Web de negocio', 'Hasta 40 productos con foto y precio', 'Un carrito que manda el pedido a tu WhatsApp', 'Alojamiento preparado para vender, incluido'],
             time: 'Listo en unas 2 semanas',
           },
@@ -132,9 +125,9 @@ AFC.dict.es = {
             time: 'Listo en unas 2 semanas',
           },
           checkout: {
-            name: 'Pago con tarjeta',
-            who: 'Una tienda que cobra por internet.',
-            list: ['Todo lo del Catálogo', 'Tus clientes pagan con tarjeta en la página de PayPal', 'PayPal se queda su comisión en cada pago'],
+            name: 'Tienda con pago',
+            who: 'Para tiendas que quieren cobrar en el momento.',
+            list: ['Todo lo de Pedidos por WhatsApp', 'Tus clientes pagan con tarjeta en la página de PayPal', 'PayPal se queda su comisión en cada pago'],
             time: 'Listo en unas 3 semanas',
           },
         },
@@ -209,7 +202,7 @@ AFC.dict.es = {
           email: {
             name: 'Correo con tu nombre',
             who: 'Como info@tunegocio.com.',
-            list: ['Configurado en tu teléfono y tu computadora', 'Una firma con tu logo', 'Si el buzón tiene coste, se lo pagas al proveedor'],
+            list: ['Configurado en tu teléfono y tu computadora', 'Una firma con tu logo', 'Si el buzón tiene costo, se lo pagas al proveedor'],
             time: 'Listo en un día',
           },
         },
@@ -306,7 +299,7 @@ AFC.dict.es = {
     end: '¿Hablamos?',
   },
   ui: {
-    app: { title: 'Marea', note: 'Tu mesa está lista', now: 'ahora', apps: ['Correo', 'Mapas', 'Fotos', 'Música', 'Notas'] },
+    app: { title: 'Marea', note: 'Tu clase es a las 9', now: 'ahora', apps: ['Correo', 'Mapas', 'Fotos', 'Música', 'Notas'] },
     software: { title: 'Hoy', total: 'Ventas', stock: 'Inventario', rows: ['Corte y barba', 'Color', 'Champú, 2 unidades'], low: 'Queda poco champú', days: ['L', 'M', 'X', 'J', 'V', 'S', 'D'] },
     found: { name: 'Casa Brisa', open: 'Abierto, hasta las 9 pm', chips: ['Cómo llegar', 'Llamar', 'Web'] },
     design: { name: 'Nube', sub: 'Panadería', items: ['Pastel de guayaba', 'Pan de coco', 'Café frío'], scan: 'Escanea el menú' },
@@ -379,15 +372,12 @@ AFC.dict.es = {
     ],
   },
   work: {
-    headConcepts: 'Conceptos:',
-    headWork: 'Proyectos:',
-    noteConcepts: 'Son ejemplos nuestros, no clientes. Abre uno y te espera para ponerle tu nombre, tu color y tu estilo.',
+    headWork: 'Proyectos',
     noteWork: '{count} proyectos, {years}.',
     noteMixed: 'Webs entregadas: {names}. Las demás son ejemplos nuestros.',
     openConcept: 'Haz tuya {name}',
-    // En el teléfono
-    headSamples: 'Webs de muestra. Toca una y hazla tuya.',
-    noteSamples: 'Son ejemplos nuestros, no clientes. Toca uno y se abre listo para ponerle tu nombre.',
+    headSamples: 'Webs de muestra. Elige una y hazla tuya.',
+    noteSamples: 'Son ejemplos nuestros, no clientes. Abre uno y está listo para ponerle tu nombre.',
   },
   footer: {
     title: ['¿Ya lo imaginas?', 'Vamos a crearlo.'],

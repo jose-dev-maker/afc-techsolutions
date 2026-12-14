@@ -88,7 +88,7 @@ Ahora la portada y `work.html` muestran **conceptos** (marcados como tales).
 
 Para añadir un trabajo real:
 
-1. Crea la carpeta `docs/work/` y guarda ahí una captura (por ejemplo `work/cliente.webp`, de unos 600×400 px).
+1. Crea la carpeta `docs/work/` y guarda ahí una captura (por ejemplo `work/cliente.webp`, de unos 1200×900 px).
 2. Añádelo a `PROJECTS` en `js/contenido/datos.js`:
 
 ```js
@@ -97,7 +97,7 @@ Para añadir un trabajo real:
 
 Las rutas van **sin barra inicial** (`work/…`, no `/work/…`), para que funcionen igual al abrir el archivo y en GitHub.
 
-Con al menos un proyecto `type: 'client'`, el título cambia solo de "Conceptos:" a "Proyectos:" (en inglés, de "Concepts:" a "Selected work:"), y la página Proyectos los enseña primero, aparte de los ejemplos. Borra los conceptos cuando ya no los quieras. Pide siempre permiso al cliente antes de enseñar su web.
+Con al menos un proyecto `type: 'client'`, el título de la portada cambia solo a "Proyectos" (en inglés, "Selected work"), y la página Proyectos los enseña primero, aparte de los ejemplos. Borra los conceptos cuando ya no los quieras. Pide siempre permiso al cliente antes de enseñar su web.
 
 ## El equipo
 

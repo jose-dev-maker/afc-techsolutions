@@ -625,6 +625,13 @@ a.browser .browser__view {
   letter-spacing: -0.03em;
   font-weight: 500;
 }
+.pfam__hint {
+  flex-basis: 100%;
+  max-width: 62ch;
+  margin-top: 8px;
+  color: #d3cbe0;
+  text-wrap: pretty;
+}
 .prows {
   padding: 4px clamp(18px, 2.2vw, 34px);
   border-radius: var(--radius-card);
@@ -1338,7 +1345,7 @@ a.browser .browser__view {
   .phead__visual.visual--app,
   .phead__visual.visual--found,
   .phead__visual.visual--care {
-    width: min(72%, 300px);
+    width: min(72%, 300px, max(196px, 33svh * var(--ratio)));
   }
   .phead--about .phead__symbol {
     width: min(76%, 320px);
@@ -1421,6 +1428,9 @@ a.browser .browser__view {
     line-height: 1.2;
     letter-spacing: -0.014em;
     -webkit-tap-highlight-color: transparent;
+  }
+  .offer__name {
+    text-wrap: balance;
   }
   .offer__from {
     font-size: 0.9375rem;

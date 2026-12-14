@@ -203,11 +203,18 @@ function rowMarkup(p) {
     </li>`;
 }
 
+/** An optional line under the title of a service, from its `hint` in the texts. */
+const hintMarkup = (id) => {
+  const { hint } = t(`services.families.${id}`);
+  return hint ? `<p class="pfam__hint">${esc(hint)}</p>` : '';
+};
+
 const familyMarkup = (f) => `
   <section class="pfam" id="${f.id}" aria-labelledby="t-${f.id}">
     <div class="pfam__head">
       <h2 class="pfam__title" id="t-${f.id}">${esc(title(f.id))}</h2>
       <a class="link" href="${PAGES[f.id]}">${esc(t('pages.services.open'))}<span class="sr-only">: ${esc(title(f.id))}</span></a>
+      ${hintMarkup(f.id)}
     </div>
     <ul class="prows">${f.plans.map(rowMarkup).join('')}</ul>
   </section>`;
@@ -389,10 +396,12 @@ function initServices({ lite = false, reduce = false } = {}) {
     watch?.disconnect();
     watch = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          const link = index.querySelector(`a[href="#${entry.target.id}"]`);
-          if (entry.isIntersecting) link?.setAttribute('aria-current', 'true');
-          else link?.removeAttribute('aria-current');
+        // Between two services the last one stays marked.
+        const now = entries.find((entry) => entry.isIntersecting);
+        if (!now) return;
+        index.querySelectorAll('a').forEach((link) => {
+          if (link.getAttribute('href') === `#${now.target.id}`) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
         });
       },
       { rootMargin: '-38% 0px -60% 0px' },

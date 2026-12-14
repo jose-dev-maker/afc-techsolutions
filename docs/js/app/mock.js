@@ -7,7 +7,7 @@ const { t } = AFC.i18n;
 
 /*
  * The visitor's imagined website, drawn in HTML. Used by the live builder,
- * the service cards, the inline pictures of the statement and the work list.
+ * the service cards and the samples.
  */
 
 const esc = (s) =>

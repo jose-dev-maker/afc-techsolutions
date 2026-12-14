@@ -4,46 +4,17 @@ const AFC = (window.AFC = window.AFC || {});
 
 const ScrollTrigger = window.ScrollTrigger;
 const { t, getLang, onLangChange } = AFC.i18n;
-const { INTRO_THUMBS, PROJECTS } = AFC.data;
+const { PROJECTS } = AFC.data;
 const { renderMock, esc, ideaHref } = AFC.mock;
 
 /* ------------------------------------------------------------------
-   Intro statement: text with small live pictures between the words
+   Intro statement: words alone, on every screen
    ------------------------------------------------------------------ */
-function initIntro({ lite = false } = {}) {
+function initIntro() {
   const el = document.querySelector('[data-intro]');
   if (!el) return;
   const render = () => {
-    const parts = [...t('intro')];
-    if (lite) {
-      // On a phone the pictures would be too small to understand: words alone.
-      el.textContent = parts
-        .filter((p) => typeof p === 'string')
-        .join(' ')
-        .replace(/\s+([,.;:!?])/g, '$1');
-      return;
-    }
-    const alts = t('introAlt');
-    let out = '';
-    parts.forEach((p, i) => {
-      if (typeof p !== 'number') return;
-      // A picture keeps the punctuation that follows it on the same line.
-      const next = typeof parts[i + 1] === 'string' ? parts[i + 1].trim() : '';
-      const punct = (next.match(/^[,.;:!?]+/) || [''])[0];
-      parts[i + 1] = next.slice(punct.length);
-      parts[i] = `<span class="thumb-group"><span class="thumb" role="img" aria-label="${esc(
-        alts[p] || '',
-      )}"><span class="mock-host" data-thumb="${p}"></span></span>${esc(punct)}</span>`;
-    });
-    parts.forEach((p) => {
-      if (!p) return;
-      const isPic = p.startsWith('<span class="thumb-group">');
-      out += (out === '' ? '' : ' ') + (isPic ? p : esc(p.trim()));
-    });
-    el.innerHTML = out;
-    el.querySelectorAll('[data-thumb]').forEach((host) => {
-      renderMock(host, INTRO_THUMBS[Number(host.getAttribute('data-thumb'))]);
-    });
+    el.textContent = t('intro');
   };
   render();
   onLangChange(render);
@@ -116,64 +87,41 @@ function initProcess(state) {
 }
 
 /* ------------------------------------------------------------------
-   Work: all names in one paragraph, each with a small picture
+   Work: samples big enough to be read. A row to pass with the finger
+   on phones; the first three side by side on computers.
    ------------------------------------------------------------------ */
+const ON_COMPUTER = 3;
+
 function initWork({ lite = false } = {}) {
   const para = document.querySelector('[data-work]');
   const note = document.querySelector('[data-work-note]');
   if (!para) return;
   // The work of clients goes first, and the note says which ones they are.
   const clients = PROJECTS.filter((p) => p.type === 'client');
-  const list = [...clients, ...PROJECTS.filter((p) => p.type !== 'client')];
-  const hasClient = clients.length > 0;
+  const all = [...clients, ...PROJECTS.filter((p) => p.type !== 'client')];
+  const list = lite ? all.filter((p) => p.phone !== false) : all.slice(0, ON_COMPUTER);
+  const shownClients = list.filter((p) => p.type === 'client');
+  const hasClient = shownClients.length > 0;
   const noteWork = () =>
-    clients.length < list.length
-      ? t('work.noteMixed', { names: clients.map((p) => p.name).join(', ') })
-      : t('work.noteWork', { count: list.length, years: String(new Date().getFullYear()) });
+    shownClients.length < list.length
+      ? t('work.noteMixed', { names: shownClients.map((p) => p.name).join(', ') })
+      : t('work.noteWork', { count: clients.length, years: String(new Date().getFullYear()) });
 
-  // Phones: each one big enough to be seen, passed sideways with a finger.
-  const renderSamples = () => {
-    const item = (p, i) => {
-      if (p.phone === false) return '';
-      const shot = p.image
-        ? `<img src="${esc(p.image)}" alt="" width="600" height="750" loading="lazy" decoding="async">`
-        : `<span class="mock-host" data-work-mock="${i}"></span>`;
-      const inner = `<span class="sample__shot" aria-hidden="true">${shot}</span><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(p.kind?.[getLang()] || '')}</span>`;
-      return p.url
-        ? `<li><a class="sample" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a></li>`
-        : `<li><a class="sample" href="${esc(ideaHref(p.preset))}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</a></li>`;
-    };
-    para.classList.add('work__para--samples');
-    para.innerHTML = `
-      <h2 class="samples__title" id="work-title">${esc(hasClient ? t('work.headWork') : t('work.headSamples'))}</h2>
-      <ul class="samples">${list.map(item).join('')}</ul>`;
-    if (note) note.textContent = hasClient ? noteWork() : t('work.noteSamples');
-  };
-
-  const renderSentence = () => {
-    const head = hasClient ? t('work.headWork') : t('work.headConcepts');
-    const items = list.map((p, i) => {
-      const thumb = p.image
-        ? `<img src="${esc(p.image)}" alt="" width="120" height="80" loading="lazy" decoding="async">`
-        : `<span class="mock-host" data-work-mock="${i}"></span>`;
-      // The last word, its picture and the punctuation never part at a line break.
-      const words = p.name.split(' ');
-      const last = words.pop();
-      const mark = i === list.length - 1 ? '.' : ',';
-      const inner = `${words.length ? `${esc(words.join(' '))} ` : ''}<span class="work__tail">${esc(
-        last,
-      )}<span class="work__thumb" aria-hidden="true">${thumb}</span><span class="work__sep" aria-hidden="true">${mark}</span></span>`;
-      if (p.url) {
-        return `<a class="work__item" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`;
-      }
-      return `<a class="work__item" href="${esc(ideaHref(p.preset))}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</a>`;
-    });
-    para.innerHTML = `<h2 class="work__head" id="work-title">${esc(head)}</h2> ${items.join(' ')}`;
-    if (note) note.textContent = hasClient ? noteWork() : t('work.noteConcepts');
+  const item = (p, i) => {
+    const shot = p.image
+      ? `<img src="${esc(p.image)}" alt="" width="1200" height="750" loading="lazy" decoding="async">`
+      : `<span class="mock-host" data-work-mock="${i}"></span>`;
+    const inner = `<span class="sample__shot" aria-hidden="true">${shot}</span><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(p.kind?.[getLang()] || '')}</span>`;
+    return p.url
+      ? `<li><a class="sample" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a></li>`
+      : `<li><a class="sample" href="${esc(ideaHref(p.preset))}" aria-label="${esc(t('work.openConcept', { name: p.name }))}">${inner}</a></li>`;
   };
 
   const render = () => {
-    (lite ? renderSamples : renderSentence)();
+    para.innerHTML = `
+      <h2 class="samples__title" id="work-title">${esc(t(hasClient ? 'work.headWork' : 'work.headSamples')).replace('. ', '.<br>')}</h2>
+      <ul class="samples">${list.map(item).join('')}</ul>`;
+    if (note) note.textContent = hasClient ? noteWork() : t('work.noteSamples');
     para.querySelectorAll('[data-work-mock]').forEach((host) => {
       const p = list[Number(host.getAttribute('data-work-mock'))];
       if (p.preset) renderMock(host, p.preset);

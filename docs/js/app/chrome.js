@@ -172,12 +172,12 @@ function initNav({ lenis = null, reduce = false, lite = false } = {}) {
   const hero = document.querySelector('.hero');
   let lastY = window.scrollY;
   const onScroll = (y) => {
-    // On phones the bar turns solid as soon as the slogan starts to leave, so the
-    // sentence never slides under see-through links.
+    // The bar turns solid as soon as the slogan starts to leave, so the sentence
+    // never slides under see-through links.
     // Still pages have no pinned hero: there the text moves from the first swipe.
     const still = !hero || (lite && reduce);
-    const heroEnd = still ? 0 : hero.offsetTop + hero.offsetHeight - window.innerHeight * (lite ? 1 : 0.5);
-    const pastHero = y > heroEnd + (lite || !hero ? 12 : 0);
+    const heroEnd = still ? 0 : hero.offsetTop + hero.offsetHeight - window.innerHeight;
+    const pastHero = y > heroEnd + 12;
     nav.classList.toggle('is-solid', pastHero);
     const goingDown = y > lastY + 2;
     const goingUp = y < lastY - 2;

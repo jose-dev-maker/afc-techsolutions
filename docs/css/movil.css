@@ -458,11 +458,7 @@
     box-shadow: 0 0 18px 12px rgb(9 7 15 / 0.86);
   }
 
-  /* Conceptos y cierre */
-  .work__para {
-    font-size: clamp(2.2rem, 10.4vw, 3.4rem);
-    line-height: 1.16;
-  }
+  /* Cierre */
   /* El aviso legal en su línea y los cuatro enlaces juntos debajo. */
   .footer__legal {
     justify-content: flex-start;

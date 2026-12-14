@@ -184,8 +184,8 @@ const home = () => `
 
       <!-- ============ MUESTRAS ============ -->
       <section class="work" id="work" aria-labelledby="work-title">
-        <div class="work__para" data-work data-reveal>
-          ${tx('h2', 'work.headConcepts', 'class="work__head" id="work-title"')}
+        <div class="work__list" data-work data-reveal>
+          ${tx('h2', 'work.headSamples', 'class="samples__title" id="work-title"')}
         </div>
         <div class="work__foot" data-reveal>
           <p class="work__note" data-work-note></p>

@@ -42,17 +42,7 @@ AFC.dict.en = {
     slogan: ['If you can imagine it,', 'we can create it.'],
     more: 'See what we make',
   },
-  // Statement with inline pictures: strings are text, numbers are picture slots.
-  intro: [
-    'We make websites',
-    0,
-    ', apps',
-    1,
-    'and everything around them',
-    2,
-    ', so your business looks the way you imagine it.',
-  ],
-  introAlt: ['A restaurant website concept', 'A shop website on a phone', 'A studio website concept'],
+  intro: 'We make websites, apps and everything around them, so your business looks the way you imagine it.',
   services: {
     indexLabel: 'All our services',
     from: 'from {price}',
@@ -114,10 +104,12 @@ AFC.dict.en = {
       stores: {
         title: 'Stores and bookings',
         text: 'Your customers choose on their own, and the order or booking reaches you already written.',
+        // Only on the prices page: how it differs from a website
+        hint: 'On a website, people see you and write to you. Here they also choose and order on their own.',
         plans: {
           catalogue: {
-            name: 'Catalogue',
-            who: 'To sell through WhatsApp.',
+            name: 'Orders by WhatsApp',
+            who: 'For shops that arrange the payment themselves.',
             list: ['Everything in the Business website', 'Up to 40 products with photo and price', 'A cart that sends the order to your WhatsApp', 'Hosting made for selling online, included'],
             time: 'Ready in about 2 weeks',
           },
@@ -133,9 +125,9 @@ AFC.dict.en = {
             time: 'Ready in about 2 weeks',
           },
           checkout: {
-            name: 'Card payments',
-            who: 'A store that takes payments online.',
-            list: ['Everything in the Catalogue', 'Customers pay by card on PayPal’s own page', 'PayPal takes its own fee from each payment'],
+            name: 'Store with payments',
+            who: 'For shops that want to be paid on the spot.',
+            list: ['Everything in Orders by WhatsApp', 'Customers pay by card on PayPal’s own page', 'PayPal takes its own fee from each payment'],
             time: 'Ready in about 3 weeks',
           },
         },
@@ -170,7 +162,7 @@ AFC.dict.en = {
       },
       software: {
         title: 'Business software',
-        text: 'Less paper and fewer notebooks: the day-to-day of your business in one place.',
+        text: 'Less paper and fewer notebooks: your whole business in one place.',
         plans: {
           tool: {
             name: 'One tool',
@@ -307,7 +299,7 @@ AFC.dict.en = {
     end: 'Can we talk?',
   },
   ui: {
-    app: { title: 'Marea', note: 'Your table is ready', now: 'now', apps: ['Mail', 'Maps', 'Photos', 'Music', 'Notes'] },
+    app: { title: 'Marea', note: 'Your class is at 9', now: 'now', apps: ['Mail', 'Maps', 'Photos', 'Music', 'Notes'] },
     software: { title: 'Today', total: 'Sales', stock: 'Stock', rows: ['Haircut and beard', 'Colour', 'Shampoo, 2 units'], low: 'Shampoo is running low', days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'] },
     found: { name: 'Casa Brisa', open: 'Open now, until 9 pm', chips: ['Directions', 'Call', 'Website'] },
     design: { name: 'Nube', sub: 'Bakery', items: ['Guava pastry', 'Coconut bread', 'Iced coffee'], scan: 'Scan for the menu' },
@@ -380,15 +372,12 @@ AFC.dict.en = {
     ],
   },
   work: {
-    headConcepts: 'Concepts:',
-    headWork: 'Selected work:',
-    noteConcepts: 'Our own examples, not clients. Open one and it waits for your name, your colour and your mood.',
+    headWork: 'Selected work',
     noteWork: '{count} projects, {years}.',
     noteMixed: 'Delivered websites: {names}. The rest are our own examples.',
     openConcept: 'Make {name} yours',
-    // En el teléfono
-    headSamples: 'Sample sites. Tap one to make it yours.',
-    noteSamples: 'These are our own examples, not clients. Tap one and it opens ready for your name.',
+    headSamples: 'Sample sites. Make one yours.',
+    noteSamples: 'These are our own examples, not clients. Open one and it is ready for your name.',
   },
   footer: {
     title: ['Imagined it?', "Let's create it."],

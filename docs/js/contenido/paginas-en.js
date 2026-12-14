@@ -90,16 +90,16 @@ AFC.dict.en.pages = {
   stores: {
     meta: {
       title: 'Online stores and bookings from {$catalogue} · AFC Tech Solutions',
-      description: 'A catalogue with a cart, bookings with the price worked out live, or card payments. The order reaches your WhatsApp already written. From {$catalogue}.',
+      description: 'Orders by WhatsApp with a cart, bookings with the price worked out live, or a store with card payments. The order reaches you already written. From {$catalogue}.',
     },
-    lead: 'Your customers choose, add up and ask on their own. You receive the order or the booking already written.',
+    lead: 'On a website, people see you and write to you. Here they also choose and order on their own, and you get the order already written.',
     points: [
       { t: 'One message, one order.', d: 'The order arrives with the products, the sizes, the quantities and the total.' },
       { t: 'The price is worked out live.', d: 'Dates, people, extras and discounts add up while they choose.' },
       { t: 'It takes orders while you sleep.', d: 'Your window stays open day and night, also for someone planning the trip from another country.' },
     ],
     needs: ['The list of your products or services, with prices', 'A photo of each one', 'Your rules: minimum days, deposits, delivery areas', 'For card payments, a PayPal Business account in your name'],
-    stepsTitle: 'A catalogue, week by week.',
+    stepsTitle: 'A store, week by week.',
     steps: [
       { w: 'First days', d: 'We go through your products and your rules together.' },
       { w: 'First week', d: 'We design the store and load your products and your photos.' },
@@ -107,7 +107,7 @@ AFC.dict.en.pages = {
       { w: 'Ready', d: 'It goes live, and the next order reaches your WhatsApp.' },
     ],
     faqs: [
-      { q: 'Can my customers pay by card?', a: 'Yes, with the Card payments plan, through PayPal. PayPal keeps its own fee from each payment, and we tell you the one for your country before you decide.' },
+      { q: 'Can my customers pay by card?', a: 'Yes, with the Store with payments plan, through PayPal. PayPal keeps its own fee from each payment, and we tell you the one for your country before you decide.' },
       { q: 'Does a booking block the date by itself?', a: 'The request reaches your WhatsApp and you confirm it, so you always have the last word. If you need dates to block on their own, that is part of a Full system.' },
       { q: 'What if I have more than 40 products?', a: 'No problem. It depends on how many there are and whether you have the photos, and we tell you the price before starting.' },
       { q: 'Do I need a website as well?', a: 'No. The store already includes everything in the Business website, so you only pay for one.' },
@@ -295,7 +295,7 @@ AFC.dict.en.pages = {
       list: [
         { t: 'Domain', d: '$12 to $20 a year. From the Business website up, the first year is included' },
         { t: 'Google Play account', d: '$25, once' },
-        { t: 'Card payments', d: 'PayPal’s fee from each payment' },
+        { t: 'Payments by card', d: 'PayPal’s fee from each payment' },
         { t: 'Ads', d: 'The budget you choose, paid to Meta' },
         { t: 'Printing', d: 'Whatever your printer charges' },
       ],
@@ -366,7 +366,7 @@ AFC.dict.en.pages = {
       description: 'AFC Tech Solutions is a small studio that designs and builds websites, apps and software for businesses, in English and Spanish.',
     },
     title: 'We make what you imagine.',
-    lead: 'AFC Tech Solutions is a small studio. We design and build websites, apps and software for businesses, from the Turks and Caicos Islands.',
+    lead: 'AFC Tech Solutions is a small studio. We design and build websites, apps and software for businesses, in English and in Spanish.',
     storyTitle: 'Why with eyes closed?',
     story: [
       'Almost everyone who writes to us already has the idea. They can see the colour, the photo on the cover, the customer who finally finds them. What is missing is someone who builds it.',
@@ -434,8 +434,8 @@ AFC.dict.en.pages = {
         list: [
           { q: 'How do we start?', a: 'Write to us and tell us what you do. We ask you a few questions, tell you which plan fits and how much it is, and if you like it we set a date.' },
           { q: 'I have nothing ready. Is that a problem?', a: 'No. Many businesses start with a phone full of photos and a price list on paper. We help you put it in order.' },
-          { q: 'Do I have to meet you in person?', a: 'No. Everything can be done on WhatsApp. If you are in Providenciales and prefer to talk face to face, we find a time.' },
-          { q: 'Do you work with businesses in other countries?', a: 'Yes. We work from the Turks and Caicos Islands, and a website is made just as well from a distance.' },
+          { q: 'Do I have to meet you in person?', a: 'No. Everything can be done on WhatsApp. If we are close by and you prefer to talk face to face, we find a time.' },
+          { q: 'Do you work with businesses in other countries?', a: 'Yes. A website is made just as well from a distance: we talk on WhatsApp and you follow it on your phone.' },
         ],
       },
       {
