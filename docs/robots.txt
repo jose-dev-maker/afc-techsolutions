@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jose-dev-maker.github.io/afc-techsolutions/sitemap.xml
+Sitemap: https://afctechstudio.com/sitemap.xml

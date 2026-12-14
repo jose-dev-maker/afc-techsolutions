@@ -14,7 +14,7 @@ const AFC = (window.AFC = window.AFC || {});
  * sitio y la vista previa al compartir: si cambia, cámbiala aquí y ejecuta
  * `node tools/build.mjs`.
  */
-const SITE_URL = 'https://jose-dev-maker.github.io/afc-techsolutions/';
+const SITE_URL = 'https://afctechstudio.com/';
 
 const CONTACT = {
   // Número de WhatsApp del negocio, con el prefijo del país y escrito como debe leerse.

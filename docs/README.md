@@ -30,6 +30,7 @@ Web de 21 páginas, bilingüe (inglés por defecto, con selector EN/ES) y con an
 ```
 docs/
 ├── *.html              Las páginas. No se editan a mano: salen de tools/build.mjs
+├── CNAME               El dominio, afctechstudio.com. Si se borra, la web deja de abrir ahí
 ├── css/                Estilos (fonts.css lleva la tipografía incrustada;
 │                       paginas.css, las páginas; services.css, los planes; movil.css, el teléfono)
 ├── img/                Fotos del terciopelo y del símbolo para el teléfono
