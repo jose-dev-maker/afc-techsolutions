@@ -85,16 +85,18 @@ const INTRO = { primera: 0.75, palabra: 0.42, ultima: 0.95, cambio: 0.5, movil: 
 
 ## Proyectos reales
 
-Ahora la portada y `work.html` muestran **conceptos** (marcados como tales).
+La portada y `work.html` muestran primero los trabajos de clientes y después **conceptos** (marcados como tales).
 
 Para añadir un trabajo real:
 
-1. Crea la carpeta `docs/work/` y guarda ahí una captura (por ejemplo `work/cliente.webp`, de unos 1200×900 px).
+1. Guarda en `docs/work/` dos capturas de su web: la de la PC (`work/cliente.webp`, 1600×1200 px) y la del teléfono (`work/cliente-phone.webp`, 1000×1250 px). Se ven enteras, así que elige un encuadre que no corte palabras.
 2. Añádelo a `PROJECTS` en `js/contenido/datos.js`:
 
 ```js
-{ name: 'Nombre del cliente', type: 'client', kind: { en: 'Restaurant', es: 'Restaurante' }, url: 'https://web-del-cliente.com', image: 'work/cliente.webp' },
+{ name: 'Nombre del cliente', type: 'client', kind: { en: 'Restaurant', es: 'Restaurante' }, url: 'https://web-del-cliente.com', image: 'work/cliente.webp', phoneImage: 'work/cliente-phone.webp' },
 ```
+
+3. Pasa `node tools/build.mjs`.
 
 Las rutas van **sin barra inicial** (`work/…`, no `/work/…`), para que funcionen igual al abrir el archivo y en GitHub.
 

@@ -80,16 +80,18 @@ const SERVICE_VISUALS = {
 
 /**
  * Portafolio.
- * PENDIENTE: sustituir estos conceptos por los proyectos reales del estudio.
- *   type: 'client' para trabajos reales (el título cambia a "Proyectos" / "Selected work").
+ *   type: 'client' para trabajos reales, siempre con el permiso del cliente. Salen primero.
  *   kind: a qué se dedica, en los dos idiomas.
  *   url: la web publicada (se abre en una pestaña nueva).
- *   image: ruta relativa, p. ej. 'work/mi-proyecto.webp' (carpeta docs/work, unos 1200×750 px).
+ *   image: captura de la web en la PC, 1600×1200 px (carpeta docs/work).
+ *   phoneImage: captura de la web en el teléfono, 1000×1250 px.
+ * Las dos capturas se ven enteras: que no corten ninguna palabra.
  * Los conceptos, en cambio, abren la página "Imagina la tuya" con su configuración.
  * En la portada salen todos en el teléfono y los tres primeros en la PC; la página Proyectos los enseña todos.
  *   phone: false  no sale en el teléfono, donde cada uno se ve en grande (su dibujo no cuenta bien el negocio).
  */
 const PROJECTS = [
+  { name: 'The Cake Lady', type: 'client', kind: { en: 'Custom cakes', es: 'Pasteles por encargo' }, url: 'https://thecakeladytci.com/', image: 'work/the-cake-lady.webp', phoneImage: 'work/the-cake-lady-phone.webp' },
   { name: 'Nocturne Bistro', type: 'concept', kind: { en: 'Restaurant', es: 'Restaurante' }, preset: { business: 'restaurant', mood: 'bold', color: 'ember', name: 'Nocturne' } },
   { name: 'Lumen Dental', type: 'concept', kind: { en: 'Dentist', es: 'Dentista' }, preset: { business: 'clinic', mood: 'calm', color: 'ocean', name: 'Lumen' } },
   { name: 'Paper & Pine', type: 'concept', kind: { en: 'Stationery shop', es: 'Papelería' }, preset: { business: 'shop', mood: 'playful', color: 'orchid', name: 'Paper & Pine' } },

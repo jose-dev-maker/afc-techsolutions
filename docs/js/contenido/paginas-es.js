@@ -312,7 +312,7 @@ AFC.dict.es.pages = {
   work: {
     meta: {
       title: 'Proyectos · AFC Tech Solutions',
-      description: 'Webs de muestra para restaurantes, tiendas, clínicas, estudios y marcas personales. Elige una y mírala con tu nombre, tu color y tu estilo.',
+      description: 'Webs que hemos entregado, y ejemplos para restaurantes, tiendas, clínicas, estudios y marcas personales que puedes ver con tu nombre, tu color y tu estilo.',
     },
     title: 'Elige una y hazla tuya.',
     lead: 'Son ejemplos nuestros, no clientes. Elige una y ponle tu nombre, tu color y tu estilo.',
@@ -320,7 +320,7 @@ AFC.dict.es.pages = {
     // Cuando haya proyectos de clientes en datos.js
     titleClients: 'Lo que hemos creado.',
     leadClients: 'Webs que ya están en línea, y ejemplos nuestros para ponerles tu nombre.',
-    clients: 'Webs que hemos entregado.',
+    clients: 'Ya en línea.',
     samples: 'Ejemplos para hacer tuyos.',
     visit: 'Visitar la web',
     end: '¿Ninguna se parece a ti?',

@@ -5,7 +5,7 @@ const AFC = (window.AFC = window.AFC || {});
 const ScrollTrigger = window.ScrollTrigger;
 const { t, getLang, onLangChange } = AFC.i18n;
 const { PROJECTS } = AFC.data;
-const { renderMock, esc, ideaHref } = AFC.mock;
+const { renderMock, esc, ideaHref, shotMarkup } = AFC.mock;
 
 /* ------------------------------------------------------------------
    Intro statement: words alone, on every screen
@@ -109,7 +109,7 @@ function initWork({ lite = false } = {}) {
 
   const item = (p, i) => {
     const shot = p.image
-      ? `<img src="${esc(p.image)}" alt="" width="1200" height="750" loading="lazy" decoding="async">`
+      ? shotMarkup(p, lite || '(max-width: 899px)')
       : `<span class="mock-host" data-work-mock="${i}"></span>`;
     const inner = `<span class="sample__shot" aria-hidden="true">${shot}</span><span class="sample__name">${esc(p.name)}</span><span class="sample__kind">${esc(p.kind?.[getLang()] || '')}</span>`;
     return p.url

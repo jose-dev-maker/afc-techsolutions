@@ -178,7 +178,10 @@
   border-radius: 13px;
   overflow: hidden;
 }
+/* Fija a los bordes: Safari mide mal el alto en % dentro de un marco con aspect-ratio */
 .sample__shot img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

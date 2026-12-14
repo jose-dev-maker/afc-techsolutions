@@ -6,7 +6,7 @@ const { t, getLang, onLangChange } = AFC.i18n;
 const { FAMILIES } = AFC.prices;
 const { PAGES, PROJECTS, TEAM, REVIEWS } = AFC.data;
 const { SITE_URL, CONTACT, GOOGLE_REVIEWS, whatsappHref, mailHref } = AFC.config;
-const { renderMock, esc, ideaHref } = AFC.mock;
+const { renderMock, esc, ideaHref, shotMarkup } = AFC.mock;
 const { title, fromText, paintVisual, lean, lines, itemsMarkup, totalText, toggle, size, onListChange } = AFC.services;
 
 /*
@@ -120,7 +120,7 @@ function initGallery({ lite }) {
   const samples = PROJECTS.filter((p) => p.type !== 'client' && !(lite && p.phone === false));
   const item = (p, i) => {
     const shot = p.image
-      ? `<img src="${esc(p.image)}" alt="" width="1200" height="750" loading="lazy" decoding="async">`
+      ? shotMarkup(p, '(max-width: 760px)')
       : `<span class="mock-host" data-mock="${PROJECTS.indexOf(p)}"></span>`;
     const client = p.type === 'client';
     const href = client ? p.url : ideaHref(p.preset);
@@ -134,16 +134,18 @@ function initGallery({ lite }) {
       </li>`;
   };
   // With work of clients to show, the page stops introducing itself as examples.
+  // build.mjs already writes it that way; this covers a project added without building.
   if (clients.length) {
     for (const key of ['title', 'lead']) {
       const el = document.querySelector(`[data-i18n="pages.work.${key}"]`);
+      if (!el) continue;
       el.setAttribute('data-i18n', `pages.work.${key}Clients`);
       el.textContent = t(`pages.work.${key}Clients`);
     }
   }
   live(list, () => {
-    const group = (key, items) => (items.length ? `${clients.length ? `<h2 class="sec-title">${esc(t(key))}</h2>` : ''}<ul class="gallery">${items.map(item).join('')}</ul>` : '');
-    list.innerHTML = group('pages.work.clients', clients) + group('pages.work.samples', samples);
+    const group = (key, items, cls = '') => (items.length ? `${clients.length ? `<h2 class="sec-title">${esc(t(key))}</h2>` : ''}<ul class="gallery${cls}">${items.map(item).join('')}</ul>` : '');
+    list.innerHTML = group('pages.work.clients', clients, ' gallery--clients') + group('pages.work.samples', samples);
     list.querySelectorAll('[data-mock]').forEach((host) => renderMock(host, PROJECTS[Number(host.getAttribute('data-mock'))].preset));
   });
 }

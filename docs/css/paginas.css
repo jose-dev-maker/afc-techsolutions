@@ -771,6 +771,40 @@ a.browser .browser__view {
 .piece__do .icon {
   transition: transform 260ms var(--ease-out);
 }
+/* Las webs de clientes van de una en una, con la captura entera y su nombre al lado */
+.gallery--clients .piece:nth-child(n) {
+  grid-column: 1 / -1;
+}
+.gallery--clients .piece__link {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(28px, 4vw, 72px);
+}
+.gallery--clients .sample__shot {
+  grid-row: 1 / span 2;
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+.gallery--clients .piece__line {
+  display: grid;
+  align-self: end;
+  gap: 8px;
+  margin: 0;
+}
+.gallery--clients .sample__name {
+  font-size: clamp(2rem, 1.1rem + 2.4vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+/* En claro: aquí el terciopelo puede pasar brillante por detrás */
+.gallery--clients .sample__kind {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.gallery--clients .piece__do {
+  align-self: start;
+  margin-top: 20px;
+  color: var(--ink);
+}
 @media (hover: hover) and (pointer: fine) {
   .piece__link:hover .sample__shot {
     border-color: #3d4770;
@@ -1571,6 +1605,19 @@ a.browser .browser__view {
     aspect-ratio: 4 / 5;
     height: auto;
     border-width: 8px;
+  }
+  .gallery--clients .piece__link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery--clients .sample__shot {
+    grid-row: auto;
+  }
+  .gallery--clients .piece__line {
+    gap: 4px;
+    margin-top: 18px;
+  }
+  .gallery--clients .piece__do {
+    margin-top: 8px;
   }
 
   .phead + .process {

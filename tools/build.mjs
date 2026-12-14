@@ -31,6 +31,7 @@ vm.runInContext(read(DOCS, 'js', 'app', 'i18n.js'), box, { filename: 'i18n.js' }
 const { dict, config, data, prices, i18n } = box.window.AFC;
 const { PAGES } = data;
 const SERVICES = prices.FAMILIES.map((f) => f.id);
+const hasClients = data.PROJECTS.some((p) => p.type === 'client');
 
 /* Los dos idiomas tienen que tener exactamente las mismas claves y listas. */
 function compare(a, b, path = '') {
@@ -185,7 +186,7 @@ const home = () => `
       <!-- ============ MUESTRAS ============ -->
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="work__list" data-work data-reveal>
-          ${tx('h2', 'work.headSamples', 'class="samples__title" id="work-title"')}
+          ${tx('h2', hasClients ? 'work.headWork' : 'work.headSamples', 'class="samples__title" id="work-title"')}
         </div>
         <div class="work__foot" data-reveal>
           <p class="work__note" data-work-note></p>
@@ -276,7 +277,7 @@ const pricesPage = () => `${head({ title: 'pages.prices.title', lead: 'pages.pri
           </dl>`,
       })}${split({ title: 'pages.prices.questions', cls: 'split--line', left: link('nav.questions', PAGES.questions, 'data-reveal'), right: asks('pages.prices.faqs') })}`;
 
-const work = () => `${head({ title: 'pages.work.title', lead: 'pages.work.lead', cls: 'phead--short', cloth: 4 })}
+const work = () => `${head({ title: `pages.work.title${hasClients ? 'Clients' : ''}`, lead: `pages.work.lead${hasClients ? 'Clients' : ''}`, cls: 'phead--short', cloth: 4 })}
       <section class="gallery-wrap" ${at({ 'aria-label': 'nav.work' })} data-velvet="0.9 0.15 0.55">
         <div data-gallery></div>
       </section>${words({ max: 3, left: link('pages.reviews.all', PAGES.reviews, 'data-reveal') })}

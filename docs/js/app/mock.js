@@ -134,5 +134,16 @@ function ideaHref({ business, mood, color, name }) {
   return `${PAGES.imagine}?${new URLSearchParams({ b: business, m: mood, c: color, n: name })}`;
 }
 
-AFC.mock = { esc, mockMarkup, renderMock, slugify, ideaHref };
+/**
+ * Screenshot of a client's website. `portrait` says when the frame is tall and the
+ * phone capture goes in it: a media query, or true for always.
+ */
+function shotMarkup({ image, phoneImage }, portrait) {
+  const img = (src, w, h) => `<img src="${esc(src)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+  if (phoneImage && portrait === true) return img(phoneImage, 1000, 1250);
+  if (!phoneImage) return img(image, 1600, 1200);
+  return `<picture><source media="${portrait}" srcset="${esc(phoneImage)}" width="1000" height="1250">${img(image, 1600, 1200)}</picture>`;
+}
+
+AFC.mock = { esc, mockMarkup, renderMock, slugify, ideaHref, shotMarkup };
 })();
