@@ -47,7 +47,17 @@ const TEAM = [];
  * Si viene de Google, añade google: true y se dice de dónde es.
  * La primera de la lista es la más grande: pon ahí la mejor.
  */
-const REVIEWS = [];
+const REVIEWS = [
+  {
+    name: 'Adele van Schoor',
+    business: 'The Cake Lady',
+    url: 'https://thecakeladytci.com',
+    stars: 5,
+    lang: 'en',
+    google: true,
+    text: 'Alex was fantastic to work with! Extremely responsive, accommodating, and professional throughout the entire process. The turnaround time was impressive—my website was up and running within just a few days. Working through a few minor kinks was quick and painless. I couldn’t be happier with the results, and best of all, the website is already generating additional business for me. I highly recommend Alex!',
+  },
+];
 
 /** Saludos de la intro. La última palabra es siempre la del idioma del visitante. */
 const GREETINGS = [
