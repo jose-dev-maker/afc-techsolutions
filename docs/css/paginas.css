@@ -1260,6 +1260,65 @@ a.browser .browser__view {
   --cloth: url('../img/velvet-5.webp');
 }
 
+/* La portada, si el escenario 3D no arranca: fotos del mismo terciopelo y del mismo
+   símbolo, hechas con el propio escenario. Solo se descargan si hacen falta. */
+.no-webgl .hero__open,
+.no-webgl .offer,
+.no-webgl .builder--teaser {
+  isolation: isolate;
+}
+.no-webgl .offer {
+  position: relative;
+}
+.no-webgl .hero__open::before,
+.no-webgl .offer::before,
+.no-webgl .builder--teaser::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('../img/inicio.webp') 50% 50% / cover no-repeat;
+}
+.no-webgl.reduce-motion .hero__open::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 34%;
+  background: linear-gradient(rgb(9 7 15 / 0), var(--plum)); /* taste-skill-ignore: the velvet fades into the ground, no hard edge */
+}
+.no-webgl .offer::before,
+.no-webgl .builder--teaser::before {
+  inset: 0 42% 0 4%;
+  opacity: 0.8;
+  background-image: url('../img/velvet-2.webp');
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent); /* taste-skill-ignore: the velvet fades into the ground, no hard edge */
+  mask-image: radial-gradient(closest-side, #000 20%, transparent); /* taste-skill-ignore: the velvet fades into the ground, no hard edge */
+}
+.no-webgl .builder--teaser::before {
+  inset: 0 22%;
+  background-image: url('../img/velvet-3.webp');
+}
+.no-webgl .slogan__win {
+  background: var(--indigo) url('../img/ventana.webp') 50% 50% / cover no-repeat;
+}
+@media (max-width: 760px) {
+  .no-webgl .hero__open::before {
+    background-image: url('../img/inicio-telefono.webp');
+  }
+  .no-webgl .slogan__win {
+    background-image: url('../img/ventana-telefono.webp');
+  }
+  .no-webgl .offer::before,
+  .no-webgl .builder--teaser::before {
+    inset: 0;
+    opacity: 0.4;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); /* taste-skill-ignore: the velvet fades into the ground, no hard edge */
+    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); /* taste-skill-ignore: the velvet fades into the ground, no hard edge */
+  }
+}
+
 /* =========================================================
    Ventanas medianas y tabletas
    ========================================================= */
